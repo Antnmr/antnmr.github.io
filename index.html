@@ -3,743 +3,422 @@
 <html lang="it">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Personal Workstation</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JARVIS - Stark System</title>
 
 <style>
-* {
-    box-sizing: border-box;
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden}
+body{
+ background:#050b12;color:#d9efff;
+ font-family:Helvetica,Arial,sans-serif;
 }
-
-body {
-    margin: 0;
-    padding: 0;
-    background: #101820;
-    color: #f2f5f8;
-    font-family: Helvetica, Arial, sans-serif;
-    transition: background 0.3s, color 0.3s;
+.topbar{
+ height:65px;background:#081521;
+ border-bottom:1px solid #164967;
+ display:flex;align-items:center;
+ justify-content:space-between;padding:0 22px;
 }
-
-body.light {
-    background: #edf1f5;
-    color: #172333;
+.brand{font-size:20px;letter-spacing:4px;color:#75d6ff;font-weight:bold}
+.brand small{display:block;font-size:9px;letter-spacing:3px;color:#547e99;margin-top:3px}
+.clock{text-align:right}
+#clock{font-size:27px;color:#83dfff;letter-spacing:2px}
+#date{font-size:11px;color:#789db4}
+.main{
+ height:calc(100% - 65px);
+ padding:12px;display:grid;
+ grid-template-columns:1fr 1fr;
+ grid-template-rows:1fr 1fr;
+ gap:12px;
 }
-
-.header {
-    height: 75px;
-    padding: 0 25px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    background: #182532;
-    border-bottom: 1px solid #304252;
+.panel{
+ min-width:0;min-height:0;
+ background:#091824;border:1px solid #164765;
+ border-radius:5px;padding:13px;
+ position:relative;display:flex;
+ flex-direction:column;overflow:hidden;
+ box-shadow:inset 0 0 20px rgba(0,150,255,.04);
 }
-
-.light .header {
-    background: #ffffff;
-    border-color: #d5dce5;
+.panel:before{
+ content:"";position:absolute;top:0;left:0;
+ width:40px;height:2px;background:#4bcaff;
+ box-shadow:0 0 8px #4bcaff;
 }
-
-.brand {
-    font-size: 17px;
-    font-weight: bold;
-    letter-spacing: 2px;
+.heading{
+ font-size:11px;letter-spacing:2px;
+ color:#6ccfff;font-weight:bold;
+ margin-bottom:12px;flex-shrink:0;
 }
-
-.brand span {
-    color: #55baff;
+input,textarea{
+ background:#07121c;border:1px solid #1b4862;
+ border-radius:3px;color:#d9efff;
+ padding:9px;font:13px Helvetica,Arial,sans-serif;
+ outline:none;
 }
-
-.header-right {
-    display: flex;
-    align-items: center;
-    gap: 18px;
-    color: #9aafc0;
-    font-size: 12px;
+input:focus,textarea:focus{border-color:#55caff}
+button{
+ background:#103b55;border:1px solid #2782ad;
+ color:#91ddff;padding:8px 11px;
+ border-radius:3px;font-size:11px;
 }
-
-button {
-    border: none;
-    cursor: pointer;
-    font-family: inherit;
+button:active{background:#17658a}
+.priority{
+ display:flex;align-items:center;gap:8px;
+ margin-bottom:8px;
 }
-
-.theme-button {
-    padding: 9px 13px;
-    background: #263b4d;
-    color: white;
-    border-radius: 7px;
+.priority input{flex:1;min-width:0}
+.priority b{color:#5fcaff;font-size:13px}
+.task-input{display:flex;gap:7px}
+.task-input input{flex:1;min-width:0}
+.task-list{overflow:auto;flex:1;margin-top:8px}
+.task{
+ display:flex;align-items:center;gap:8px;
+ padding:7px 0;border-bottom:1px solid #17354b;
+ font-size:12px;
 }
-
-.light .theme-button {
-    background: #e4eaf0;
-    color: #172333;
+.task span{flex:1;overflow-wrap:anywhere}
+.task.done span{text-decoration:line-through;opacity:.5}
+.task input{width:17px;height:17px}
+.delete{background:none;border:0;color:#ff7184;font-size:18px}
+.stats{
+ display:flex;justify-content:space-around;
+ align-items:center;flex:1;text-align:center;
 }
-
-.container {
-    padding: 20px;
-    max-width: 1400px;
-    margin: auto;
+.stat strong{display:block;font-size:32px;color:#6dd2ff;font-weight:300}
+.stat span{font-size:9px;letter-spacing:1px;color:#779bb1}
+.progress{
+ height:5px;background:#142d40;margin:5px 0 12px;
 }
-
-.topbar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 18px;
+#progressBar{
+ height:5px;width:0%;background:#48caff;
+ box-shadow:0 0 8px #48caff;
 }
-
-.greeting {
-    font-size: 17px;
-    color: #9aafc0;
+.timer-area{
+ flex:1;display:flex;align-items:center;
+ justify-content:center;gap:30px;
 }
-
-.light .greeting {
-    color: #647589;
+.hud{
+ width:145px;height:145px;position:relative;
+ display:flex;align-items:center;justify-content:center;
+ flex-shrink:0;
 }
-
-#date {
-    font-size: 14px;
-    color: #7f9ab0;
-    margin-top: 7px;
+.ring{
+ position:absolute;width:135px;height:135px;
+ border:2px solid #174b6a;border-radius:50%;
+ border-top-color:#57d3ff;
+ border-bottom-color:#57d3ff;
+ box-shadow:0 0 13px rgba(0,180,255,.15);
 }
-
-.clock {
-    font-size: 44px;
-    font-weight: 300;
-    letter-spacing: 2px;
-    color: #65c5ff;
-    font-variant-numeric: tabular-nums;
+.running .ring{animation:rotate 8s linear infinite}
+.ring2{
+ position:absolute;width:113px;height:113px;
+ border:1px dashed #328bb5;border-radius:50%;
 }
-
-.grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 16px;
+.running .ring2{animation:rotate 12s linear infinite reverse}
+.core{
+ position:absolute;width:85px;height:85px;
+ border-radius:50%;border:1px solid #328bb5;
+ background:radial-gradient(circle,#154a68,#071522 75%);
+ box-shadow:0 0 22px rgba(0,170,255,.25);
 }
-
-.card {
-    background: #192734;
-    border: 1px solid #2c4050;
-    border-radius: 12px;
-    padding: 19px;
-    min-width: 0;
+.running .core{box-shadow:0 0 28px #1688bb}
+#timer{
+ position:relative;font-size:25px;
+ color:#a0e8ff;letter-spacing:1px;
+ font-variant-numeric:tabular-nums;
 }
-
-.light .card {
-    background: #ffffff;
-    border-color: #d9e0e8;
+.timer-controls{
+ display:flex;flex-direction:column;gap:8px;
 }
-
-.card-title {
-    font-size: 13px;
-    color: #69c4fa;
-    letter-spacing: 2px;
-    font-weight: bold;
-    margin-bottom: 17px;
+.timer-controls button{min-width:90px}
+@keyframes rotate{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+.mode{
+ color:#719bb5;font-size:10px;
+ letter-spacing:2px;text-align:center;
+ margin-bottom:8px;
 }
-
-.light .card-title {
-    color: #167bb9;
+.footer{
+ position:absolute;bottom:5px;right:13px;
+ color:#345e77;font-size:8px;letter-spacing:2px;
 }
-
-input, textarea {
-    width: 100%;
-    background: #101b25;
-    border: 1px solid #35495b;
-    border-radius: 7px;
-    color: white;
-    padding: 11px;
-    font-family: inherit;
-    font-size: 14px;
-    outline: none;
-}
-
-.light input, .light textarea {
-    background: #f4f7fa;
-    color: #172333;
-    border-color: #d2dce5;
-}
-
-textarea {
-    resize: none;
-}
-
-input:focus, textarea:focus {
-    border-color: #55baff;
-}
-
-.action {
-    background: #167dbb;
-    color: white;
-    padding: 10px 14px;
-    border-radius: 7px;
-    margin-top: 9px;
-    font-size: 13px;
-}
-
-.action:active {
-    opacity: 0.7;
-}
-
-.task {
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    padding: 10px 0;
-    border-bottom: 1px solid #304252;
-    font-size: 14px;
-}
-
-.task input {
-    width: 18px;
-    height: 18px;
-    padding: 0;
-}
-
-.task span {
-    flex: 1;
-    overflow-wrap: anywhere;
-}
-
-.task.done span {
-    text-decoration: line-through;
-    opacity: 0.5;
-}
-
-.delete {
-    background: transparent;
-    color: #ed7777;
-    font-size: 18px;
-    padding: 3px 8px;
-}
-
-#agenda {
-    height: 125px;
-}
-
-#notes {
-    height: 145px;
-}
-
-.timer {
-    text-align: center;
-    padding: 5px;
-}
-
-#timer {
-    font-size: 55px;
-    font-weight: 300;
-    color: #65c5ff;
-    font-variant-numeric: tabular-nums;
-    margin: 12px 0;
-}
-
-.timer-buttons {
-    display: flex;
-    justify-content: center;
-    gap: 9px;
-    flex-wrap: wrap;
-}
-
-.secondary {
-    background: #30485c;
-    color: white;
-    padding: 10px 15px;
-    border-radius: 7px;
-}
-
-.light .secondary {
-    background: #e1eaf2;
-    color: #172333;
-}
-
-.birthday {
-    text-align: center;
-}
-
-#countdown {
-    font-size: 43px;
-    color: #65c5ff;
-    font-weight: 300;
-}
-
-.birthday p {
-    color: #92a8ba;
-    font-size: 13px;
-}
-
-.footer {
-    text-align: center;
-    padding: 20px;
-    font-size: 10px;
-    letter-spacing: 3px;
-    color: #647d91;
-}
-
-@media (max-width: 650px) {
-    .grid {
-        grid-template-columns: 1fr;
-    }
-
-    .clock {
-        font-size: 32px;
-    }
-
-    .header {
-        padding: 0 12px;
-    }
-
-    .container {
-        padding: 12px;
-    }
+@media(max-height:650px){
+ .topbar{height:48px}
+ .main{height:calc(100% - 48px);padding:7px;gap:7px}
+ .panel{padding:9px}
+ .heading{margin-bottom:7px}
+ .hud{width:115px;height:115px}
+ .ring{width:108px;height:108px}
+ .ring2{width:90px;height:90px}
+ .core{width:68px;height:68px}
+ #timer{font-size:21px}
+ .stat strong{font-size:25px}
 }
 </style>
 </head>
 
 <body>
 
-<header class="header">
-    <div class="brand">
-        PERSONAL <span>WORKSTATION</span>
-    </div>
-
-    <div class="header-right">
-        <span>WORKSPACE</span>
-        <button class="theme-button" onclick="toggleTheme()">
-            ☼ Tema
-        </button>
-    </div>
+<header class="topbar">
+ <div class="brand">
+ J.A.R.V.I.S.
+ <small>STARK PERSONAL SYSTEM</small>
+ </div>
+ <div class="clock">
+  <div id="clock">--:--:--</div>
+  <div id="date"></div>
+ </div>
 </header>
 
-<main class="container">
+<main class="main">
 
-    <div class="topbar">
-        <div>
-            <div class="greeting" id="greeting">
-                Buongiorno!
-            </div>
-            <div id="date"></div>
-        </div>
+<section class="panel">
+ <div class="heading">01 / MISSION CONTROL</div>
+ <div class="priority"><b>01</b><input id="p1" placeholder="Priorità principale"></div>
+ <div class="priority"><b>02</b><input id="p2" placeholder="Seconda priorità"></div>
+ <div class="priority"><b>03</b><input id="p3" placeholder="Terza priorità"></div>
+ <div style="margin-top:auto;color:#547e99;font-size:10px;letter-spacing:2px">
+ DAILY OBJECTIVES // STARK SYSTEM
+ </div>
+</section>
 
-        <div class="clock" id="clock">
-            --:--
-        </div>
-    </div>
+<section class="panel">
+ <div class="heading">02 / TASK MANAGER</div>
+ <div class="task-input">
+  <input id="taskInput" placeholder="Nuova attività...">
+  <button onclick="addTask()">+ ADD</button>
+ </div>
+ <div id="taskList" class="task-list"></div>
+</section>
 
-    <div class="grid">
+<section class="panel">
+ <div class="heading">03 / PERFORMANCE CENTER</div>
+ <div class="stats">
+  <div class="stat">
+   <strong id="completed">0</strong>
+   <span>TASK CHIUSE</span>
+  </div>
+  <div class="stat">
+   <strong id="percentage">0%</strong>
+   <span>PROGRESSO</span>
+  </div>
+  <div class="stat">
+   <strong id="focusMinutes">0</strong>
+   <span>MIN FOCUS</span>
+  </div>
+ </div>
+ <div class="progress"><div id="progressBar"></div></div>
+ <div style="text-align:center;color:#547e99;font-size:10px;letter-spacing:2px">
+ DAILY PERFORMANCE MONITOR
+ </div>
+</section>
 
-        <!-- AGENDA -->
-
-        <section class="card">
-            <div class="card-title">
-                ▪ AGENDA DI OGGI
-            </div>
-
-            <textarea id="agenda"
-                placeholder="Scrivi qui i tuoi impegni della giornata..."></textarea>
-
-            <div style="font-size:11px;color:#8299aa;margin-top:7px">
-                Salvataggio automatico
-            </div>
-        </section>
-
-        <!-- TO DO -->
-
-        <section class="card">
-            <div class="card-title">
-                ▪ TASK MANAGER
-            </div>
-
-            <input id="taskInput"
-                type="text"
-                placeholder="Nuova attività..."
-                onkeypress="if(event.keyCode===13)addTask()">
-
-            <button class="action" onclick="addTask()">
-                + Aggiungi attività
-            </button>
-
-            <div id="taskList"></div>
-        </section>
-
-        <!-- POMODORO -->
-
-        <section class="card">
-            <div class="card-title">
-                ▪ FOCUS TIMER
-            </div>
-
-            <div class="timer">
-
-                <div style="color:#8da5b8;font-size:12px">
-                    SESSIONE DI CONCENTRAZIONE
-                </div>
-
-                <div id="timer">25:00</div>
-
-                <div class="timer-buttons">
-                    <button class="action" onclick="startTimer()">
-                        ▶ Avvia
-                    </button>
-
-                    <button class="secondary" onclick="pauseTimer()">
-                        ❚❚ Pausa
-                    </button>
-
-                    <button class="secondary" onclick="resetTimer()">
-                        ↻ Reset
-                    </button>
-                </div>
-
-            </div>
-        </section>
-
-        <!-- NOTE -->
-
-        <section class="card">
-            <div class="card-title">
-                ▪ QUICK NOTES
-            </div>
-
-            <textarea id="notes"
-                placeholder="Appunti veloci, idee, promemoria..."></textarea>
-
-            <div style="font-size:11px;color:#8299aa;margin-top:7px">
-                Le note vengono salvate automaticamente.
-            </div>
-        </section>
-
-        <!-- COMPLEANNO -->
-
-        <section class="card">
-            <div class="card-title">
-                ▪ PERSONAL COUNTDOWN
-            </div>
-
-            <div class="birthday">
-                <div id="countdown">--</div>
-                <p>GIORNI AL PROSSIMO COMPLEANNO</p>
-                <div id="birthdayAge"></div>
-            </div>
-        </section>
-
-        <!-- STATO -->
-
-        <section class="card">
-            <div class="card-title">
-                ▪ WORKSPACE STATUS
-            </div>
-
-            <div style="font-size:15px;margin:12px 0">
-                <span style="color:#55c994">●</span>
-                Dashboard operativa
-            </div>
-
-            <div style="font-size:13px;color:#92a8ba;line-height:2">
-                Modalità: locale<br>
-                Connessione: non necessaria<br>
-                Memoria: dispositivo
-            </div>
-        </section>
-
-    </div>
+<section class="panel">
+ <div class="heading">04 / FOCUS PROTOCOL</div>
+ <div class="timer-area">
+  <div>
+   <div class="hud" id="hud">
+    <div class="ring"></div>
+    <div class="ring2"></div>
+    <div class="core"></div>
+    <div id="timer">25:00</div>
+   </div>
+   <div class="mode" id="timerStatus">STANDBY</div>
+  </div>
+  <div class="timer-controls">
+   <button onclick="startTimer()">▶ START</button>
+   <button onclick="pauseTimer()">PAUSE</button>
+   <button onclick="resetTimer()">RESET</button>
+   <button onclick="setDuration(25)">25 MIN</button>
+   <button onclick="setDuration(50)">50 MIN</button>
+  </div>
+ </div>
+</section>
 
 </main>
 
-<footer class="footer">
-    PERSONAL WORKSTATION · DESIGNED FOR IPAD MINI
-</footer>
-
 <script>
+var PREFIX='personal_workstation_v1_';
 
-/* CONFIGURAZIONE */
-
-var BIRTH_YEAR = 1998;
-var BIRTH_MONTH = 2;
-var BIRTH_DAY = 23;
-
-var STORAGE = 'personal_workstation_v1';
-
-/* SALVATAGGIO */
-
-function save(key, value) {
-    try {
-        localStorage.setItem(STORAGE + '_' + key, value);
-    } catch(e) {}
+function save(k,v){
+ try{localStorage.setItem(PREFIX+k,v)}catch(e){}
+}
+function load(k,d){
+ try{
+  var v=localStorage.getItem(PREFIX+k);
+  return v===null?d:v;
+ }catch(e){return d}
 }
 
-function load(key, fallback) {
-    try {
-        var value = localStorage.getItem(STORAGE + '_' + key);
-        return value === null ? fallback : value;
-    } catch(e) {
-        return fallback;
-    }
+/* CLOCK */
+var days=['Domenica','Lunedì','Martedì','Mercoledì','Giovedì','Venerdì','Sabato'];
+var months=['Gennaio','Febbraio','Marzo','Aprile','Maggio','Giugno','Luglio','Agosto','Settembre','Ottobre','Novembre','Dicembre'];
+
+function pad(n){return n<10?'0'+n:n}
+
+function clockUpdate(){
+ var d=new Date();
+ document.getElementById('clock').innerHTML=
+ pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds());
+ document.getElementById('date').innerHTML=
+ days[d.getDay()]+' '+d.getDate()+' '+months[d.getMonth()]+' '+d.getFullYear();
 }
 
-/* OROLOGIO */
-
-var weekdays = [
-    'Domenica', 'Lunedì', 'Martedì',
-    'Mercoledì', 'Giovedì',
-    'Venerdì', 'Sabato'
-];
-
-var months = [
-    'Gennaio', 'Febbraio', 'Marzo',
-    'Aprile', 'Maggio', 'Giugno',
-    'Luglio', 'Agosto', 'Settembre',
-    'Ottobre', 'Novembre', 'Dicembre'
-];
-
-function updateClock() {
-
-    var d = new Date();
-
-    function two(n) {
-        return n < 10 ? '0' + n : n;
-    }
-
-    document.getElementById('clock').innerHTML =
-        two(d.getHours()) + ':' +
-        two(d.getMinutes()) + ':' +
-        two(d.getSeconds());
-
-    document.getElementById('date').innerHTML =
-        weekdays[d.getDay()] + ' ' +
-        d.getDate() + ' ' +
-        months[d.getMonth()] + ' ' +
-        d.getFullYear();
-
-    var h = d.getHours();
-    var greeting = 'Buongiorno!';
-
-    if (h >= 12 && h < 18) greeting = 'Buon pomeriggio!';
-    if (h >= 18 || h < 5) greeting = 'Buonasera!';
-
-    document.getElementById('greeting').innerHTML = greeting;
+/* PRIORITIES */
+var priorityIds=['p1','p2','p3'];
+for(var i=0;i<priorityIds.length;i++){
+ (function(id){
+  var el=document.getElementById(id);
+  el.value=load(id,'');
+  el.oninput=function(){save(id,el.value)};
+ })(priorityIds[i]);
 }
 
-/* AGENDA E NOTE */
+/* TASKS */
+var tasks=[];
+try{
+ tasks=JSON.parse(load('tasks','[]'));
+ if(!Array.isArray(tasks))tasks=[];
+}catch(e){tasks=[]}
 
-var agenda = document.getElementById('agenda');
-var notes = document.getElementById('notes');
+function saveTasks(){
+ save('tasks',JSON.stringify(tasks));
+}
 
-agenda.value = load('agenda', '');
-notes.value = load('notes', '');
+function renderTasks(){
+ var list=document.getElementById('taskList');
+ list.innerHTML='';
+ for(var i=0;i<tasks.length;i++){
+  (function(index){
+   var item=document.createElement('div');
+   item.className='task'+(tasks[index].done?' done':'');
+   var check=document.createElement('input');
+   check.type='checkbox';
+   check.checked=tasks[index].done;
+   check.onchange=function(){
+    tasks[index].done=check.checked;
+    saveTasks();renderTasks();
+   };
+   var label=document.createElement('span');
+   label.appendChild(document.createTextNode(tasks[index].text));
+   var del=document.createElement('button');
+   del.className='delete';
+   del.innerHTML='×';
+   del.onclick=function(){
+    tasks.splice(index,1);
+    saveTasks();renderTasks();
+   };
+   item.appendChild(check);
+   item.appendChild(label);
+   item.appendChild(del);
+   list.appendChild(item);
+  })(i);
+ }
+ updatePerformance();
+}
 
-agenda.oninput = function() {
-    save('agenda', agenda.value);
+function addTask(){
+ var el=document.getElementById('taskInput');
+ var v=el.value.replace(/^\s+|\s+$/g,'');
+ if(!v)return;
+ tasks.push({text:v,done:false});
+ el.value='';
+ saveTasks();renderTasks();
+}
+
+document.getElementById('taskInput').onkeypress=function(e){
+ e=e||window.event;
+ if(e.keyCode===13)addTask();
 };
 
-notes.oninput = function() {
-    save('notes', notes.value);
-};
+/* PERFORMANCE */
+var todayKey=(function(){
+ var d=new Date();
+ return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
+})();
+var focusKey='focus_'+todayKey;
+var focusTotal=parseInt(load(focusKey,'0'),10)||0;
 
-/* TASK MANAGER */
-
-var tasks = [];
-
-try {
-    tasks = JSON.parse(load('tasks', '[]'));
-    if (!tasks || !tasks.length && !Array.isArray(tasks)) {
-        tasks = [];
-    }
-} catch(e) {
-    tasks = [];
+function updatePerformance(){
+ var done=0;
+ for(var i=0;i<tasks.length;i++){
+  if(tasks[i].done)done++;
+ }
+ var percent=tasks.length?Math.round(done/tasks.length*100):0;
+ document.getElementById('completed').innerHTML=done;
+ document.getElementById('percentage').innerHTML=percent+'%';
+ document.getElementById('progressBar').style.width=percent+'%';
+ document.getElementById('focusMinutes').innerHTML=focusTotal;
 }
 
-function saveTasks() {
-    save('tasks', JSON.stringify(tasks));
+/* TIMER */
+var duration=25*60;
+var remaining=duration;
+var running=false;
+var interval=null;
+var sessionStarted=false;
+
+function showTimer(){
+ document.getElementById('timer').innerHTML=
+ pad(Math.floor(remaining/60))+':'+pad(remaining%60);
 }
 
-function renderTasks() {
-
-    var list = document.getElementById('taskList');
-    list.innerHTML = '';
-
-    for (var i = 0; i < tasks.length; i++) {
-
-        (function(index) {
-
-            var item = document.createElement('div');
-            item.className = 'task';
-
-            if (tasks[index].done) {
-                item.className += ' done';
-            }
-
-            var check = document.createElement('input');
-            check.type = 'checkbox';
-            check.checked = tasks[index].done;
-
-            check.onchange = function() {
-                tasks[index].done = check.checked;
-                saveTasks();
-                renderTasks();
-            };
-
-            var label = document.createElement('span');
-            label.appendChild(
-                document.createTextNode(tasks[index].text)
-            );
-
-            var remove = document.createElement('button');
-            remove.className = 'delete';
-            remove.innerHTML = '&times;';
-
-            remove.onclick = function() {
-                tasks.splice(index, 1);
-                saveTasks();
-                renderTasks();
-            };
-
-            item.appendChild(check);
-            item.appendChild(label);
-            item.appendChild(remove);
-
-            list.appendChild(item);
-
-        })(i);
-    }
+function setDuration(min){
+ if(running)return;
+ duration=min*60;
+ remaining=duration;
+ sessionStarted=false;
+ document.getElementById('timerStatus').innerHTML='STANDBY';
+ document.getElementById('hud').className='hud';
+ showTimer();
 }
 
-function addTask() {
+function startTimer(){
+ if(running||remaining<=0)return;
+ running=true;
+ sessionStarted=true;
+ document.getElementById('hud').className='hud running';
+ document.getElementById('timerStatus').innerHTML='FOCUS ACTIVE';
 
-    var input = document.getElementById('taskInput');
-    var value = input.value.replace(/^\s+|\s+$/g, '');
-
-    if (!value) return;
-
-    tasks.push({
-        text: value,
-        done: false
-    });
-
-    input.value = '';
-
-    saveTasks();
-    renderTasks();
+ interval=setInterval(function(){
+  if(remaining>0){
+   remaining--;
+   showTimer();
+  }else{
+   clearInterval(interval);
+   running=false;
+   document.getElementById('hud').className='hud';
+   document.getElementById('timerStatus').innerHTML='SESSION COMPLETE';
+   focusTotal+=Math.round(duration/60);
+   save(focusKey,focusTotal);
+   updatePerformance();
+   alert('J.A.R.V.I.S.: sessione completata. Ottimo lavoro.');
+  }
+ },1000);
 }
 
-/* POMODORO */
-
-var remaining = 25 * 60;
-var timerRunning = false;
-var timerInterval = null;
-
-function showTimer() {
-
-    var minutes = Math.floor(remaining / 60);
-    var seconds = remaining % 60;
-
-    if (minutes < 10) minutes = '0' + minutes;
-    if (seconds < 10) seconds = '0' + seconds;
-
-    document.getElementById('timer').innerHTML =
-        minutes + ':' + seconds;
+function pauseTimer(){
+ clearInterval(interval);
+ running=false;
+ document.getElementById('hud').className='hud';
+ document.getElementById('timerStatus').innerHTML='PAUSED';
 }
 
-function startTimer() {
-
-    if (timerRunning) return;
-
-    timerRunning = true;
-
-    timerInterval = setInterval(function() {
-
-        if (remaining > 0) {
-            remaining--;
-            showTimer();
-        } else {
-            clearInterval(timerInterval);
-            timerRunning = false;
-            alert('Sessione completata! Fai una pausa.');
-        }
-
-    }, 1000);
+function resetTimer(){
+ clearInterval(interval);
+ running=false;
+ remaining=duration;
+ document.getElementById('hud').className='hud';
+ document.getElementById('timerStatus').innerHTML='STANDBY';
+ showTimer();
 }
 
-function pauseTimer() {
-
-    clearInterval(timerInterval);
-    timerRunning = false;
-}
-
-function resetTimer() {
-
-    clearInterval(timerInterval);
-    timerRunning = false;
-    remaining = 25 * 60;
-    showTimer();
-}
-
-/* COMPLEANNO */
-
-function updateBirthday() {
-
-    var now = new Date();
-    var year = now.getFullYear();
-
-    var today = Date.UTC(
-        year, now.getMonth(), now.getDate()
-    );
-
-    var next = Date.UTC(
-        year, BIRTH_MONTH, BIRTH_DAY
-    );
-
-    if (next < today) {
-        year++;
-        next = Date.UTC(
-            year, BIRTH_MONTH, BIRTH_DAY
-        );
-    }
-
-    var days = Math.round(
-        (next - today) / 86400000
-    );
-
-    var age = year - BIRTH_YEAR;
-
-    document.getElementById('countdown').innerHTML =
-        days === 0 ? 'OGGI!' : days;
-
-    document.getElementById('birthdayAge').innerHTML =
-        days === 0
-        ? 'Buon compleanno! Oggi compi ' + age + ' anni.'
-        : 'Prossimo traguardo: ' + age + ' anni';
-}
-
-/* TEMA */
-
-function toggleTheme() {
-
-    if (document.body.className.indexOf('light') !== -1) {
-        document.body.className = '';
-        save('theme', 'dark');
-    } else {
-        document.body.className = 'light';
-        save('theme', 'light');
-    }
-}
-
-/* AVVIO */
-
-if (load('theme', 'dark') === 'light') {
-    document.body.className = 'light';
-}
-
-updateClock();
-updateBirthday();
-showTimer();
+/* START */
+clockUpdate();
+setInterval(clockUpdate,1000);
 renderTasks();
-
-setInterval(updateClock, 1000);
-setInterval(updateBirthday, 60000);
+showTimer();
+updatePerformance();
 
 </script>
-
 </body>
 </html>
