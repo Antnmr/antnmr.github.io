@@ -1,46 +1,745 @@
+
 <!DOCTYPE html>
 <html lang="it">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Dashboard</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Personal Workstation</title>
+
 <style>
-body{margin:0;background:#000;color:#fff;font-family:Helvetica,Arial,sans-serif;text-align:center}
-#time{font-size:200px;font-weight:200;margin-top:80px}
-#date{font-size:36px;color:#9ab}
-#cd{font-size:44px;margin-top:60px;color:#7cf}
-#anni{font-size:28px;color:#789;margin-top:10px}
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background: #101820;
+    color: #f2f5f8;
+    font-family: Helvetica, Arial, sans-serif;
+    transition: background 0.3s, color 0.3s;
+}
+
+body.light {
+    background: #edf1f5;
+    color: #172333;
+}
+
+.header {
+    height: 75px;
+    padding: 0 25px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #182532;
+    border-bottom: 1px solid #304252;
+}
+
+.light .header {
+    background: #ffffff;
+    border-color: #d5dce5;
+}
+
+.brand {
+    font-size: 17px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.brand span {
+    color: #55baff;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    color: #9aafc0;
+    font-size: 12px;
+}
+
+button {
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.theme-button {
+    padding: 9px 13px;
+    background: #263b4d;
+    color: white;
+    border-radius: 7px;
+}
+
+.light .theme-button {
+    background: #e4eaf0;
+    color: #172333;
+}
+
+.container {
+    padding: 20px;
+    max-width: 1400px;
+    margin: auto;
+}
+
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+}
+
+.greeting {
+    font-size: 17px;
+    color: #9aafc0;
+}
+
+.light .greeting {
+    color: #647589;
+}
+
+#date {
+    font-size: 14px;
+    color: #7f9ab0;
+    margin-top: 7px;
+}
+
+.clock {
+    font-size: 44px;
+    font-weight: 300;
+    letter-spacing: 2px;
+    color: #65c5ff;
+    font-variant-numeric: tabular-nums;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.card {
+    background: #192734;
+    border: 1px solid #2c4050;
+    border-radius: 12px;
+    padding: 19px;
+    min-width: 0;
+}
+
+.light .card {
+    background: #ffffff;
+    border-color: #d9e0e8;
+}
+
+.card-title {
+    font-size: 13px;
+    color: #69c4fa;
+    letter-spacing: 2px;
+    font-weight: bold;
+    margin-bottom: 17px;
+}
+
+.light .card-title {
+    color: #167bb9;
+}
+
+input, textarea {
+    width: 100%;
+    background: #101b25;
+    border: 1px solid #35495b;
+    border-radius: 7px;
+    color: white;
+    padding: 11px;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+}
+
+.light input, .light textarea {
+    background: #f4f7fa;
+    color: #172333;
+    border-color: #d2dce5;
+}
+
+textarea {
+    resize: none;
+}
+
+input:focus, textarea:focus {
+    border-color: #55baff;
+}
+
+.action {
+    background: #167dbb;
+    color: white;
+    padding: 10px 14px;
+    border-radius: 7px;
+    margin-top: 9px;
+    font-size: 13px;
+}
+
+.action:active {
+    opacity: 0.7;
+}
+
+.task {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 10px 0;
+    border-bottom: 1px solid #304252;
+    font-size: 14px;
+}
+
+.task input {
+    width: 18px;
+    height: 18px;
+    padding: 0;
+}
+
+.task span {
+    flex: 1;
+    overflow-wrap: anywhere;
+}
+
+.task.done span {
+    text-decoration: line-through;
+    opacity: 0.5;
+}
+
+.delete {
+    background: transparent;
+    color: #ed7777;
+    font-size: 18px;
+    padding: 3px 8px;
+}
+
+#agenda {
+    height: 125px;
+}
+
+#notes {
+    height: 145px;
+}
+
+.timer {
+    text-align: center;
+    padding: 5px;
+}
+
+#timer {
+    font-size: 55px;
+    font-weight: 300;
+    color: #65c5ff;
+    font-variant-numeric: tabular-nums;
+    margin: 12px 0;
+}
+
+.timer-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 9px;
+    flex-wrap: wrap;
+}
+
+.secondary {
+    background: #30485c;
+    color: white;
+    padding: 10px 15px;
+    border-radius: 7px;
+}
+
+.light .secondary {
+    background: #e1eaf2;
+    color: #172333;
+}
+
+.birthday {
+    text-align: center;
+}
+
+#countdown {
+    font-size: 43px;
+    color: #65c5ff;
+    font-weight: 300;
+}
+
+.birthday p {
+    color: #92a8ba;
+    font-size: 13px;
+}
+
+.footer {
+    text-align: center;
+    padding: 20px;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: #647d91;
+}
+
+@media (max-width: 650px) {
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .clock {
+        font-size: 32px;
+    }
+
+    .header {
+        padding: 0 12px;
+    }
+
+    .container {
+        padding: 12px;
+    }
+}
 </style>
 </head>
+
 <body>
-<div id="time">--:--</div>
-<div id="date"></div>
-<div id="cd"></div>
-<div id="anni"></div>
+
+<header class="header">
+    <div class="brand">
+        PERSONAL <span>WORKSTATION</span>
+    </div>
+
+    <div class="header-right">
+        <span>WORKSPACE</span>
+        <button class="theme-button" onclick="toggleTheme()">
+            ☼ Tema
+        </button>
+    </div>
+</header>
+
+<main class="container">
+
+    <div class="topbar">
+        <div>
+            <div class="greeting" id="greeting">
+                Buongiorno!
+            </div>
+            <div id="date"></div>
+        </div>
+
+        <div class="clock" id="clock">
+            --:--
+        </div>
+    </div>
+
+    <div class="grid">
+
+        <!-- AGENDA -->
+
+        <section class="card">
+            <div class="card-title">
+                ▪ AGENDA DI OGGI
+            </div>
+
+            <textarea id="agenda"
+                placeholder="Scrivi qui i tuoi impegni della giornata..."></textarea>
+
+            <div style="font-size:11px;color:#8299aa;margin-top:7px">
+                Salvataggio automatico
+            </div>
+        </section>
+
+        <!-- TO DO -->
+
+        <section class="card">
+            <div class="card-title">
+                ▪ TASK MANAGER
+            </div>
+
+            <input id="taskInput"
+                type="text"
+                placeholder="Nuova attività..."
+                onkeypress="if(event.keyCode===13)addTask()">
+
+            <button class="action" onclick="addTask()">
+                + Aggiungi attività
+            </button>
+
+            <div id="taskList"></div>
+        </section>
+
+        <!-- POMODORO -->
+
+        <section class="card">
+            <div class="card-title">
+                ▪ FOCUS TIMER
+            </div>
+
+            <div class="timer">
+
+                <div style="color:#8da5b8;font-size:12px">
+                    SESSIONE DI CONCENTRAZIONE
+                </div>
+
+                <div id="timer">25:00</div>
+
+                <div class="timer-buttons">
+                    <button class="action" onclick="startTimer()">
+                        ▶ Avvia
+                    </button>
+
+                    <button class="secondary" onclick="pauseTimer()">
+                        ❚❚ Pausa
+                    </button>
+
+                    <button class="secondary" onclick="resetTimer()">
+                        ↻ Reset
+                    </button>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- NOTE -->
+
+        <section class="card">
+            <div class="card-title">
+                ▪ QUICK NOTES
+            </div>
+
+            <textarea id="notes"
+                placeholder="Appunti veloci, idee, promemoria..."></textarea>
+
+            <div style="font-size:11px;color:#8299aa;margin-top:7px">
+                Le note vengono salvate automaticamente.
+            </div>
+        </section>
+
+        <!-- COMPLEANNO -->
+
+        <section class="card">
+            <div class="card-title">
+                ▪ PERSONAL COUNTDOWN
+            </div>
+
+            <div class="birthday">
+                <div id="countdown">--</div>
+                <p>GIORNI AL PROSSIMO COMPLEANNO</p>
+                <div id="birthdayAge"></div>
+            </div>
+        </section>
+
+        <!-- STATO -->
+
+        <section class="card">
+            <div class="card-title">
+                ▪ WORKSPACE STATUS
+            </div>
+
+            <div style="font-size:15px;margin:12px 0">
+                <span style="color:#55c994">●</span>
+                Dashboard operativa
+            </div>
+
+            <div style="font-size:13px;color:#92a8ba;line-height:2">
+                Modalità: locale<br>
+                Connessione: non necessaria<br>
+                Memoria: dispositivo
+            </div>
+        </section>
+
+    </div>
+
+</main>
+
+<footer class="footer">
+    PERSONAL WORKSTATION · DESIGNED FOR IPAD MINI
+</footer>
+
 <script>
-var giorni=['domenica','lunedì','martedì','mercoledì','giovedì','venerdì','sabato'];
-var mesi=['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
-function due(n){return n<10?'0'+n:''+n;}
-function orologio(){
- var d=new Date();
- document.getElementById('time').innerHTML=due(d.getHours())+':'+due(d.getMinutes());
- document.getElementById('date').innerHTML=giorni[d.getDay()]+' '+d.getDate()+' '+mesi[d.getMonth()];
+
+/* CONFIGURAZIONE */
+
+var BIRTH_YEAR = 1998;
+var BIRTH_MONTH = 2;
+var BIRTH_DAY = 23;
+
+var STORAGE = 'personal_workstation_v1';
+
+/* SALVATAGGIO */
+
+function save(key, value) {
+    try {
+        localStorage.setItem(STORAGE + '_' + key, value);
+    } catch(e) {}
 }
-function compleanno(){
- var o=new Date();
- var oggi=new Date(o.getFullYear(),o.getMonth(),o.getDate());
- var c=new Date(o.getFullYear(),2,23);
- if(c<oggi){c=new Date(o.getFullYear()+1,2,23);}
- var g=Math.round((c-oggi)/86400000);
- var el=document.getElementById('cd');
- if(g===0){el.innerHTML='Buon compleanno!';}
- else if(g===1){el.innerHTML='Manca 1 giorno al tuo compleanno';}
- else{el.innerHTML='Mancano '+g+' giorni al tuo compleanno';}
- document.getElementById('anni').innerHTML='compirai '+(c.getFullYear()-1998)+' anni';
+
+function load(key, fallback) {
+    try {
+        var value = localStorage.getItem(STORAGE + '_' + key);
+        return value === null ? fallback : value;
+    } catch(e) {
+        return fallback;
+    }
 }
-orologio();compleanno();
-setInterval(orologio,1000);
-setInterval(compleanno,60000);
+
+/* OROLOGIO */
+
+var weekdays = [
+    'Domenica', 'Lunedì', 'Martedì',
+    'Mercoledì', 'Giovedì',
+    'Venerdì', 'Sabato'
+];
+
+var months = [
+    'Gennaio', 'Febbraio', 'Marzo',
+    'Aprile', 'Maggio', 'Giugno',
+    'Luglio', 'Agosto', 'Settembre',
+    'Ottobre', 'Novembre', 'Dicembre'
+];
+
+function updateClock() {
+
+    var d = new Date();
+
+    function two(n) {
+        return n < 10 ? '0' + n : n;
+    }
+
+    document.getElementById('clock').innerHTML =
+        two(d.getHours()) + ':' +
+        two(d.getMinutes()) + ':' +
+        two(d.getSeconds());
+
+    document.getElementById('date').innerHTML =
+        weekdays[d.getDay()] + ' ' +
+        d.getDate() + ' ' +
+        months[d.getMonth()] + ' ' +
+        d.getFullYear();
+
+    var h = d.getHours();
+    var greeting = 'Buongiorno!';
+
+    if (h >= 12 && h < 18) greeting = 'Buon pomeriggio!';
+    if (h >= 18 || h < 5) greeting = 'Buonasera!';
+
+    document.getElementById('greeting').innerHTML = greeting;
+}
+
+/* AGENDA E NOTE */
+
+var agenda = document.getElementById('agenda');
+var notes = document.getElementById('notes');
+
+agenda.value = load('agenda', '');
+notes.value = load('notes', '');
+
+agenda.oninput = function() {
+    save('agenda', agenda.value);
+};
+
+notes.oninput = function() {
+    save('notes', notes.value);
+};
+
+/* TASK MANAGER */
+
+var tasks = [];
+
+try {
+    tasks = JSON.parse(load('tasks', '[]'));
+    if (!tasks || !tasks.length && !Array.isArray(tasks)) {
+        tasks = [];
+    }
+} catch(e) {
+    tasks = [];
+}
+
+function saveTasks() {
+    save('tasks', JSON.stringify(tasks));
+}
+
+function renderTasks() {
+
+    var list = document.getElementById('taskList');
+    list.innerHTML = '';
+
+    for (var i = 0; i < tasks.length; i++) {
+
+        (function(index) {
+
+            var item = document.createElement('div');
+            item.className = 'task';
+
+            if (tasks[index].done) {
+                item.className += ' done';
+            }
+
+            var check = document.createElement('input');
+            check.type = 'checkbox';
+            check.checked = tasks[index].done;
+
+            check.onchange = function() {
+                tasks[index].done = check.checked;
+                saveTasks();
+                renderTasks();
+            };
+
+            var label = document.createElement('span');
+            label.appendChild(
+                document.createTextNode(tasks[index].text)
+            );
+
+            var remove = document.createElement('button');
+            remove.className = 'delete';
+            remove.innerHTML = '&times;';
+
+            remove.onclick = function() {
+                tasks.splice(index, 1);
+                saveTasks();
+                renderTasks();
+            };
+
+            item.appendChild(check);
+            item.appendChild(label);
+            item.appendChild(remove);
+
+            list.appendChild(item);
+
+        })(i);
+    }
+}
+
+function addTask() {
+
+    var input = document.getElementById('taskInput');
+    var value = input.value.replace(/^\s+|\s+$/g, '');
+
+    if (!value) return;
+
+    tasks.push({
+        text: value,
+        done: false
+    });
+
+    input.value = '';
+
+    saveTasks();
+    renderTasks();
+}
+
+/* POMODORO */
+
+var remaining = 25 * 60;
+var timerRunning = false;
+var timerInterval = null;
+
+function showTimer() {
+
+    var minutes = Math.floor(remaining / 60);
+    var seconds = remaining % 60;
+
+    if (minutes < 10) minutes = '0' + minutes;
+    if (seconds < 10) seconds = '0' + seconds;
+
+    document.getElementById('timer').innerHTML =
+        minutes + ':' + seconds;
+}
+
+function startTimer() {
+
+    if (timerRunning) return;
+
+    timerRunning = true;
+
+    timerInterval = setInterval(function() {
+
+        if (remaining > 0) {
+            remaining--;
+            showTimer();
+        } else {
+            clearInterval(timerInterval);
+            timerRunning = false;
+            alert('Sessione completata! Fai una pausa.');
+        }
+
+    }, 1000);
+}
+
+function pauseTimer() {
+
+    clearInterval(timerInterval);
+    timerRunning = false;
+}
+
+function resetTimer() {
+
+    clearInterval(timerInterval);
+    timerRunning = false;
+    remaining = 25 * 60;
+    showTimer();
+}
+
+/* COMPLEANNO */
+
+function updateBirthday() {
+
+    var now = new Date();
+    var year = now.getFullYear();
+
+    var today = Date.UTC(
+        year, now.getMonth(), now.getDate()
+    );
+
+    var next = Date.UTC(
+        year, BIRTH_MONTH, BIRTH_DAY
+    );
+
+    if (next < today) {
+        year++;
+        next = Date.UTC(
+            year, BIRTH_MONTH, BIRTH_DAY
+        );
+    }
+
+    var days = Math.round(
+        (next - today) / 86400000
+    );
+
+    var age = year - BIRTH_YEAR;
+
+    document.getElementById('countdown').innerHTML =
+        days === 0 ? 'OGGI!' : days;
+
+    document.getElementById('birthdayAge').innerHTML =
+        days === 0
+        ? 'Buon compleanno! Oggi compi ' + age + ' anni.'
+        : 'Prossimo traguardo: ' + age + ' anni';
+}
+
+/* TEMA */
+
+function toggleTheme() {
+
+    if (document.body.className.indexOf('light') !== -1) {
+        document.body.className = '';
+        save('theme', 'dark');
+    } else {
+        document.body.className = 'light';
+        save('theme', 'light');
+    }
+}
+
+/* AVVIO */
+
+if (load('theme', 'dark') === 'light') {
+    document.body.className = 'light';
+}
+
+updateClock();
+updateBirthday();
+showTimer();
+renderTasks();
+
+setInterval(updateClock, 1000);
+setInterval(updateBirthday, 60000);
+
 </script>
+
 </body>
 </html>
