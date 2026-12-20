@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Dashboard</title>
+<style>
+body{margin:0;background:#000;color:#fff;font-family:Helvetica,Arial,sans-serif;text-align:center}
+#time{font-size:200px;font-weight:200;margin-top:80px}
+#date{font-size:36px;color:#9ab}
+#meteo{font-size:44px;margin-top:60px;color:#7cf}
+#minmax{font-size:28px;color:#789;margin-top:10px}
+</style>
+</head>
+<body>
+<div id="time">--:--</div>
+<div id="date"></div>
+<div id="meteo">Meteo...</div>
+<div id="minmax"></div>
+<script>
+var giorni=['domenica','lunedì','martedì','mercoledì','giovedì','venerdì','sabato'];
+var mesi=['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
+function due(n){return n<10?'0'+n:''+n;}
+function orologio(){
+ var d=new Date();
+ document.getElementById('time').innerHTML=due(d.getHours())+':'+due(d.getMinutes());
+ document.getElementById('date').innerHTML=giorni[d.getDay()]+' '+d.getDate()+' '+mesi[d.getMonth()];
+}
+function meteo(){
+ var x=new XMLHttpRequest();
+ x.open('GET','https://api.open-meteo.com/v1/forecast?latitude=40.17&longitude=18.17&current_weather=true&daily=temperature_2m_max,temperature_2m_min&timezone=Europe%2FRome');
+ x.onreadystatechange=function(){
+  if(x.readyState!==4)return;
+  if(x.status===200){
+   var r=JSON.parse(x.responseText);
+   document.getElementById('meteo').innerHTML='Galatina '+Math.round(r.current_weather.temperature)+'°C';
+   document.getElementById('minmax').innerHTML='min '+Math.round(r.daily.temperature_2m_min[0])+'° / max '+Math.round(r.daily.temperature_2m_max[0])+'°';
+  }else{
+   document.getElementById('meteo').innerHTML='Meteo non disponibile';
+  }
+ };
+ x.send();
+}
+orologio();setInterval(orologio,1000);
+meteo();setInterval(meteo,600000);
+</script>
+</body>
+</html>
