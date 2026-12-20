@@ -4,154 +4,504 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>JARVIS - Stark System</title>
+<title>J.A.R.V.I.S. - Network Operations</title>
 
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;width:100%;height:100%;overflow:hidden}
 body{
- background:#050b12;color:#d9efff;
+ background:#030a12;
+ color:#d9efff;
  font-family:Helvetica,Arial,sans-serif;
 }
+
+/* HEADER */
 .topbar{
- height:65px;background:#081521;
- border-bottom:1px solid #164967;
- display:flex;align-items:center;
- justify-content:space-between;padding:0 22px;
+ height:58px;
+ background:#071522;
+ border-bottom:1px solid #164b69;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ padding:0 20px;
 }
-.brand{font-size:20px;letter-spacing:4px;color:#75d6ff;font-weight:bold}
-.brand small{display:block;font-size:9px;letter-spacing:3px;color:#547e99;margin-top:3px}
+.brand{
+ font-size:19px;
+ letter-spacing:4px;
+ color:#70d9ff;
+ font-weight:bold;
+}
+.brand small{
+ display:block;
+ font-size:8px;
+ letter-spacing:3px;
+ color:#537f9c;
+ margin-top:3px;
+}
+.header-right{
+ display:flex;
+ align-items:center;
+ gap:22px;
+}
+.system-status{
+ font-size:9px;
+ letter-spacing:2px;
+ color:#59e8b0;
+}
+.status-dot{
+ display:inline-block;
+ width:7px;height:7px;
+ border-radius:50%;
+ background:#55e8ad;
+ box-shadow:0 0 9px #55e8ad;
+ margin-right:6px;
+}
 .clock{text-align:right}
-#clock{font-size:27px;color:#83dfff;letter-spacing:2px}
-#date{font-size:11px;color:#789db4}
+#clock{
+ font-size:25px;
+ color:#83dfff;
+ letter-spacing:2px;
+}
+#date{font-size:10px;color:#7198b1}
+
+/* MAIN LAYOUT - OLD SAFARI COMPATIBLE */
 .main{
- height:calc(100% - 65px);
- padding:12px;display:grid;
- grid-template-columns:1fr 1fr;
- grid-template-rows:1fr 1fr;
- gap:12px;
+ height:calc(100% - 58px);
+ padding:10px;
+}
+.row{
+ height:50%;
+ width:100%;
+ display:flex;
 }
 .panel{
- min-width:0;min-height:0;
- background:#091824;border:1px solid #164765;
- border-radius:5px;padding:13px;
- position:relative;display:flex;
- flex-direction:column;overflow:hidden;
- box-shadow:inset 0 0 20px rgba(0,150,255,.04);
+ width:50%;
+ height:calc(100% - 10px);
+ margin:5px;
+ min-width:0;
+ min-height:0;
+ background:#071622;
+ border:1px solid #17435e;
+ border-radius:4px;
+ padding:11px;
+ position:relative;
+ overflow:hidden;
+ display:flex;
+ flex-direction:column;
+ box-shadow:inset 0 0 25px rgba(0,140,220,.045);
 }
 .panel:before{
- content:"";position:absolute;top:0;left:0;
- width:40px;height:2px;background:#4bcaff;
- box-shadow:0 0 8px #4bcaff;
+ content:"";
+ position:absolute;
+ top:0;left:0;
+ width:45px;height:2px;
+ background:#4bcaff;
+ box-shadow:0 0 10px #4bcaff;
+}
+.panel:after{
+ content:"";
+ position:absolute;
+ right:0;bottom:0;
+ width:25px;height:2px;
+ background:#164d6b;
 }
 .heading{
- font-size:11px;letter-spacing:2px;
- color:#6ccfff;font-weight:bold;
- margin-bottom:12px;flex-shrink:0;
+ font-size:10px;
+ letter-spacing:2px;
+ color:#70d5ff;
+ font-weight:bold;
+ margin-bottom:9px;
+ flex-shrink:0;
+}
+.subheading{
+ font-size:8px;
+ color:#527e99;
+ letter-spacing:2px;
+}
+
+/* NETWORK CORE */
+.core-panel{
+ background:
+ radial-gradient(ellipse at center,#0a263b 0%,#071622 65%);
+}
+.core-layout{
+ flex:1;
+ min-height:0;
+ display:flex;
+ align-items:center;
+ justify-content:space-around;
+}
+.radar{
+ width:155px;height:155px;
+ position:relative;
+ border-radius:50%;
+ border:1px solid #1c6586;
+ background:
+ repeating-radial-gradient(circle,transparent 0,transparent 23px,rgba(49,155,202,.18) 24px,transparent 25px);
+ box-shadow:0 0 18px rgba(0,170,255,.13),inset 0 0 20px rgba(0,160,255,.08);
+ flex-shrink:0;
+}
+.radar:before,.radar:after{
+ content:"";
+ position:absolute;
+ background:rgba(48,151,192,.25);
+}
+.radar:before{
+ width:1px;height:100%;left:50%;top:0;
+}
+.radar:after{
+ height:1px;width:100%;top:50%;left:0;
+}
+.radar-sweep{
+ position:absolute;
+ width:50%;height:50%;
+ top:0;left:50%;
+ transform-origin:0 100%;
+ background:linear-gradient(45deg,rgba(44,211,255,.22),transparent 75%);
+ border-right:1px solid rgba(77,216,255,.6);
+ border-radius:0 100% 0 0;
+ animation:sweep 5s linear infinite;
+}
+.radar-center{
+ position:absolute;
+ width:13px;height:13px;
+ border-radius:50%;
+ background:#71e4ff;
+ top:calc(50% - 6px);
+ left:calc(50% - 6px);
+ box-shadow:0 0 14px #42cfff;
+}
+.radar-point{
+ position:absolute;
+ width:5px;height:5px;
+ background:#6ce8ff;
+ border-radius:50%;
+ box-shadow:0 0 8px #48d5ff;
+}
+.point-one{top:29%;left:68%}
+.point-two{top:65%;left:27%}
+.point-three{top:72%;left:73%}
+@keyframes sweep{
+ from{transform:rotate(0deg)}
+ to{transform:rotate(360deg)}
+}
+.core-info{text-align:center}
+.core-label{
+ font-size:9px;
+ letter-spacing:3px;
+ color:#5d9bb8;
+ margin-bottom:8px;
+}
+.core-title{
+ font-size:21px;
+ letter-spacing:3px;
+ color:#72dfff;
+ text-shadow:0 0 12px rgba(56,196,255,.5);
+}
+.core-line{
+ width:100px;height:1px;
+ background:#1b6689;
+ margin:10px auto;
+}
+.core-detail{
+ color:#6f9bb5;
+ font-size:9px;
+ letter-spacing:1px;
+ line-height:1.8;
+}
+
+/* WORKDAY */
+.workday{
+ border-top:1px solid #173b53;
+ padding-top:9px;
+ margin-top:6px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ flex-shrink:0;
+}
+.workday-label{
+ font-size:9px;
+ color:#6ba9c6;
+ letter-spacing:2px;
+}
+.workday-time{
+ font-size:23px;
+ color:#65dcff;
+ letter-spacing:2px;
+ font-variant-numeric:tabular-nums;
+}
+.workday-state{
+ font-size:8px;
+ color:#65cfae;
+ letter-spacing:1px;
+ text-align:right;
+}
+.work-progress{
+ width:100%;height:3px;
+ background:#142c40;
+ margin-top:7px;
+}
+#workProgress{
+ height:3px;width:0%;
+ background:#4bcaff;
+ box-shadow:0 0 7px #4bcaff;
+}
+
+/* INCOMING DATA */
+.message-box{
+ flex:1;
+ min-height:0;
+ border:1px solid #173b53;
+ background:#06121d;
+ padding:10px;
+ overflow:auto;
+}
+.message-status{
+ color:#61d6ff;
+ font-size:9px;
+ letter-spacing:2px;
+ margin-bottom:12px;
+}
+.message-empty{
+ text-align:center;
+ color:#537b94;
+ font-size:11px;
+ line-height:1.8;
+ padding:12px 5px;
+}
+.message-empty strong{
+ display:block;
+ font-size:19px;
+ color:#286484;
+ letter-spacing:3px;
+ margin-bottom:7px;
+}
+.message-item{
+ padding:8px 0;
+ border-bottom:1px solid #17364b;
+ font-size:11px;
+ line-height:1.5;
+ overflow-wrap:anywhere;
+}
+.message-time{
+ color:#4f9abd;
+ font-size:8px;
+ letter-spacing:1px;
+ margin-bottom:4px;
+}
+.message-text{color:#c8e8f7}
+.message-footer{
+ font-size:8px;
+ color:#456e87;
+ letter-spacing:1px;
+ margin-top:8px;
+}
+
+/* MISSION CONTROL */
+.priority{
+ display:flex;
+ align-items:center;
+ gap:8px;
+ margin-bottom:7px;
+}
+.priority b{
+ color:#56caff;
+ font-size:12px;
 }
 input,textarea{
- background:#07121c;border:1px solid #1b4862;
- border-radius:3px;color:#d9efff;
- padding:9px;font:13px Helvetica,Arial,sans-serif;
+ background:#06121c;
+ border:1px solid #1b4862;
+ border-radius:3px;
+ color:#d9efff;
+ padding:8px;
+ font:12px Helvetica,Arial,sans-serif;
  outline:none;
 }
 input:focus,textarea:focus{border-color:#55caff}
+.priority input{flex:1;min-width:0}
+.task-input{display:flex;gap:6px}
+.task-input input{flex:1;min-width:0}
 button{
- background:#103b55;border:1px solid #2782ad;
- color:#91ddff;padding:8px 11px;
- border-radius:3px;font-size:11px;
+ background:#103b55;
+ border:1px solid #2782ad;
+ color:#91ddff;
+ padding:7px 10px;
+ border-radius:3px;
+ font-size:10px;
+ cursor:pointer;
 }
 button:active{background:#17658a}
-.priority{
- display:flex;align-items:center;gap:8px;
- margin-bottom:8px;
+.task-list{
+ overflow:auto;
+ flex:1;
+ margin-top:7px;
 }
-.priority input{flex:1;min-width:0}
-.priority b{color:#5fcaff;font-size:13px}
-.task-input{display:flex;gap:7px}
-.task-input input{flex:1;min-width:0}
-.task-list{overflow:auto;flex:1;margin-top:8px}
 .task{
- display:flex;align-items:center;gap:8px;
- padding:7px 0;border-bottom:1px solid #17354b;
- font-size:12px;
+ display:flex;
+ align-items:center;
+ gap:7px;
+ padding:6px 0;
+ border-bottom:1px solid #17354b;
+ font-size:11px;
 }
-.task span{flex:1;overflow-wrap:anywhere}
-.task.done span{text-decoration:line-through;opacity:.5}
-.task input{width:17px;height:17px}
-.delete{background:none;border:0;color:#ff7184;font-size:18px}
-.stats{
- display:flex;justify-content:space-around;
- align-items:center;flex:1;text-align:center;
+.task span{
+ flex:1;
+ overflow-wrap:anywhere;
 }
-.stat strong{display:block;font-size:32px;color:#6dd2ff;font-weight:300}
-.stat span{font-size:9px;letter-spacing:1px;color:#779bb1}
+.task.done span{
+ text-decoration:line-through;
+ opacity:.45;
+}
+.task input{width:16px;height:16px}
+.delete{
+ background:none;
+ border:0;
+ color:#ff7184;
+ font-size:17px;
+ padding:1px 5px;
+}
+.panel-footer{
+ margin-top:auto;
+ padding-top:7px;
+ color:#426b84;
+ font-size:8px;
+ letter-spacing:2px;
+}
+
+/* PERFORMANCE */
+.performance-content{
+ display:flex;
+ flex:1;
+ align-items:center;
+ justify-content:space-around;
+ text-align:center;
+}
+.stat strong{
+ display:block;
+ font-size:27px;
+ color:#68d6ff;
+ font-weight:300;
+}
+.stat span{
+ font-size:8px;
+ letter-spacing:1px;
+ color:#719bb1;
+}
 .progress{
- height:5px;background:#142d40;margin:5px 0 12px;
+ height:4px;
+ background:#142d40;
+ margin:5px 0 10px;
 }
 #progressBar{
- height:5px;width:0%;background:#48caff;
+ height:4px;width:0%;
+ background:#48caff;
  box-shadow:0 0 8px #48caff;
 }
-.timer-area{
- flex:1;display:flex;align-items:center;
- justify-content:center;gap:30px;
+
+/* FOCUS */
+.focus-content{
+ flex:1;
+ display:flex;
+ align-items:center;
+ justify-content:space-around;
+ min-height:0;
 }
 .hud{
- width:145px;height:145px;position:relative;
- display:flex;align-items:center;justify-content:center;
+ width:125px;height:125px;
+ position:relative;
+ display:flex;
+ align-items:center;
+ justify-content:center;
  flex-shrink:0;
 }
 .ring{
- position:absolute;width:135px;height:135px;
- border:2px solid #174b6a;border-radius:50%;
+ position:absolute;
+ width:118px;height:118px;
+ border:2px solid #174b6a;
+ border-radius:50%;
  border-top-color:#57d3ff;
  border-bottom-color:#57d3ff;
  box-shadow:0 0 13px rgba(0,180,255,.15);
 }
 .running .ring{animation:rotate 8s linear infinite}
 .ring2{
- position:absolute;width:113px;height:113px;
- border:1px dashed #328bb5;border-radius:50%;
+ position:absolute;
+ width:99px;height:99px;
+ border:1px dashed #328bb5;
+ border-radius:50%;
 }
 .running .ring2{animation:rotate 12s linear infinite reverse}
-.core{
- position:absolute;width:85px;height:85px;
- border-radius:50%;border:1px solid #328bb5;
+.core-circle{
+ position:absolute;
+ width:73px;height:73px;
+ border-radius:50%;
+ border:1px solid #328bb5;
  background:radial-gradient(circle,#154a68,#071522 75%);
  box-shadow:0 0 22px rgba(0,170,255,.25);
 }
-.running .core{box-shadow:0 0 28px #1688bb}
+.running .core-circle{box-shadow:0 0 28px #1688bb}
 #timer{
- position:relative;font-size:25px;
- color:#a0e8ff;letter-spacing:1px;
+ position:relative;
+ font-size:22px;
+ color:#a0e8ff;
+ letter-spacing:1px;
  font-variant-numeric:tabular-nums;
 }
+@keyframes rotate{
+ from{transform:rotate(0)}
+ to{transform:rotate(360deg)}
+}
+.timer-status{
+ color:#719bb5;
+ font-size:8px;
+ letter-spacing:2px;
+ text-align:center;
+ margin-top:4px;
+}
 .timer-controls{
- display:flex;flex-direction:column;gap:8px;
+ display:flex;
+ flex-direction:column;
+ gap:6px;
 }
-.timer-controls button{min-width:90px}
-@keyframes rotate{from{transform:rotate(0)}to{transform:rotate(360deg)}}
-.mode{
- color:#719bb5;font-size:10px;
- letter-spacing:2px;text-align:center;
- margin-bottom:8px;
-}
+.timer-controls button{min-width:75px}
 .footer{
- position:absolute;bottom:5px;right:13px;
- color:#345e77;font-size:8px;letter-spacing:2px;
+ position:absolute;
+ bottom:5px;right:10px;
+ color:#345e77;
+ font-size:7px;
+ letter-spacing:2px;
 }
+
+/* SMALL SCREENS */
 @media(max-height:650px){
- .topbar{height:48px}
- .main{height:calc(100% - 48px);padding:7px;gap:7px}
- .panel{padding:9px}
- .heading{margin-bottom:7px}
- .hud{width:115px;height:115px}
- .ring{width:108px;height:108px}
- .ring2{width:90px;height:90px}
- .core{width:68px;height:68px}
- #timer{font-size:21px}
- .stat strong{font-size:25px}
+ .topbar{height:45px;padding:0 12px}
+ .brand{font-size:15px}
+ #clock{font-size:20px}
+ .main{height:calc(100% - 45px);padding:5px}
+ .row{height:50%}
+ .panel{height:calc(100% - 6px);margin:3px;padding:8px}
+ .heading{margin-bottom:6px}
+ .radar{width:115px;height:115px}
+ .core-title{font-size:17px}
+ .workday{padding-top:5px;margin-top:3px}
+ .workday-time{font-size:19px}
+ .hud{width:100px;height:100px}
+ .ring{width:95px;height:95px}
+ .ring2{width:80px;height:80px}
+ .core-circle{width:62px;height:62px}
+ #timer{font-size:19px}
+ .stat strong{font-size:22px}
+ .priority{margin-bottom:4px}
+ input{padding:6px}
+}
+@media(max-width:480px){
+ .system-status{display:none}
+ .header-right{gap:5px}
+ .radar{width:95px;height:95px}
+ .core-title{font-size:15px}
+ .core-detail{font-size:8px}
+ .workday-time{font-size:17px}
 }
 </style>
 </head>
@@ -161,38 +511,120 @@ button:active{background:#17658a}
 <header class="topbar">
  <div class="brand">
  J.A.R.V.I.S.
- <small>STARK PERSONAL SYSTEM</small>
+ <small>STARK NETWORK OPERATIONS</small>
  </div>
- <div class="clock">
-  <div id="clock">--:--:--</div>
-  <div id="date"></div>
+ <div class="header-right">
+  <div class="system-status">
+   <span class="status-dot"></span>SYSTEM ONLINE
+  </div>
+  <div class="clock">
+   <div id="clock">--:--:--</div>
+   <div id="date"></div>
+  </div>
  </div>
 </header>
 
 <main class="main">
 
-<section class="panel">
- <div class="heading">01 / MISSION CONTROL</div>
- <div class="priority"><b>01</b><input id="p1" placeholder="Priorità principale"></div>
- <div class="priority"><b>02</b><input id="p2" placeholder="Seconda priorità"></div>
- <div class="priority"><b>03</b><input id="p3" placeholder="Terza priorità"></div>
- <div style="margin-top:auto;color:#547e99;font-size:10px;letter-spacing:2px">
- DAILY OBJECTIVES // STARK SYSTEM
+<!-- TOP ROW -->
+<div class="row">
+
+<section class="panel core-panel">
+ <div class="heading">01 / NETWORK CORE</div>
+ <div class="core-layout">
+  <div class="radar">
+   <div class="radar-sweep"></div>
+   <div class="radar-center"></div>
+   <div class="radar-point point-one"></div>
+   <div class="radar-point point-two"></div>
+   <div class="radar-point point-three"></div>
+  </div>
+  <div class="core-info">
+   <div class="core-label">STARK SYSTEM</div>
+   <div class="core-title">ONLINE</div>
+   <div class="core-line"></div>
+   <div class="core-detail">
+    NETWORK STATUS: ACTIVE<br>
+    LOCAL MODE: ENABLED<br>
+    SECURITY: STANDBY
+   </div>
+  </div>
  </div>
+
+ <div class="workday">
+  <div>
+   <div class="workday-label">WORKDAY COUNTDOWN</div>
+   <div class="workday-time" id="workCountdown">--:--:--</div>
+  </div>
+  <div class="workday-state" id="workState">CALCULATING...</div>
+ </div>
+ <div class="work-progress"><div id="workProgress"></div></div>
 </section>
 
 <section class="panel">
- <div class="heading">02 / TASK MANAGER</div>
+ <div class="heading">02 / INCOMING DATA</div>
+ <div class="message-box" id="messageBox">
+  <div class="message-status" id="messageStatus">
+   DATA CHANNEL // STANDBY
+  </div>
+  <div class="message-empty" id="messageEmpty">
+   <strong>NO DATA</strong>
+   Nessun nuovo messaggio ricevuto.<br>
+   Il canale Apple Notes sarà attivato<br>
+   dopo la configurazione del collegamento.
+  </div>
+ </div>
+ <div class="message-footer">
+  APPLE NOTES BRIDGE // NOT CONFIGURED
+ </div>
+</section>
+
+</div>
+
+<!-- BOTTOM ROW -->
+<div class="row">
+
+<section class="panel">
+ <div class="heading">03 / MISSION CONTROL</div>
+
+ <div class="subheading" style="margin-bottom:7px">
+ DAILY PRIORITIES
+ </div>
+
+ <div class="priority">
+  <b>01</b>
+  <input id="p1" placeholder="Priorità principale">
+ </div>
+ <div class="priority">
+  <b>02</b>
+  <input id="p2" placeholder="Seconda priorità">
+ </div>
+ <div class="priority">
+  <b>03</b>
+  <input id="p3" placeholder="Terza priorità">
+ </div>
+
+ <div class="subheading" style="margin:5px 0 7px">
+ TASK MANAGER
+ </div>
+
  <div class="task-input">
   <input id="taskInput" placeholder="Nuova attività...">
   <button onclick="addTask()">+ ADD</button>
  </div>
  <div id="taskList" class="task-list"></div>
+
+ <div class="panel-footer">
+  MISSION OBJECTIVES // ACTIVE
+ </div>
 </section>
 
 <section class="panel">
- <div class="heading">03 / PERFORMANCE CENTER</div>
- <div class="stats">
+ <div class="heading">04 / PERFORMANCE & FOCUS</div>
+
+ <div class="subheading">DAILY PERFORMANCE MONITOR</div>
+
+ <div class="performance-content">
   <div class="stat">
    <strong id="completed">0</strong>
    <span>TASK CHIUSE</span>
@@ -206,24 +638,26 @@ button:active{background:#17658a}
    <span>MIN FOCUS</span>
   </div>
  </div>
- <div class="progress"><div id="progressBar"></div></div>
- <div style="text-align:center;color:#547e99;font-size:10px;letter-spacing:2px">
- DAILY PERFORMANCE MONITOR
- </div>
-</section>
 
-<section class="panel">
- <div class="heading">04 / FOCUS PROTOCOL</div>
- <div class="timer-area">
+ <div class="progress">
+  <div id="progressBar"></div>
+ </div>
+
+ <div class="subheading" style="margin:5px 0 3px">
+ FOCUS PROTOCOL
+ </div>
+
+ <div class="focus-content">
   <div>
    <div class="hud" id="hud">
     <div class="ring"></div>
     <div class="ring2"></div>
-    <div class="core"></div>
+    <div class="core-circle"></div>
     <div id="timer">25:00</div>
    </div>
-   <div class="mode" id="timerStatus">STANDBY</div>
+   <div class="timer-status" id="timerStatus">STANDBY</div>
   </div>
+
   <div class="timer-controls">
    <button onclick="startTimer()">▶ START</button>
    <button onclick="pauseTimer()">PAUSE</button>
@@ -232,8 +666,11 @@ button:active{background:#17658a}
    <button onclick="setDuration(50)">50 MIN</button>
   </div>
  </div>
+
+ <div class="footer">STARK PERFORMANCE SYSTEM</div>
 </section>
 
+</div>
 </main>
 
 <script>
@@ -249,22 +686,80 @@ function load(k,d){
  }catch(e){return d}
 }
 
-/* CLOCK */
+function pad(n){return n<10?'0'+n:n}
+
 var days=['Domenica','Lunedì','Martedì','Mercoledì','Giovedì','Venerdì','Sabato'];
 var months=['Gennaio','Febbraio','Marzo','Aprile','Maggio','Giugno','Luglio','Agosto','Settembre','Ottobre','Novembre','Dicembre'];
 
-function pad(n){return n<10?'0'+n:n}
-
+/* CLOCK */
 function clockUpdate(){
  var d=new Date();
  document.getElementById('clock').innerHTML=
- pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds());
+  pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds());
+
  document.getElementById('date').innerHTML=
- days[d.getDay()]+' '+d.getDate()+' '+months[d.getMonth()]+' '+d.getFullYear();
+  days[d.getDay()]+' '+d.getDate()+' '+months[d.getMonth()]+' '+d.getFullYear();
+}
+
+/* WORKDAY COUNTDOWN */
+function nextWorkday(d){
+ var next=new Date(d.getFullYear(),d.getMonth(),d.getDate(),18,30,0);
+ next.setDate(next.getDate()+1);
+
+ while(next.getDay()===0 || next.getDay()===6){
+  next.setDate(next.getDate()+1);
+ }
+ return next;
+}
+
+function workdayUpdate(){
+ var now=new Date();
+ var day=now.getDay();
+ var start=new Date(now.getFullYear(),now.getMonth(),now.getDate(),9,0,0);
+ var end=new Date(now.getFullYear(),now.getMonth(),now.getDate(),18,30,0);
+
+ var target;
+ var state='';
+ var progress=0;
+
+ if(day===0 || day===6){
+  target=nextWorkday(now);
+  state='WEEKEND MODE';
+ }else if(now>=end){
+  target=nextWorkday(now);
+  state='WORKDAY COMPLETED';
+ }else if(now<start){
+  target=end;
+  state='WORKDAY STARTS AT 09:00';
+ }else{
+  target=end;
+  state='WORKDAY IN PROGRESS';
+ }
+
+ var diff=target.getTime()-now.getTime();
+ if(diff<0)diff=0;
+
+ var totalSeconds=Math.floor(diff/1000);
+ var hours=Math.floor(totalSeconds/3600);
+ var minutes=Math.floor((totalSeconds%3600)/60);
+ var seconds=totalSeconds%60;
+
+ document.getElementById('workCountdown').innerHTML=
+  pad(hours)+':'+pad(minutes)+':'+pad(seconds);
+ document.getElementById('workState').innerHTML=state;
+
+ if(day>=1 && day<=5 && now>=start && now<end){
+  progress=((now-start)/(end-start))*100;
+ }else if(day>=1 && day<=5 && now>=end){
+  progress=100;
+ }
+
+ document.getElementById('workProgress').style.width=progress+'%';
 }
 
 /* PRIORITIES */
 var priorityIds=['p1','p2','p3'];
+
 for(var i=0;i<priorityIds.length;i++){
  (function(id){
   var el=document.getElementById(id);
@@ -287,26 +782,35 @@ function saveTasks(){
 function renderTasks(){
  var list=document.getElementById('taskList');
  list.innerHTML='';
+
  for(var i=0;i<tasks.length;i++){
   (function(index){
    var item=document.createElement('div');
    item.className='task'+(tasks[index].done?' done':'');
+
    var check=document.createElement('input');
    check.type='checkbox';
    check.checked=tasks[index].done;
+
    check.onchange=function(){
     tasks[index].done=check.checked;
-    saveTasks();renderTasks();
+    saveTasks();
+    renderTasks();
    };
+
    var label=document.createElement('span');
    label.appendChild(document.createTextNode(tasks[index].text));
+
    var del=document.createElement('button');
    del.className='delete';
    del.innerHTML='×';
+
    del.onclick=function(){
     tasks.splice(index,1);
-    saveTasks();renderTasks();
+    saveTasks();
+    renderTasks();
    };
+
    item.appendChild(check);
    item.appendChild(label);
    item.appendChild(del);
@@ -319,10 +823,13 @@ function renderTasks(){
 function addTask(){
  var el=document.getElementById('taskInput');
  var v=el.value.replace(/^\s+|\s+$/g,'');
+
  if(!v)return;
+
  tasks.push({text:v,done:false});
  el.value='';
- saveTasks();renderTasks();
+ saveTasks();
+ renderTasks();
 }
 
 document.getElementById('taskInput').onkeypress=function(e){
@@ -335,47 +842,53 @@ var todayKey=(function(){
  var d=new Date();
  return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
 })();
+
 var focusKey='focus_'+todayKey;
 var focusTotal=parseInt(load(focusKey,'0'),10)||0;
 
 function updatePerformance(){
  var done=0;
+
  for(var i=0;i<tasks.length;i++){
   if(tasks[i].done)done++;
  }
+
  var percent=tasks.length?Math.round(done/tasks.length*100):0;
+
  document.getElementById('completed').innerHTML=done;
  document.getElementById('percentage').innerHTML=percent+'%';
  document.getElementById('progressBar').style.width=percent+'%';
  document.getElementById('focusMinutes').innerHTML=focusTotal;
 }
 
-/* TIMER */
+/* FOCUS TIMER */
 var duration=25*60;
 var remaining=duration;
 var running=false;
 var interval=null;
-var sessionStarted=false;
+var sessionRecorded=false;
 
 function showTimer(){
  document.getElementById('timer').innerHTML=
- pad(Math.floor(remaining/60))+':'+pad(remaining%60);
+  pad(Math.floor(remaining/60))+':'+pad(remaining%60);
 }
 
 function setDuration(min){
  if(running)return;
+
  duration=min*60;
  remaining=duration;
- sessionStarted=false;
+ sessionRecorded=false;
+
  document.getElementById('timerStatus').innerHTML='STANDBY';
  document.getElementById('hud').className='hud';
  showTimer();
 }
 
 function startTimer(){
- if(running||remaining<=0)return;
+ if(running || remaining<=0)return;
+
  running=true;
- sessionStarted=true;
  document.getElementById('hud').className='hud running';
  document.getElementById('timerStatus').innerHTML='FOCUS ACTIVE';
 
@@ -383,42 +896,124 @@ function startTimer(){
   if(remaining>0){
    remaining--;
    showTimer();
-  }else{
+  }
+
+  if(remaining<=0){
    clearInterval(interval);
+   interval=null;
    running=false;
+
    document.getElementById('hud').className='hud';
    document.getElementById('timerStatus').innerHTML='SESSION COMPLETE';
-   focusTotal+=Math.round(duration/60);
-   save(focusKey,focusTotal);
-   updatePerformance();
+
+   if(!sessionRecorded){
+    focusTotal+=Math.round(duration/60);
+    save(focusKey,focusTotal);
+    sessionRecorded=true;
+    updatePerformance();
+   }
+
    alert('J.A.R.V.I.S.: sessione completata. Ottimo lavoro.');
   }
  },1000);
 }
 
 function pauseTimer(){
- clearInterval(interval);
+ if(interval){
+  clearInterval(interval);
+  interval=null;
+ }
  running=false;
  document.getElementById('hud').className='hud';
  document.getElementById('timerStatus').innerHTML='PAUSED';
 }
 
 function resetTimer(){
- clearInterval(interval);
+ if(interval){
+  clearInterval(interval);
+  interval=null;
+ }
+
  running=false;
  remaining=duration;
+ sessionRecorded=false;
+
  document.getElementById('hud').className='hud';
  document.getElementById('timerStatus').innerHTML='STANDBY';
  showTimer();
 }
 
+/* INCOMING DATA - FUTURE CONNECTION */
+var NOTES_FEED_URL='';
+
+function loadIncomingNotes(){
+ if(!NOTES_FEED_URL)return;
+
+ var xhr=new XMLHttpRequest();
+
+ xhr.onreadystatechange=function(){
+  if(xhr.readyState===4 && xhr.status===200){
+   try{
+    var data=JSON.parse(xhr.responseText);
+    renderIncomingNotes(data);
+   }catch(e){}
+  }
+ };
+
+ xhr.open('GET',NOTES_FEED_URL,true);
+ xhr.send(null);
+}
+
+function renderIncomingNotes(data){
+ var box=document.getElementById('messageBox');
+ box.innerHTML='';
+
+ var status=document.createElement('div');
+ status.className='message-status';
+ status.innerHTML='DATA CHANNEL // CONNECTED';
+ box.appendChild(status);
+
+ if(!data || !data.notes || !data.notes.length){
+  var empty=document.createElement('div');
+  empty.className='message-empty';
+  empty.innerHTML='<strong>NO DATA</strong>Nessun nuovo messaggio ricevuto.';
+  box.appendChild(empty);
+  return;
+ }
+
+ for(var i=0;i<data.notes.length;i++){
+  var note=document.createElement('div');
+  note.className='message-item';
+
+  var time=document.createElement('div');
+  time.className='message-time';
+  time.appendChild(document.createTextNode(data.notes[i].time || 'INCOMING MESSAGE'));
+
+  var content=document.createElement('div');
+  content.className='message-text';
+  content.appendChild(document.createTextNode(data.notes[i].text || ''));
+
+  note.appendChild(time);
+  note.appendChild(content);
+  box.appendChild(note);
+ }
+}
+
 /* START */
 clockUpdate();
+workdayUpdate();
 setInterval(clockUpdate,1000);
+setInterval(workdayUpdate,1000);
+
 renderTasks();
 showTimer();
 updatePerformance();
 
+if(NOTES_FEED_URL){
+ loadIncomingNotes();
+ setInterval(loadIncomingNotes,30000);
+}
 </script>
+
 </body>
 </html>
