@@ -8,15 +8,15 @@
 body{margin:0;background:#000;color:#fff;font-family:Helvetica,Arial,sans-serif;text-align:center}
 #time{font-size:200px;font-weight:200;margin-top:80px}
 #date{font-size:36px;color:#9ab}
-#meteo{font-size:44px;margin-top:60px;color:#7cf}
-#minmax{font-size:28px;color:#789;margin-top:10px}
+#cd{font-size:44px;margin-top:60px;color:#7cf}
+#anni{font-size:28px;color:#789;margin-top:10px}
 </style>
 </head>
 <body>
 <div id="time">--:--</div>
 <div id="date"></div>
-<div id="meteo">Meteo...</div>
-<div id="minmax"></div>
+<div id="cd"></div>
+<div id="anni"></div>
 <script>
 var giorni=['domenica','lunedì','martedì','mercoledì','giovedì','venerdì','sabato'];
 var mesi=['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
@@ -26,26 +26,21 @@ function orologio(){
  document.getElementById('time').innerHTML=due(d.getHours())+':'+due(d.getMinutes());
  document.getElementById('date').innerHTML=giorni[d.getDay()]+' '+d.getDate()+' '+mesi[d.getMonth()];
 }
-function errore(t){document.getElementById('meteo').innerHTML='Meteo: '+t;}
-function meteo(){
- var x=new XMLHttpRequest();
- x.open('GET','https://api.open-meteo.com/v1/forecast?latitude=40.17&longitude=18.17&current_weather=true&daily=temperature_2m_max,temperature_2m_min&timezone=Europe/Rome');
- x.onerror=function(){errore('errore di rete');};
- x.timeout=15000;
- x.ontimeout=function(){errore('timeout');};
- x.onreadystatechange=function(){
-  if(x.readyState!==4)return;
-  if(x.status!==200){errore('stato '+x.status);return;}
-  try{
-   var r=JSON.parse(x.responseText);
-   document.getElementById('meteo').innerHTML='Galatina '+Math.round(r.current_weather.temperature)+'°C';
-   document.getElementById('minmax').innerHTML='min '+Math.round(r.daily.temperature_2m_min[0])+'° / max '+Math.round(r.daily.temperature_2m_max[0])+'°';
-  }catch(e){errore('dati non letti');}
- };
- x.send();
+function compleanno(){
+ var o=new Date();
+ var oggi=new Date(o.getFullYear(),o.getMonth(),o.getDate());
+ var c=new Date(o.getFullYear(),2,23);
+ if(c<oggi){c=new Date(o.getFullYear()+1,2,23);}
+ var g=Math.round((c-oggi)/86400000);
+ var el=document.getElementById('cd');
+ if(g===0){el.innerHTML='Buon compleanno!';}
+ else if(g===1){el.innerHTML='Manca 1 giorno al tuo compleanno';}
+ else{el.innerHTML='Mancano '+g+' giorni al tuo compleanno';}
+ document.getElementById('anni').innerHTML='compirai '+(c.getFullYear()-1998)+' anni';
 }
-orologio();setInterval(orologio,1000);
-meteo();setInterval(meteo,600000);
+orologio();compleanno();
+setInterval(orologio,1000);
+setInterval(compleanno,60000);
 </script>
 </body>
 </html>
