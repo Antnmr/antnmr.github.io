@@ -3,1017 +3,433 @@
 <html lang="it">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>J.A.R.V.I.S. - Network Operations</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JARVIS | Network Data Center</title>
 
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;width:100%;height:100%;overflow:hidden}
 body{
- background:#030a12;
- color:#d9efff;
- font-family:Helvetica,Arial,sans-serif;
-}
-
-/* HEADER */
-.topbar{
- height:58px;
- background:#071522;
- border-bottom:1px solid #164b69;
- display:flex;
- align-items:center;
- justify-content:space-between;
- padding:0 20px;
-}
-.brand{
- font-size:19px;
- letter-spacing:4px;
- color:#70d9ff;
- font-weight:bold;
-}
-.brand small{
- display:block;
- font-size:8px;
- letter-spacing:3px;
- color:#537f9c;
- margin-top:3px;
-}
-.header-right{
- display:flex;
- align-items:center;
- gap:22px;
-}
-.system-status{
- font-size:9px;
- letter-spacing:2px;
- color:#59e8b0;
-}
-.status-dot{
- display:inline-block;
- width:7px;height:7px;
- border-radius:50%;
- background:#55e8ad;
- box-shadow:0 0 9px #55e8ad;
- margin-right:6px;
-}
-.clock{text-align:right}
-#clock{
- font-size:25px;
- color:#83dfff;
- letter-spacing:2px;
-}
-#date{font-size:10px;color:#7198b1}
-
-/* MAIN LAYOUT - OLD SAFARI COMPATIBLE */
-.main{
- height:calc(100% - 58px);
- padding:10px;
-}
-.row{
- height:50%;
- width:100%;
- display:flex;
-}
-.panel{
- width:50%;
- height:calc(100% - 10px);
- margin:5px;
- min-width:0;
- min-height:0;
- background:#071622;
- border:1px solid #17435e;
- border-radius:4px;
- padding:11px;
- position:relative;
- overflow:hidden;
- display:flex;
- flex-direction:column;
- box-shadow:inset 0 0 25px rgba(0,140,220,.045);
-}
-.panel:before{
- content:"";
- position:absolute;
- top:0;left:0;
- width:45px;height:2px;
- background:#4bcaff;
- box-shadow:0 0 10px #4bcaff;
-}
-.panel:after{
- content:"";
- position:absolute;
- right:0;bottom:0;
- width:25px;height:2px;
- background:#164d6b;
-}
-.heading{
- font-size:10px;
- letter-spacing:2px;
- color:#70d5ff;
- font-weight:bold;
- margin-bottom:9px;
- flex-shrink:0;
-}
-.subheading{
- font-size:8px;
- color:#527e99;
- letter-spacing:2px;
-}
-
-/* NETWORK CORE */
-.core-panel{
- background:
- radial-gradient(ellipse at center,#0a263b 0%,#071622 65%);
-}
-.core-layout{
- flex:1;
- min-height:0;
- display:flex;
- align-items:center;
- justify-content:space-around;
-}
-.radar{
- width:155px;height:155px;
- position:relative;
- border-radius:50%;
- border:1px solid #1c6586;
- background:
- repeating-radial-gradient(circle,transparent 0,transparent 23px,rgba(49,155,202,.18) 24px,transparent 25px);
- box-shadow:0 0 18px rgba(0,170,255,.13),inset 0 0 20px rgba(0,160,255,.08);
- flex-shrink:0;
-}
-.radar:before,.radar:after{
- content:"";
- position:absolute;
- background:rgba(48,151,192,.25);
-}
-.radar:before{
- width:1px;height:100%;left:50%;top:0;
-}
-.radar:after{
- height:1px;width:100%;top:50%;left:0;
-}
-.radar-sweep{
- position:absolute;
- width:50%;height:50%;
- top:0;left:50%;
- transform-origin:0 100%;
- background:linear-gradient(45deg,rgba(44,211,255,.22),transparent 75%);
- border-right:1px solid rgba(77,216,255,.6);
- border-radius:0 100% 0 0;
- animation:sweep 5s linear infinite;
-}
-.radar-center{
- position:absolute;
- width:13px;height:13px;
- border-radius:50%;
- background:#71e4ff;
- top:calc(50% - 6px);
- left:calc(50% - 6px);
- box-shadow:0 0 14px #42cfff;
-}
-.radar-point{
- position:absolute;
- width:5px;height:5px;
- background:#6ce8ff;
- border-radius:50%;
- box-shadow:0 0 8px #48d5ff;
-}
-.point-one{top:29%;left:68%}
-.point-two{top:65%;left:27%}
-.point-three{top:72%;left:73%}
-@keyframes sweep{
- from{transform:rotate(0deg)}
- to{transform:rotate(360deg)}
-}
-.core-info{text-align:center}
-.core-label{
- font-size:9px;
- letter-spacing:3px;
- color:#5d9bb8;
- margin-bottom:8px;
-}
-.core-title{
- font-size:21px;
- letter-spacing:3px;
- color:#72dfff;
- text-shadow:0 0 12px rgba(56,196,255,.5);
-}
-.core-line{
- width:100px;height:1px;
- background:#1b6689;
- margin:10px auto;
-}
-.core-detail{
- color:#6f9bb5;
- font-size:9px;
- letter-spacing:1px;
- line-height:1.8;
-}
-
-/* WORKDAY */
-.workday{
- border-top:1px solid #173b53;
- padding-top:9px;
- margin-top:6px;
- display:flex;
- justify-content:space-between;
- align-items:center;
- flex-shrink:0;
-}
-.workday-label{
- font-size:9px;
- color:#6ba9c6;
- letter-spacing:2px;
-}
-.workday-time{
- font-size:23px;
- color:#65dcff;
- letter-spacing:2px;
- font-variant-numeric:tabular-nums;
-}
-.workday-state{
- font-size:8px;
- color:#65cfae;
- letter-spacing:1px;
- text-align:right;
-}
-.work-progress{
- width:100%;height:3px;
- background:#142c40;
- margin-top:7px;
-}
-#workProgress{
- height:3px;width:0%;
- background:#4bcaff;
- box-shadow:0 0 7px #4bcaff;
-}
-
-/* INCOMING DATA */
-.message-box{
- flex:1;
- min-height:0;
- border:1px solid #173b53;
- background:#06121d;
- padding:10px;
- overflow:auto;
-}
-.message-status{
- color:#61d6ff;
- font-size:9px;
- letter-spacing:2px;
- margin-bottom:12px;
-}
-.message-empty{
- text-align:center;
- color:#537b94;
- font-size:11px;
- line-height:1.8;
- padding:12px 5px;
-}
-.message-empty strong{
- display:block;
- font-size:19px;
- color:#286484;
- letter-spacing:3px;
- margin-bottom:7px;
-}
-.message-item{
- padding:8px 0;
- border-bottom:1px solid #17364b;
- font-size:11px;
- line-height:1.5;
- overflow-wrap:anywhere;
-}
-.message-time{
- color:#4f9abd;
- font-size:8px;
- letter-spacing:1px;
- margin-bottom:4px;
-}
-.message-text{color:#c8e8f7}
-.message-footer{
- font-size:8px;
- color:#456e87;
- letter-spacing:1px;
- margin-top:8px;
-}
-
-/* MISSION CONTROL */
-.priority{
- display:flex;
- align-items:center;
- gap:8px;
- margin-bottom:7px;
-}
-.priority b{
- color:#56caff;
+ background:#050b14;color:#d9f6ff;
+ font-family:Arial,Helvetica,sans-serif;
  font-size:12px;
 }
+#app{height:100%;padding:10px;display:flex;flex-direction:column}
+header{
+ height:48px;min-height:48px;border-bottom:1px solid #16445d;
+ display:flex;align-items:center;justify-content:space-between;
+ padding:0 10px;margin-bottom:9px;
+}
+.logo{font-size:19px;letter-spacing:3px;color:#55dfff;font-weight:bold}
+.sub{font-size:9px;color:#6b9eb3;letter-spacing:2px;margin-top:3px}
+#clock{font-size:23px;color:#e5faff;text-align:right}
+#date{font-size:10px;color:#6c9eb4;text-align:right;margin-top:2px}
+.status{color:#55efb1;font-size:10px;letter-spacing:1px}
+.main{flex:1;min-height:0;display:flex;flex-direction:column;gap:9px}
+.row{display:flex;gap:9px;min-height:0;flex:1}
+.panel{
+ background:linear-gradient(145deg,#0b1927,#07111d);
+ border:1px solid #17435b;border-radius:5px;
+ padding:10px;min-width:0;min-height:0;overflow:hidden;
+ position:relative;
+}
+.panel:before{
+ content:"";position:absolute;top:0;left:0;width:35px;height:2px;
+ background:#27cfff;box-shadow:0 0 8px #27cfff;
+}
+.panel-title{
+ color:#54d9ff;font-size:10px;letter-spacing:2px;
+ border-bottom:1px solid #15374b;padding-bottom:7px;margin-bottom:8px;
+}
+.core{width:35%;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.countdown{width:35%}
+.notes{flex:1}
+.mission{flex:1.15}
+.performance{flex:0.85}
+.big{font-size:27px;color:#e6faff;letter-spacing:2px}
+.small{font-size:9px;color:#6997aa;letter-spacing:1px}
+.green{color:#55efb1}
+.amber{color:#ffbd61}
+.cyan{color:#55dfff}
+.radar{
+ width:125px;height:125px;border:1px solid #1c7898;border-radius:50%;
+ position:relative;margin:8px auto;
+ background:repeating-radial-gradient(circle,transparent 0,transparent 19px,#17445b 20px,#17445b 21px);
+ box-shadow:0 0 18px rgba(0,180,255,.15);
+}
+.radar:before{
+ content:"";position:absolute;left:50%;top:0;width:50%;height:50%;
+ transform-origin:0 100%;
+ background:linear-gradient(45deg,rgba(0,220,255,.35),transparent);
+ border-right:1px solid #42dfff;
+ animation:spin 5s linear infinite;
+}
+.radar:after{
+ content:"";position:absolute;width:6px;height:6px;border-radius:50%;
+ background:#63f5ff;left:50%;top:50%;box-shadow:0 0 12px #63f5ff;
+}
+@keyframes spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+.core-label{text-align:center;color:#55efb1;font-size:10px;letter-spacing:2px}
+.metric{display:flex;justify-content:space-between;margin:9px 0;color:#83aebe}
+.metric strong{color:#e4faff}
+.bar{height:5px;background:#102b3b;margin-top:5px;border-radius:5px;overflow:hidden}
+.fill{height:100%;background:#20cfff;width:0%;box-shadow:0 0 7px #20cfff}
 input,textarea{
- background:#06121c;
- border:1px solid #1b4862;
- border-radius:3px;
- color:#d9efff;
- padding:8px;
- font:12px Helvetica,Arial,sans-serif;
- outline:none;
+ background:#071521;border:1px solid #1b4b63;color:#dffaff;
+ padding:7px;font-family:Arial;width:100%;font-size:11px;
+ border-radius:3px;outline:none;
 }
-input:focus,textarea:focus{border-color:#55caff}
-.priority input{flex:1;min-width:0}
-.task-input{display:flex;gap:6px}
-.task-input input{flex:1;min-width:0}
 button{
- background:#103b55;
- border:1px solid #2782ad;
- color:#91ddff;
- padding:7px 10px;
- border-radius:3px;
- font-size:10px;
- cursor:pointer;
+ background:#0b3145;border:1px solid #28718e;color:#73e5ff;
+ padding:6px 9px;border-radius:3px;font-size:10px;
 }
-button:active{background:#17658a}
-.task-list{
- overflow:auto;
- flex:1;
- margin-top:7px;
+button:active{background:#14516b}
+.priority{display:flex;gap:5px;margin:5px 0}
+.priority input{flex:1}
+.task{display:flex;align-items:center;gap:6px;padding:5px 0;border-bottom:1px solid #123044}
+.task input{width:auto}
+.task span{flex:1;color:#c4e5ef}
+.task.done span{text-decoration:line-through;color:#527080}
+#taskList{max-height:105px;overflow:auto}
+.note{
+ border-left:2px solid #28cfff;background:#0a1c2a;
+ padding:7px;margin:6px 0;color:#d9f6ff;
+ overflow:hidden;word-wrap:break-word;
 }
-.task{
- display:flex;
- align-items:center;
- gap:7px;
- padding:6px 0;
- border-bottom:1px solid #17354b;
- font-size:11px;
-}
-.task span{
- flex:1;
- overflow-wrap:anywhere;
-}
-.task.done span{
- text-decoration:line-through;
- opacity:.45;
-}
-.task input{width:16px;height:16px}
-.delete{
- background:none;
- border:0;
- color:#ff7184;
- font-size:17px;
- padding:1px 5px;
-}
-.panel-footer{
- margin-top:auto;
- padding-top:7px;
- color:#426b84;
- font-size:8px;
- letter-spacing:2px;
-}
-
-/* PERFORMANCE */
-.performance-content{
- display:flex;
- flex:1;
- align-items:center;
- justify-content:space-around;
- text-align:center;
-}
-.stat strong{
- display:block;
- font-size:27px;
- color:#68d6ff;
- font-weight:300;
-}
-.stat span{
- font-size:8px;
- letter-spacing:1px;
- color:#719bb1;
-}
-.progress{
- height:4px;
- background:#142d40;
- margin:5px 0 10px;
-}
-#progressBar{
- height:4px;width:0%;
- background:#48caff;
- box-shadow:0 0 8px #48caff;
-}
-
-/* FOCUS */
-.focus-content{
- flex:1;
- display:flex;
- align-items:center;
- justify-content:space-around;
- min-height:0;
-}
-.hud{
- width:125px;height:125px;
- position:relative;
- display:flex;
- align-items:center;
- justify-content:center;
- flex-shrink:0;
-}
-.ring{
- position:absolute;
- width:118px;height:118px;
- border:2px solid #174b6a;
- border-radius:50%;
- border-top-color:#57d3ff;
- border-bottom-color:#57d3ff;
- box-shadow:0 0 13px rgba(0,180,255,.15);
-}
-.running .ring{animation:rotate 8s linear infinite}
-.ring2{
- position:absolute;
- width:99px;height:99px;
- border:1px dashed #328bb5;
- border-radius:50%;
-}
-.running .ring2{animation:rotate 12s linear infinite reverse}
-.core-circle{
- position:absolute;
- width:73px;height:73px;
- border-radius:50%;
- border:1px solid #328bb5;
- background:radial-gradient(circle,#154a68,#071522 75%);
- box-shadow:0 0 22px rgba(0,170,255,.25);
-}
-.running .core-circle{box-shadow:0 0 28px #1688bb}
-#timer{
- position:relative;
- font-size:22px;
- color:#a0e8ff;
- letter-spacing:1px;
- font-variant-numeric:tabular-nums;
-}
-@keyframes rotate{
- from{transform:rotate(0)}
- to{transform:rotate(360deg)}
-}
-.timer-status{
- color:#719bb5;
- font-size:8px;
- letter-spacing:2px;
- text-align:center;
- margin-top:4px;
-}
-.timer-controls{
- display:flex;
- flex-direction:column;
- gap:6px;
-}
-.timer-controls button{min-width:75px}
+.note-time{font-size:9px;color:#62c8e8;margin-bottom:4px}
+#notesList{max-height:145px;overflow:auto}
+#newTask{margin-top:7px}
+.timer{font-size:32px;text-align:center;color:#e6fbff;margin:8px 0}
+.controls{display:flex;justify-content:center;gap:5px}
 .footer{
- position:absolute;
- bottom:5px;right:10px;
- color:#345e77;
- font-size:7px;
- letter-spacing:2px;
+ height:20px;min-height:20px;margin-top:7px;
+ display:flex;justify-content:space-between;align-items:center;
+ color:#426c80;font-size:9px;letter-spacing:1px;
 }
-
-/* SMALL SCREENS */
-@media(max-height:650px){
- .topbar{height:45px;padding:0 12px}
- .brand{font-size:15px}
- #clock{font-size:20px}
- .main{height:calc(100% - 45px);padding:5px}
- .row{height:50%}
- .panel{height:calc(100% - 6px);margin:3px;padding:8px}
- .heading{margin-bottom:6px}
- .radar{width:115px;height:115px}
- .core-title{font-size:17px}
- .workday{padding-top:5px;margin-top:3px}
- .workday-time{font-size:19px}
- .hud{width:100px;height:100px}
- .ring{width:95px;height:95px}
- .ring2{width:80px;height:80px}
- .core-circle{width:62px;height:62px}
- #timer{font-size:19px}
- .stat strong{font-size:22px}
- .priority{margin-bottom:4px}
- input{padding:6px}
-}
-@media(max-width:480px){
- .system-status{display:none}
- .header-right{gap:5px}
- .radar{width:95px;height:95px}
- .core-title{font-size:15px}
- .core-detail{font-size:8px}
- .workday-time{font-size:17px}
+@media (max-height:500px){
+ #app{padding:6px}
+ header{height:38px;min-height:38px;margin-bottom:5px}
+ .main,.row{gap:5px}
+ .panel{padding:7px}
+ .radar{width:95px;height:95px;margin:4px auto}
+ .big{font-size:22px}
+ #taskList{max-height:75px}
+ #notesList{max-height:105px}
 }
 </style>
 </head>
 
 <body>
+<div id="app">
 
-<header class="topbar">
- <div class="brand">
- J.A.R.V.I.S.
- <small>STARK NETWORK OPERATIONS</small>
+<header>
+ <div>
+  <div class="logo">J.A.R.V.I.S.</div>
+  <div class="sub">STARK NETWORK DATA CENTER</div>
  </div>
- <div class="header-right">
-  <div class="system-status">
-   <span class="status-dot"></span>SYSTEM ONLINE
-  </div>
-  <div class="clock">
-   <div id="clock">--:--:--</div>
-   <div id="date"></div>
-  </div>
+ <div>
+  <div class="status">● SYSTEM ONLINE</div>
+  <div id="clock">00:00:00</div>
+  <div id="date"></div>
  </div>
 </header>
 
-<main class="main">
+<div class="main">
 
-<!-- TOP ROW -->
-<div class="row">
-
-<section class="panel core-panel">
- <div class="heading">01 / NETWORK CORE</div>
- <div class="core-layout">
-  <div class="radar">
-   <div class="radar-sweep"></div>
-   <div class="radar-center"></div>
-   <div class="radar-point point-one"></div>
-   <div class="radar-point point-two"></div>
-   <div class="radar-point point-three"></div>
+ <div class="row">
+  <div class="panel core">
+   <div class="panel-title">01 / NETWORK CORE</div>
+   <div class="radar"></div>
+   <div class="core-label">NETWORK ACTIVE</div>
+   <div class="small" style="margin-top:7px">ALL SYSTEMS NOMINAL</div>
   </div>
-  <div class="core-info">
-   <div class="core-label">STARK SYSTEM</div>
-   <div class="core-title">ONLINE</div>
-   <div class="core-line"></div>
-   <div class="core-detail">
-    NETWORK STATUS: ACTIVE<br>
-    LOCAL MODE: ENABLED<br>
-    SECURITY: STANDBY
+
+  <div class="panel countdown">
+   <div class="panel-title">02 / WORKDAY MONITOR</div>
+   <div class="small">TEMPO ALLA FINE DELLA GIORNATA</div>
+   <div class="big" id="remaining">--:--:--</div>
+   <div class="small" id="workStatus">CALCOLO IN CORSO</div>
+   <div style="margin-top:15px" class="small">AVANZAMENTO GIORNALIERO</div>
+   <div class="bar"><div class="fill" id="dayProgress"></div></div>
+   <div class="metric"><span>INIZIO</span><strong>09:00</strong></div>
+   <div class="metric"><span>FINE</span><strong>18:30</strong></div>
+   <div class="metric"><span>GIORNI</span><strong>LUN – VEN</strong></div>
+  </div>
+
+  <div class="panel notes">
+   <div class="panel-title">03 / INCOMING DATA STREAM</div>
+   <div class="small">NOTE IN ARRIVO DA IPHONE</div>
+   <div id="notesStatus" class="amber" style="margin:8px 0">BRIDGE NON CONFIGURATO</div>
+   <div id="notesList">
+    <div class="note">
+     <div class="note-time">SYSTEM MESSAGE</div>
+     In attesa di collegamento con Google Apps Script.
+    </div>
+   </div>
+   <div class="small" style="margin-top:7px">AUTO-SYNC: 30 SEC</div>
+  </div>
+ </div>
+
+ <div class="row">
+  <div class="panel mission">
+   <div class="panel-title">04 / MISSION CONTROL</div>
+   <div class="small">DAILY PRIORITIES</div>
+   <div class="priority"><input id="p1" placeholder="Priorità 01"></div>
+   <div class="priority"><input id="p2" placeholder="Priorità 02"></div>
+   <div class="priority"><input id="p3" placeholder="Priorità 03"></div>
+   <div class="small" style="margin:10px 0 5px">TASK MANAGER</div>
+   <div id="taskList"></div>
+   <div id="newTask" style="display:flex;gap:5px">
+    <input id="taskInput" placeholder="Nuova attività...">
+    <button onclick="addTask()">ADD</button>
    </div>
   </div>
- </div>
 
- <div class="workday">
-  <div>
-   <div class="workday-label">WORKDAY COUNTDOWN</div>
-   <div class="workday-time" id="workCountdown">--:--:--</div>
-  </div>
-  <div class="workday-state" id="workState">CALCULATING...</div>
- </div>
- <div class="work-progress"><div id="workProgress"></div></div>
-</section>
-
-<section class="panel">
- <div class="heading">02 / INCOMING DATA</div>
- <div class="message-box" id="messageBox">
-  <div class="message-status" id="messageStatus">
-   DATA CHANNEL // STANDBY
-  </div>
-  <div class="message-empty" id="messageEmpty">
-   <strong>NO DATA</strong>
-   Nessun nuovo messaggio ricevuto.<br>
-   Il canale Apple Notes sarà attivato<br>
-   dopo la configurazione del collegamento.
+  <div class="panel performance">
+   <div class="panel-title">05 / PERFORMANCE CENTER</div>
+   <div class="metric"><span>TASK COMPLETATI</span><strong id="completed">0</strong></div>
+   <div class="metric"><span>TASK TOTALI</span><strong id="total">0</strong></div>
+   <div class="metric"><span>FOCUS MINUTES</span><strong id="focusTotal">0</strong></div>
+   <div class="small" style="margin-top:15px">FOCUS PROTOCOL</div>
+   <div class="timer" id="timer">25:00</div>
+   <div class="controls">
+    <button onclick="startTimer()">START</button>
+    <button onclick="pauseTimer()">PAUSE</button>
+    <button onclick="resetTimer()">RESET</button>
+   </div>
+   <div class="controls" style="margin-top:7px">
+    <button onclick="setTimer(25)">25 MIN</button>
+    <button onclick="setTimer(50)">50 MIN</button>
+   </div>
+   <div class="small" style="text-align:center;margin-top:9px" id="focusStatus">STANDBY</div>
   </div>
  </div>
- <div class="message-footer">
-  APPLE NOTES BRIDGE // NOT CONFIGURED
- </div>
-</section>
 
 </div>
 
-<!-- BOTTOM ROW -->
-<div class="row">
-
-<section class="panel">
- <div class="heading">03 / MISSION CONTROL</div>
-
- <div class="subheading" style="margin-bottom:7px">
- DAILY PRIORITIES
- </div>
-
- <div class="priority">
-  <b>01</b>
-  <input id="p1" placeholder="Priorità principale">
- </div>
- <div class="priority">
-  <b>02</b>
-  <input id="p2" placeholder="Seconda priorità">
- </div>
- <div class="priority">
-  <b>03</b>
-  <input id="p3" placeholder="Terza priorità">
- </div>
-
- <div class="subheading" style="margin:5px 0 7px">
- TASK MANAGER
- </div>
-
- <div class="task-input">
-  <input id="taskInput" placeholder="Nuova attività...">
-  <button onclick="addTask()">+ ADD</button>
- </div>
- <div id="taskList" class="task-list"></div>
-
- <div class="panel-footer">
-  MISSION OBJECTIVES // ACTIVE
- </div>
-</section>
-
-<section class="panel">
- <div class="heading">04 / PERFORMANCE & FOCUS</div>
-
- <div class="subheading">DAILY PERFORMANCE MONITOR</div>
-
- <div class="performance-content">
-  <div class="stat">
-   <strong id="completed">0</strong>
-   <span>TASK CHIUSE</span>
-  </div>
-  <div class="stat">
-   <strong id="percentage">0%</strong>
-   <span>PROGRESSO</span>
-  </div>
-  <div class="stat">
-   <strong id="focusMinutes">0</strong>
-   <span>MIN FOCUS</span>
-  </div>
- </div>
-
- <div class="progress">
-  <div id="progressBar"></div>
- </div>
-
- <div class="subheading" style="margin:5px 0 3px">
- FOCUS PROTOCOL
- </div>
-
- <div class="focus-content">
-  <div>
-   <div class="hud" id="hud">
-    <div class="ring"></div>
-    <div class="ring2"></div>
-    <div class="core-circle"></div>
-    <div id="timer">25:00</div>
-   </div>
-   <div class="timer-status" id="timerStatus">STANDBY</div>
-  </div>
-
-  <div class="timer-controls">
-   <button onclick="startTimer()">▶ START</button>
-   <button onclick="pauseTimer()">PAUSE</button>
-   <button onclick="resetTimer()">RESET</button>
-   <button onclick="setDuration(25)">25 MIN</button>
-   <button onclick="setDuration(50)">50 MIN</button>
-  </div>
- </div>
-
- <div class="footer">STARK PERFORMANCE SYSTEM</div>
-</section>
-
+<div class="footer">
+ <span>STARK INDUSTRIES // PERSONAL WORKSTATION</span>
+ <span>SECURE LOCAL MODE</span>
 </div>
-</main>
+</div>
 
 <script>
-var PREFIX='personal_workstation_v1_';
-
-function save(k,v){
- try{localStorage.setItem(PREFIX+k,v)}catch(e){}
-}
-function load(k,d){
- try{
-  var v=localStorage.getItem(PREFIX+k);
-  return v===null?d:v;
- }catch(e){return d}
-}
-
-function pad(n){return n<10?'0'+n:n}
-
-var days=['Domenica','Lunedì','Martedì','Mercoledì','Giovedì','Venerdì','Sabato'];
-var months=['Gennaio','Febbraio','Marzo','Aprile','Maggio','Giugno','Luglio','Agosto','Settembre','Ottobre','Novembre','Dicembre'];
-
-/* CLOCK */
-function clockUpdate(){
- var d=new Date();
- document.getElementById('clock').innerHTML=
-  pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds());
-
- document.getElementById('date').innerHTML=
-  days[d.getDay()]+' '+d.getDate()+' '+months[d.getMonth()]+' '+d.getFullYear();
-}
-
-/* WORKDAY COUNTDOWN */
-function nextWorkday(d){
- var next=new Date(d.getFullYear(),d.getMonth(),d.getDate(),18,30,0);
- next.setDate(next.getDate()+1);
-
- while(next.getDay()===0 || next.getDay()===6){
-  next.setDate(next.getDate()+1);
- }
- return next;
-}
-
-function workdayUpdate(){
- var now=new Date();
- var day=now.getDay();
- var start=new Date(now.getFullYear(),now.getMonth(),now.getDate(),9,0,0);
- var end=new Date(now.getFullYear(),now.getMonth(),now.getDate(),18,30,0);
-
- var target;
- var state='';
- var progress=0;
-
- if(day===0 || day===6){
-  target=nextWorkday(now);
-  state='WEEKEND MODE';
- }else if(now>=end){
-  target=nextWorkday(now);
-  state='WORKDAY COMPLETED';
- }else if(now<start){
-  target=end;
-  state='WORKDAY STARTS AT 09:00';
- }else{
-  target=end;
-  state='WORKDAY IN PROGRESS';
- }
-
- var diff=target.getTime()-now.getTime();
- if(diff<0)diff=0;
-
- var totalSeconds=Math.floor(diff/1000);
- var hours=Math.floor(totalSeconds/3600);
- var minutes=Math.floor((totalSeconds%3600)/60);
- var seconds=totalSeconds%60;
-
- document.getElementById('workCountdown').innerHTML=
-  pad(hours)+':'+pad(minutes)+':'+pad(seconds);
- document.getElementById('workState').innerHTML=state;
-
- if(day>=1 && day<=5 && now>=start && now<end){
-  progress=((now-start)/(end-start))*100;
- }else if(day>=1 && day<=5 && now>=end){
-  progress=100;
- }
-
- document.getElementById('workProgress').style.width=progress+'%';
-}
-
-/* PRIORITIES */
-var priorityIds=['p1','p2','p3'];
-
-for(var i=0;i<priorityIds.length;i++){
- (function(id){
-  var el=document.getElementById(id);
-  el.value=load(id,'');
-  el.oninput=function(){save(id,el.value)};
- })(priorityIds[i]);
-}
-
-/* TASKS */
+var PREFIX="personal_workstation_v1_";
 var tasks=[];
-try{
- tasks=JSON.parse(load('tasks','[]'));
- if(!Array.isArray(tasks))tasks=[];
-}catch(e){tasks=[]}
-
-function saveTasks(){
- save('tasks',JSON.stringify(tasks));
-}
-
-function renderTasks(){
- var list=document.getElementById('taskList');
- list.innerHTML='';
-
- for(var i=0;i<tasks.length;i++){
-  (function(index){
-   var item=document.createElement('div');
-   item.className='task'+(tasks[index].done?' done':'');
-
-   var check=document.createElement('input');
-   check.type='checkbox';
-   check.checked=tasks[index].done;
-
-   check.onchange=function(){
-    tasks[index].done=check.checked;
-    saveTasks();
-    renderTasks();
-   };
-
-   var label=document.createElement('span');
-   label.appendChild(document.createTextNode(tasks[index].text));
-
-   var del=document.createElement('button');
-   del.className='delete';
-   del.innerHTML='×';
-
-   del.onclick=function(){
-    tasks.splice(index,1);
-    saveTasks();
-    renderTasks();
-   };
-
-   item.appendChild(check);
-   item.appendChild(label);
-   item.appendChild(del);
-   list.appendChild(item);
-  })(i);
- }
- updatePerformance();
-}
-
-function addTask(){
- var el=document.getElementById('taskInput');
- var v=el.value.replace(/^\s+|\s+$/g,'');
-
- if(!v)return;
-
- tasks.push({text:v,done:false});
- el.value='';
- saveTasks();
- renderTasks();
-}
-
-document.getElementById('taskInput').onkeypress=function(e){
- e=e||window.event;
- if(e.keyCode===13)addTask();
-};
-
-/* PERFORMANCE */
-var todayKey=(function(){
- var d=new Date();
- return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
-})();
-
-var focusKey='focus_'+todayKey;
-var focusTotal=parseInt(load(focusKey,'0'),10)||0;
-
-function updatePerformance(){
- var done=0;
-
- for(var i=0;i<tasks.length;i++){
-  if(tasks[i].done)done++;
- }
-
- var percent=tasks.length?Math.round(done/tasks.length*100):0;
-
- document.getElementById('completed').innerHTML=done;
- document.getElementById('percentage').innerHTML=percent+'%';
- document.getElementById('progressBar').style.width=percent+'%';
- document.getElementById('focusMinutes').innerHTML=focusTotal;
-}
-
-/* FOCUS TIMER */
 var duration=25*60;
 var remaining=duration;
 var running=false;
 var interval=null;
-var sessionRecorded=false;
+var focusMinutes=parseInt(localStorage.getItem(PREFIX+"focus")||"0",10);
+var notesTimer=null;
 
-function showTimer(){
- document.getElementById('timer').innerHTML=
-  pad(Math.floor(remaining/60))+':'+pad(remaining%60);
+/* NOTE BRIDGE
+   Inserisci qui l'indirizzo Google Apps Script che termina in /exec.
+*/
+var NOTES_FEED_URL="";
+
+function $(id){return document.getElementById(id)}
+
+function save(key,value){
+ try{localStorage.setItem(PREFIX+key,value)}catch(e){}
+}
+function load(key,def){
+ try{
+  var v=localStorage.getItem(PREFIX+key);
+  return v===null?def:v;
+ }catch(e){return def}
 }
 
-function setDuration(min){
- if(running)return;
+function updateClock(){
+ var d=new Date();
+ $("clock").innerHTML=pad(d.getHours())+":"+pad(d.getMinutes())+":"+pad(d.getSeconds());
+ $("date").innerHTML=d.toLocaleDateString("it-IT",{weekday:"long",day:"2-digit",month:"long",year:"numeric"});
+ updateWorkday();
+}
+function pad(n){return n<10?"0"+n:n}
 
+function nextWorkday(d){
+ var x=new Date(d.getTime());
+ x.setDate(x.getDate()+1);
+ while(x.getDay()===0||x.getDay()===6){x.setDate(x.getDate()+1)}
+ x.setHours(9,0,0,0);
+ return x;
+}
+
+function updateWorkday(){
+ var now=new Date();
+ var start=new Date(now.getTime());
+ start.setHours(9,0,0,0);
+ var end=new Date(now.getTime());
+ end.setHours(18,30,0,0);
+ var target=end;
+ var status="GIORNATA IN CORSO";
+
+ if(now.getDay()===0||now.getDay()===6){
+  target=nextWorkday(now);
+  status="WEEKEND - PROSSIMO GIORNO LAVORATIVO";
+ }else if(now.getTime()>=end.getTime()){
+  target=nextWorkday(now);
+  status="GIORNATA CONCLUSA - PROSSIMO TURNO";
+ }else if(now.getTime()<start.getTime()){
+  target=start;
+  status="IN ATTESA DELL'INIZIO";
+ }
+
+ var diff=Math.max(0,target.getTime()-now.getTime());
+ var h=Math.floor(diff/3600000);
+ var m=Math.floor((diff%3600000)/60000);
+ var s=Math.floor((diff%60000)/1000);
+ $("remaining").innerHTML=pad(h)+":"+pad(m)+":"+pad(s);
+ $("workStatus").innerHTML=status;
+
+ var progress=0;
+ if(now.getDay()!==0&&now.getDay()!==6){
+  progress=Math.max(0,Math.min(100,(now.getTime()-start.getTime())/(9.5*3600000)*100));
+ }
+ $("dayProgress").style.width=progress+"%";
+}
+
+function loadPriorities(){
+ var ids=["p1","p2","p3"];
+ for(var i=0;i<ids.length;i++){
+  $(ids[i]).value=load(ids[i],"");
+  $(ids[i]).onchange=(function(id){
+   return function(){save(id,this.value)};
+  })(ids[i]);
+ }
+}
+
+function loadTasks(){
+ try{tasks=JSON.parse(load("tasks","[]"))}catch(e){tasks=[]}
+ renderTasks();
+}
+function addTask(){
+ var v=$("taskInput").value.replace(/^\s+|\s+$/g,"");
+ if(!v)return;
+ tasks.push({text:v,done:false});
+ $("taskInput").value="";
+ save("tasks",JSON.stringify(tasks));
+ renderTasks();
+}
+function toggleTask(i){
+ tasks[i].done=!tasks[i].done;
+ save("tasks",JSON.stringify(tasks));
+ renderTasks();
+}
+function removeTask(i){
+ tasks.splice(i,1);
+ save("tasks",JSON.stringify(tasks));
+ renderTasks();
+}
+function renderTasks(){
+ var html="";
+ for(var i=0;i<tasks.length;i++){
+  html+='<div class="task '+(tasks[i].done?"done":"")+'">';
+  html+='<input type="checkbox" '+(tasks[i].done?"checked":"")+' onclick="toggleTask('+i+')">';
+  html+='<span>'+escapeHTML(tasks[i].text)+'</span>';
+  html+='<button onclick="removeTask('+i+')">×</button></div>';
+ }
+ $("taskList").innerHTML=html||'<div class="small">NESSUNA ATTIVITÀ INSERITA</div>';
+ var completed=0;
+ for(var j=0;j<tasks.length;j++){if(tasks[j].done)completed++}
+ $("completed").innerHTML=completed;
+ $("total").innerHTML=tasks.length;
+ $("focusTotal").innerHTML=focusMinutes;
+}
+function escapeHTML(s){
+ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+}
+
+/* FOCUS TIMER */
+function showTimer(){
+ $("timer").innerHTML=pad(Math.floor(remaining/60))+":"+pad(remaining%60);
+}
+function setTimer(min){
+ pauseTimer();
  duration=min*60;
  remaining=duration;
- sessionRecorded=false;
-
- document.getElementById('timerStatus').innerHTML='STANDBY';
- document.getElementById('hud').className='hud';
  showTimer();
+ $("focusStatus").innerHTML="STANDBY";
 }
-
 function startTimer(){
- if(running || remaining<=0)return;
-
+ if(running)return;
  running=true;
- document.getElementById('hud').className='hud running';
- document.getElementById('timerStatus').innerHTML='FOCUS ACTIVE';
-
+ $("focusStatus").innerHTML="FOCUS ACTIVE";
  interval=setInterval(function(){
   if(remaining>0){
    remaining--;
    showTimer();
-  }
-
-  if(remaining<=0){
-   clearInterval(interval);
-   interval=null;
-   running=false;
-
-   document.getElementById('hud').className='hud';
-   document.getElementById('timerStatus').innerHTML='SESSION COMPLETE';
-
-   if(!sessionRecorded){
-    focusTotal+=Math.round(duration/60);
-    save(focusKey,focusTotal);
-    sessionRecorded=true;
-    updatePerformance();
-   }
-
-   alert('J.A.R.V.I.S.: sessione completata. Ottimo lavoro.');
+  }else{
+   pauseTimer();
+   focusMinutes+=Math.round(duration/60);
+   save("focus",String(focusMinutes));
+   renderTasks();
+   $("focusStatus").innerHTML="SESSION COMPLETED";
+   alert("J.A.R.V.I.S. - Sessione completata.");
   }
  },1000);
 }
-
 function pauseTimer(){
- if(interval){
-  clearInterval(interval);
-  interval=null;
- }
  running=false;
- document.getElementById('hud').className='hud';
- document.getElementById('timerStatus').innerHTML='PAUSED';
+ if(interval){clearInterval(interval);interval=null}
+ $("focusStatus").innerHTML="PAUSED";
 }
-
 function resetTimer(){
- if(interval){
-  clearInterval(interval);
-  interval=null;
- }
-
- running=false;
+ pauseTimer();
  remaining=duration;
- sessionRecorded=false;
-
- document.getElementById('hud').className='hud';
- document.getElementById('timerStatus').innerHTML='STANDBY';
  showTimer();
+ $("focusStatus").innerHTML="STANDBY";
 }
 
-/* INCOMING DATA - FUTURE CONNECTION */
-var NOTES_FEED_URL='';
+/* GOOGLE NOTES - JSONP */
+function jarvisReceive(data){
+ if(!data||!data.notes)return;
+ var html="";
+ if(data.notes.length===0){
+  html='<div class="note">Nessuna nota ricevuta.</div>';
+ }else{
+  for(var i=0;i<data.notes.length;i++){
+   html+='<div class="note"><div class="note-time">'+escapeHTML(data.notes[i].time||"INCOMING")+'</div>';
+   html+=escapeHTML(data.notes[i].text||"")+'</div>';
+  }
+ }
+ $("notesList").innerHTML=html;
+ $("notesStatus").innerHTML="● DATA STREAM CONNECTED";
+ $("notesStatus").className="green";
+}
 
 function loadIncomingNotes(){
- if(!NOTES_FEED_URL)return;
-
- var xhr=new XMLHttpRequest();
-
- xhr.onreadystatechange=function(){
-  if(xhr.readyState===4 && xhr.status===200){
-   try{
-    var data=JSON.parse(xhr.responseText);
-    renderIncomingNotes(data);
-   }catch(e){}
-  }
- };
-
- xhr.open('GET',NOTES_FEED_URL,true);
- xhr.send(null);
-}
-
-function renderIncomingNotes(data){
- var box=document.getElementById('messageBox');
- box.innerHTML='';
-
- var status=document.createElement('div');
- status.className='message-status';
- status.innerHTML='DATA CHANNEL // CONNECTED';
- box.appendChild(status);
-
- if(!data || !data.notes || !data.notes.length){
-  var empty=document.createElement('div');
-  empty.className='message-empty';
-  empty.innerHTML='<strong>NO DATA</strong>Nessun nuovo messaggio ricevuto.';
-  box.appendChild(empty);
+ if(!NOTES_FEED_URL){
+  $("notesStatus").innerHTML="BRIDGE NON CONFIGURATO";
   return;
  }
+ var old=document.getElementById("jarvisScript");
+ if(old&&old.parentNode){old.parentNode.removeChild(old)}
+ var script=document.createElement("script");
+ script.id="jarvisScript";
+ script.src=NOTES_FEED_URL+"?callback=jarvisReceive&v="+new Date().getTime();
+ script.onerror=function(){
+  $("notesStatus").innerHTML="CONNECTION ERROR";
+  $("notesStatus").className="amber";
+ };
+ document.body.appendChild(script);
+}
 
- for(var i=0;i<data.notes.length;i++){
-  var note=document.createElement('div');
-  note.className='message-item';
-
-  var time=document.createElement('div');
-  time.className='message-time';
-  time.appendChild(document.createTextNode(data.notes[i].time || 'INCOMING MESSAGE'));
-
-  var content=document.createElement('div');
-  content.className='message-text';
-  content.appendChild(document.createTextNode(data.notes[i].text || ''));
-
-  note.appendChild(time);
-  note.appendChild(content);
-  box.appendChild(note);
+function init(){
+ loadPriorities();
+ loadTasks();
+ renderTasks();
+ $("focusTotal").innerHTML=focusMinutes;
+ showTimer();
+ updateClock();
+ setInterval(updateClock,1000);
+ if(NOTES_FEED_URL){
+  loadIncomingNotes();
+  notesTimer=setInterval(loadIncomingNotes,30000);
  }
 }
-
-/* START */
-clockUpdate();
-workdayUpdate();
-setInterval(clockUpdate,1000);
-setInterval(workdayUpdate,1000);
-
-renderTasks();
-showTimer();
-updatePerformance();
-
-if(NOTES_FEED_URL){
- loadIncomingNotes();
- setInterval(loadIncomingNotes,30000);
-}
+init();
 </script>
-
 </body>
 </html>
