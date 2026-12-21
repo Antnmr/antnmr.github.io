@@ -3,138 +3,256 @@
 <html lang="it">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>J.A.R.V.I.S. | Professional Operations Center</title>
 
 <style>
 *{box-sizing:border-box}
-html,body{margin:0;width:100%;height:100%;overflow:hidden}
-body{
+html,body{
+ margin:0;width:100%;height:100%;
+ overflow:hidden;
  background:#081321;
  color:#e7edf5;
  font-family:Arial,Helvetica,sans-serif;
  font-size:12px;
 }
-#app{height:100%;padding:10px;display:flex;flex-direction:column}
-header{
- height:48px;min-height:48px;
- display:flex;align-items:center;justify-content:space-between;
- border-bottom:1px solid #263d55;
- padding:0 10px;margin-bottom:9px;
+#app{
+ width:100%;height:100%;
+ padding:8px;
+ overflow:hidden;
 }
-.logo{font-size:19px;font-weight:bold;letter-spacing:2px;color:#eaf3ff}
-.sub{font-size:9px;color:#8296ac;letter-spacing:2px;margin-top:3px}
-#clock{font-size:22px;text-align:right;color:#f4f7fb}
-#date{font-size:10px;text-align:right;color:#8296ac;margin-top:2px}
+header{
+ height:43px;
+ border-bottom:1px solid #263d55;
+ display:flex;
+ display:-webkit-flex;
+ align-items:center;
+ justify-content:space-between;
+ padding:0 9px;
+ margin-bottom:7px;
+}
+.logo{font-size:18px;font-weight:bold;letter-spacing:2px;color:#eaf3ff}
+.sub{font-size:9px;color:#8296ac;letter-spacing:1.5px;margin-top:3px}
+#clock{font-size:21px;text-align:right;color:#f4f7fb}
+#date{font-size:9px;text-align:right;color:#8296ac;margin-top:2px}
 .header-status{font-size:9px;color:#69c9a6;text-align:right;margin-bottom:3px}
-.main{flex:1;min-height:0;display:flex;flex-direction:column;gap:9px}
-.row{display:flex;gap:9px;min-height:0}
-.top{height:43%;flex:none}
-.bottom{flex:1}
+
+/* LAYOUT PRINCIPALE */
+.main{
+ width:100%;
+ height:calc(100% - 77px);
+ overflow:hidden;
+}
+.row{
+ display:flex;
+ display:-webkit-flex;
+ width:100%;
+ overflow:hidden;
+}
+.top{
+ height:43%;
+ margin-bottom:7px;
+}
+.bottom{
+ height:calc(57% - 7px);
+}
 .panel{
  background:#101f30;
  border:1px solid #263d55;
  border-radius:5px;
- padding:10px;
- min-width:0;min-height:0;
+ padding:9px;
+ min-width:0;
+ min-height:0;
  overflow:hidden;
  position:relative;
 }
 .panel:before{
- content:"";position:absolute;top:0;left:0;width:34px;height:2px;
+ content:"";
+ position:absolute;
+ top:0;left:0;
+ width:34px;height:2px;
  background:#58a6d9;
 }
 .panel-title{
- font-size:10px;font-weight:bold;letter-spacing:1.6px;
- color:#a9c5df;border-bottom:1px solid #293e53;
- padding-bottom:7px;margin-bottom:9px;
+ font-size:10px;
+ font-weight:bold;
+ letter-spacing:1.5px;
+ color:#a9c5df;
+ border-bottom:1px solid #293e53;
+ padding-bottom:7px;
+ margin-bottom:8px;
 }
-.overview{flex:1.2}
-.workday{flex:.85}
-.notes{flex:1}
-.mission{flex:1.15}
-.performance{flex:.85}
-.muted{color:#8296ac}
-.small{font-size:9px;letter-spacing:.7px;color:#8296ac}
-.kpi-grid{display:flex;flex-wrap:wrap;gap:7px}
+.overview{width:42%;margin-right:7px}
+.workday{width:27%;margin-right:7px}
+.notes{width:31%}
+.mission{width:58%;margin-right:7px}
+.performance{width:42%}
+
+.kpi-grid{
+ display:flex;
+ display:-webkit-flex;
+ flex-wrap:wrap;
+ -webkit-flex-wrap:wrap;
+}
 .kpi{
- width:calc(50% - 4px);
- background:#14273a;border:1px solid #263f57;
- border-radius:4px;padding:8px;
+ width:48%;
+ margin:0 1% 7px 1%;
+ background:#14273a;
+ border:1px solid #263f57;
+ border-radius:4px;
+ padding:6px;
 }
 .kpi-label{font-size:9px;color:#91a9bf;letter-spacing:1px}
-.kpi-value{font-size:24px;color:#f0f5fb;margin:5px 0 2px}
+.kpi-value{font-size:21px;color:#f0f5fb;margin:4px 0}
 .kpi-sub{font-size:9px;color:#8296ac}
-.status-list{margin-top:9px}
+
+.status-list{margin-top:5px}
 .status-line{
- display:flex;justify-content:space-between;align-items:center;
- padding:5px 1px;border-bottom:1px solid #20354a;
- font-size:10px;color:#c1cfdd;
+ display:flex;
+ display:-webkit-flex;
+ justify-content:space-between;
+ padding:5px 1px;
+ border-bottom:1px solid #20354a;
+ font-size:10px;
+ color:#c1cfdd;
 }
-.state{font-size:9px;letter-spacing:.5px}
+.state{font-size:9px}
 .good{color:#69c9a6}
 .pending{color:#e5b66d}
 .neutral{color:#8ba8c4}
-.bar{height:5px;background:#263a4e;border-radius:4px;overflow:hidden;margin-top:6px}
-.fill{height:100%;width:0;background:#58a6d9}
-.big{font-size:25px;color:#f0f5fb;letter-spacing:1px;margin:9px 0}
-.metric{display:flex;justify-content:space-between;margin:9px 0;color:#9eb1c5;font-size:10px}
+
+.small{font-size:9px;letter-spacing:.6px;color:#8296ac}
+.big{font-size:24px;color:#f0f5fb;letter-spacing:1px;margin:9px 0}
+.metric{
+ display:flex;
+ display:-webkit-flex;
+ justify-content:space-between;
+ margin:8px 0;
+ color:#9eb1c5;
+ font-size:10px;
+}
 .metric strong{color:#eaf1f8}
-.priority{display:flex;margin:5px 0}
-input,textarea{
- width:100%;background:#0b1928;border:1px solid #304a63;
- color:#e7edf5;padding:7px;font-size:11px;
- border-radius:3px;outline:none;font-family:Arial;
+.bar{
+ height:5px;
+ background:#263a4e;
+ border-radius:4px;
+ overflow:hidden;
+ margin-top:6px;
+}
+.fill{
+ height:100%;
+ width:0%;
+ background:#58a6d9;
+}
+.priority{margin:5px 0}
+input{
+ width:100%;
+ background:#0b1928;
+ border:1px solid #304a63;
+ color:#e7edf5;
+ padding:7px;
+ font-size:11px;
+ border-radius:3px;
+ outline:none;
+ font-family:Arial;
 }
 input:focus{border-color:#58a6d9}
 button{
- background:#19344d;border:1px solid #41627f;
- color:#d5e9f8;padding:6px 9px;
- border-radius:3px;font-size:10px;
+ background:#19344d;
+ border:1px solid #41627f;
+ color:#d5e9f8;
+ padding:6px 9px;
+ border-radius:3px;
+ font-size:10px;
 }
 button:active{background:#294b69}
 .task{
- display:flex;align-items:center;gap:6px;
- padding:5px 0;border-bottom:1px solid #20354a;
+ display:flex;
+ display:-webkit-flex;
+ align-items:center;
+ padding:4px 0;
+ border-bottom:1px solid #20354a;
 }
-.task input{width:auto}
-.task span{flex:1;color:#d4dfeb;overflow:hidden}
-.task.done span{text-decoration:line-through;color:#71869b}
-#taskList{max-height:115px;overflow:auto}
-#newTask{display:flex;gap:5px;margin-top:7px}
+.task input{width:auto;margin-right:6px}
+.task span{
+ flex:1;
+ color:#d4dfeb;
+ overflow:hidden;
+}
+.task.done span{
+ text-decoration:line-through;
+ color:#71869b;
+}
+#taskList{max-height:105px;overflow:auto}
+#newTask{
+ display:flex;
+ display:-webkit-flex;
+ margin-top:6px;
+}
+#newTask input{flex:1;min-width:0;margin-right:5px}
 .note{
- border-left:2px solid #58a6d9;background:#14273a;
- padding:7px;margin:6px 0;color:#e0eaf4;
- overflow:hidden;word-wrap:break-word;
+ border-left:2px solid #58a6d9;
+ background:#14273a;
+ padding:7px;
+ margin:5px 0;
+ color:#e0eaf4;
+ overflow:hidden;
+ word-wrap:break-word;
 }
 .note-time{font-size:9px;color:#8fb6d5;margin-bottom:4px}
-#notesList{max-height:145px;overflow:auto}
-.timer{text-align:center;font-size:32px;color:#f0f5fb;margin:9px 0}
-.controls{display:flex;justify-content:center;gap:5px;margin-top:6px}
-.footer{
- height:19px;min-height:19px;margin-top:7px;
- display:flex;justify-content:space-between;align-items:center;
- color:#657d94;font-size:9px;letter-spacing:.8px;
+#notesList{max-height:140px;overflow:auto}
+
+.timer{
+ text-align:center;
+ font-size:30px;
+ color:#f0f5fb;
+ margin:7px 0;
 }
+.controls{
+ display:flex;
+ display:-webkit-flex;
+ justify-content:center;
+ margin-top:5px;
+}
+.controls button{margin:0 3px}
 .insight{
- margin-top:8px;padding:7px;background:#14273a;
- border-left:2px solid #58a6d9;color:#b9c9d9;
- font-size:10px;line-height:1.4;
+ margin-top:7px;
+ padding:6px;
+ background:#14273a;
+ border-left:2px solid #58a6d9;
+ color:#b9c9d9;
+ font-size:10px;
+ line-height:1.3;
 }
+.footer{
+ height:17px;
+ margin-top:7px;
+ display:flex;
+ display:-webkit-flex;
+ justify-content:space-between;
+ align-items:center;
+ color:#657d94;
+ font-size:9px;
+ letter-spacing:.6px;
+}
+
+/* SCHERMI CON ALTEZZA RIDOTTA */
 @media(max-height:500px){
- #app{padding:6px}
- header{height:38px;min-height:38px;margin-bottom:5px}
- .main,.row{gap:5px}
- .panel{padding:7px}
- .top{height:45%}
- .kpi{padding:5px}
- .kpi-value{font-size:19px;margin:3px 0}
- .status-list{margin-top:5px}
+ header{height:36px;margin-bottom:5px}
+ .main{height:calc(100% - 68px)}
+ .top{margin-bottom:5px}
+ .bottom{height:calc(57% - 5px)}
+ .panel{padding:6px}
+ .panel-title{padding-bottom:5px;margin-bottom:5px}
+ .kpi{padding:4px;margin-bottom:4px}
+ .kpi-value{font-size:18px;margin:2px 0}
  .status-line{padding:3px 1px}
- .big{font-size:21px;margin:5px 0}
- #taskList{max-height:75px}
- #notesList{max-height:100px}
- .timer{font-size:25px;margin:4px 0}
+ .big{font-size:20px;margin:5px 0}
+ .metric{margin:5px 0}
+ #taskList{max-height:65px}
+ #notesList{max-height:90px}
+ .timer{font-size:24px;margin:3px 0}
+ .insight{margin-top:4px;padding:4px}
 }
 </style>
 </head>
@@ -165,7 +283,7 @@ button:active{background:#294b69}
     <div class="kpi">
      <div class="kpi-label">OPEN TASKS</div>
      <div class="kpi-value" id="openKpi">0</div>
-     <div class="kpi-sub">Attività da completare</div>
+     <div class="kpi-sub">Attività aperte</div>
     </div>
     <div class="kpi">
      <div class="kpi-label">COMPLETED</div>
@@ -206,7 +324,7 @@ button:active{background:#294b69}
    <div class="big" id="remaining">--:--:--</div>
    <div class="small" id="workStatus">CALCOLO IN CORSO</div>
 
-   <div style="margin-top:17px" class="small">DAILY PROGRESS</div>
+   <div style="margin-top:13px" class="small">DAILY PROGRESS</div>
    <div class="bar"><div class="fill" id="dayProgress"></div></div>
 
    <div class="metric"><span>START TIME</span><strong>09:00</strong></div>
@@ -217,7 +335,7 @@ button:active{background:#294b69}
   <div class="panel notes">
    <div class="panel-title">03 / INCOMING NOTES</div>
    <div class="small">PERSONAL NOTES STREAM</div>
-   <div id="notesStatus" class="pending" style="margin:8px 0">
+   <div id="notesStatus" class="pending" style="margin:7px 0">
     BRIDGE NOT CONFIGURED
    </div>
    <div id="notesList">
@@ -226,7 +344,7 @@ button:active{background:#294b69}
      In attesa di collegamento con Google Apps Script.
     </div>
    </div>
-   <div class="small" style="margin-top:7px">AUTOMATIC REFRESH: 30 SEC</div>
+   <div class="small" style="margin-top:5px">AUTO REFRESH: 30 SEC</div>
   </div>
 
  </div>
@@ -241,7 +359,7 @@ button:active{background:#294b69}
    <div class="priority"><input id="p2" placeholder="Priority 02"></div>
    <div class="priority"><input id="p3" placeholder="Priority 03"></div>
 
-   <div class="small" style="margin:9px 0 5px">TASK MANAGER</div>
+   <div class="small" style="margin:8px 0 5px">TASK MANAGER</div>
    <div id="taskList"></div>
 
    <div id="newTask">
@@ -261,7 +379,7 @@ button:active{background:#294b69}
    <div class="metric"><span>TOTAL TASKS</span><strong id="total">0</strong></div>
    <div class="metric"><span>FOCUS MINUTES</span><strong id="focusTotal">0</strong></div>
 
-   <div class="small" style="margin-top:13px">FOCUS PROTOCOL</div>
+   <div class="small" style="margin-top:10px">FOCUS PROTOCOL</div>
    <div class="timer" id="timer">25:00</div>
 
    <div class="controls">
@@ -275,7 +393,7 @@ button:active{background:#294b69}
     <button onclick="setTimer(50)">50 MIN</button>
    </div>
 
-   <div class="small" id="focusStatus" style="text-align:center;margin-top:9px">
+   <div class="small" id="focusStatus" style="text-align:center;margin-top:7px">
     READY TO FOCUS
    </div>
   </div>
@@ -297,8 +415,6 @@ var remaining=duration;
 var running=false;
 var interval=null;
 var focusMinutes=parseInt(localStorage.getItem(PREFIX+"focus")||"0",10);
-
-/* Inserire qui l'URL Google Apps Script /exec */
 var NOTES_FEED_URL="";
 
 function $(id){return document.getElementById(id)}
@@ -313,14 +429,9 @@ function load(key,def){
   return v===null?def:v;
  }catch(e){return def}
 }
-
 function escapeHTML(s){
- return String(s)
- .replace(/&/g,"&amp;")
- .replace(/</g,"&lt;")
- .replace(/>/g,"&gt;")
- .replace(/"/g,"&quot;")
- .replace(/'/g,"&#39;");
+ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")
+ .replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
 }
 
 function updateClock(){
@@ -376,7 +487,6 @@ function updateWorkday(){
    (now.getTime()-start.getTime())/(9.5*3600000)*100
   ));
  }
-
  $("dayProgress").style.width=progress+"%";
  $("progressKpi").innerHTML=Math.round(progress)+"%";
 }
@@ -454,12 +564,9 @@ function renderTasks(){
  }
 }
 
-/* FOCUS TIMER */
 function showTimer(){
- $("timer").innerHTML=
-  pad(Math.floor(remaining/60))+":"+pad(remaining%60);
+ $("timer").innerHTML=pad(Math.floor(remaining/60))+":"+pad(remaining%60);
 }
-
 function setTimer(min){
  pauseTimer();
  duration=min*60;
@@ -467,7 +574,6 @@ function setTimer(min){
  showTimer();
  $("focusStatus").innerHTML="READY TO FOCUS";
 }
-
 function startTimer(){
  if(running)return;
  running=true;
@@ -491,18 +597,13 @@ function startTimer(){
   }
  },1000);
 }
-
 function pauseTimer(){
  running=false;
- if(interval){
-  clearInterval(interval);
-  interval=null;
- }
+ if(interval){clearInterval(interval);interval=null}
  $("focusStatus").innerHTML="PAUSED";
  $("focusState").innerHTML="● PAUSED";
  $("focusState").className="state neutral";
 }
-
 function resetTimer(){
  pauseTimer();
  remaining=duration;
@@ -510,53 +611,39 @@ function resetTimer(){
  $("focusStatus").innerHTML="READY TO FOCUS";
 }
 
-/* GOOGLE NOTES - JSONP */
+/* NOTE INGRESSO GOOGLE */
 function jarvisReceive(data){
  if(!data||!data.notes)return;
-
  var html="";
  if(data.notes.length===0){
   html='<div class="note">Nessuna nota ricevuta.</div>';
  }else{
   for(var i=0;i<data.notes.length;i++){
    html+='<div class="note"><div class="note-time">'+
-    escapeHTML(data.notes[i].time||"INCOMING")+'</div>';
-   html+=escapeHTML(data.notes[i].text||"")+'</div>';
+   escapeHTML(data.notes[i].time||"INCOMING")+'</div>'+
+   escapeHTML(data.notes[i].text||"")+'</div>';
   }
  }
-
  $("notesList").innerHTML=html;
  $("notesStatus").innerHTML="● CONNECTED";
  $("notesStatus").className="good";
  $("notesState").innerHTML="● CONNECTED";
  $("notesState").className="state good";
 }
-
 function loadIncomingNotes(){
- if(!NOTES_FEED_URL){
-  $("notesStatus").innerHTML="BRIDGE NOT CONFIGURED";
-  $("notesState").innerHTML="● PENDING";
-  $("notesState").className="state pending";
-  return;
- }
+ if(!NOTES_FEED_URL)return;
 
  var old=document.getElementById("jarvisScript");
- if(old&&old.parentNode){
-  old.parentNode.removeChild(old);
- }
+ if(old&&old.parentNode)old.parentNode.removeChild(old);
 
  var script=document.createElement("script");
  script.id="jarvisScript";
- script.src=NOTES_FEED_URL+
-  "?callback=jarvisReceive&v="+new Date().getTime();
-
+ script.src=NOTES_FEED_URL+"?callback=jarvisReceive&v="+new Date().getTime();
  script.onerror=function(){
   $("notesStatus").innerHTML="CONNECTION ERROR";
-  $("notesStatus").className="pending";
   $("notesState").innerHTML="● ERROR";
   $("notesState").className="state pending";
  };
-
  document.body.appendChild(script);
 }
 
@@ -566,7 +653,6 @@ function init(){
  renderTasks();
  showTimer();
  updateClock();
-
  setInterval(updateClock,1000);
 
  if(NOTES_FEED_URL){
@@ -574,7 +660,6 @@ function init(){
   setInterval(loadIncomingNotes,30000);
  }
 }
-
 init();
 </script>
 </body>
