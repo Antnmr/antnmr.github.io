@@ -1,10 +1,9 @@
 {"ac":[
-{"hex":"440005","type":"adsb_icao","flight":"EJU84XC ","r":"OE-ING","t":"A320","alt_baro":"ground","gs":3.2,"true_heading":50.62,"category":"A3","lat":40.658503,"lon":17.943982,"nic":8,"rc":186,"seen_pos":0.112,"version":2,"nac_p":9,"nac_v":1,"sil":3,"sil_type":"perhour","sda":2,"mlat":[],"tisb":[],"messages":311,"seen":0.1,"rssi":-13.9,"dst":30.924,"dir":340.4},
-{"hex":"020118","type":"adsb_icao","flight":"MAC522  ","r":"CN-NMI","t":"A320","alt_baro":34925,"alt_geom":34775,"gs":451.4,"ias":258,"tas":438,"mach":0.760,"wd":327,"ws":28,"oat":-54,"tat":-29,"track":87.46,"track_rate":0.00,"roll":0.35,"mag_heading":79.45,"true_heading":84.28,"baro_rate":0,"geom_rate":0,"squawk":"4306","emergency":"none","category":"A3","nav_qnh":1013.6,"nav_altitude_mcp":35008,"lat":40.582535,"lon":18.473083,"nic":8,"rc":186,"seen_pos":0.112,"version":2,"nic_baro":1,"nac_p":9,"nac_v":1,"sil":3,"sil_type":"perhour","gva":2,"sda":2,"alert":0,"spi":0,"mlat":[],"tisb":[],"messages":139181,"seen":0.1,"rssi":-19.2,"dst":28.139,"dir":29.2}
+{"hex":"39b10b","type":"adsb_icao","flight":"FBU70A  ","r":"F-HMIL","t":"A35K","alt_baro":35000,"alt_geom":34800,"gs":516.7,"ias":291,"tas":492,"mach":0.852,"wd":348,"ws":26,"oat":-54,"tat":-22,"track":146.53,"track_rate":0.09,"roll":-0.70,"mag_heading":140.62,"true_heading":145.43,"baro_rate":0,"geom_rate":0,"squawk":"0665","emergency":"none","category":"A5","nav_qnh":1013.6,"nav_altitude_mcp":35008,"nav_heading":140.62,"lat":40.824730,"lon":18.138178,"nic":8,"rc":186,"seen_pos":0.163,"version":2,"nic_baro":1,"nac_p":11,"nac_v":2,"sil":3,"sil_type":"perhour","gva":2,"sda":2,"alert":0,"spi":0,"mlat":[],"tisb":[],"messages":112295,"seen":0.2,"rssi":-15.1,"dst":39.144,"dir":357.7}
 ]
 ,"msg": "No error"
-,"now": 1798143707001
-,"total": 2
-,"ctime": 1798143707001
+,"now": 1798146430500
+,"total": 1
+,"ctime": 1798146430500
 ,"ptime": 0
 }
