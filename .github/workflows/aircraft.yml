@@ -1,0 +1,35 @@
+
+name: Update JARVIS Air Radar
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-aircraft:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Download ADS-B data
+        run: |
+          mkdir -p data
+          curl -L --fail --silent --show-error \
+            "https://api.adsb.lol/v2/point/40.174/18.172/55" \
+            -o data/aircraft.json
+
+      - name: Commit updated data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/aircraft.json
+          git diff --cached --quiet || (
+            git commit -m "Update live aircraft data" &&
+            git push
+          )
