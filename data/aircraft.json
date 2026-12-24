@@ -1,9 +1,9 @@
 {"ac":[
-{"hex":"a955a6","type":"adsb_icao","flight":"N700ME  ","r":"N700ME","t":"GA7C","dbFlags":8,"alt_baro":45000,"alt_geom":44950,"gs":485.9,"ias":241,"tas":506,"mach":0.880,"wd":320,"ws":21,"oat":-55,"tat":-22,"track":305.62,"track_rate":-0.03,"roll":-0.53,"mag_heading":301.46,"true_heading":306.19,"baro_rate":0,"geom_rate":0,"squawk":"2065","emergency":"none","category":"A3","nav_qnh":1013.6,"nav_altitude_mcp":45024,"nav_altitude_fms":45008,"nav_modes":["autopilot","althold","tcas"],"lat":40.783264,"lon":17.627014,"nic":8,"rc":186,"seen_pos":0.345,"version":2,"nic_baro":1,"nac_p":10,"nac_v":2,"sil":3,"sil_type":"perhour","gva":2,"sda":2,"alert":0,"spi":0,"mlat":[],"tisb":[],"messages":40488,"seen":0.1,"rssi":-10.2,"dst":44.248,"dir":325.9}
+{"hex":"4d24b5","type":"adsb_icao","flight":"WMT5UY  ","r":"9H-WDU","t":"A21N","alt_baro":36075,"alt_geom":35950,"gs":446.1,"ias":268,"tas":466,"mach":0.808,"wd":344,"ws":25,"oat":-52,"tat":-23,"track":305.97,"track_rate":0.00,"roll":0.18,"mag_heading":303.05,"true_heading":307.84,"baro_rate":0,"geom_rate":32,"squawk":"5504","emergency":"none","category":"A3","nav_qnh":1012.8,"nav_altitude_mcp":36000,"lat":40.391602,"lon":18.364441,"nic":8,"rc":186,"seen_pos":0.185,"version":2,"nic_baro":1,"nac_p":9,"nac_v":2,"sil":3,"sil_type":"perhour","gva":2,"sda":3,"alert":0,"spi":0,"mlat":[],"tisb":[],"messages":33798,"seen":0.1,"rssi":-16.5,"dst":15.761,"dir":33.9}
 ]
 ,"msg": "No error"
-,"now": 1798151163501
+,"now": 1798154080500
 ,"total": 1
-,"ctime": 1798151163501
+,"ctime": 1798154080500
 ,"ptime": 0
 }
