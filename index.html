@@ -3,33 +3,25 @@
 <html lang="it">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>J.A.R.V.I.S. | Professional Operations Center</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>J.A.R.V.I.S. | Operations Center</title>
 
 <style>
 *{box-sizing:border-box}
 html,body{
  margin:0;width:100%;height:100%;
- overflow:hidden;
- background:#081321;
- color:#e7edf5;
- font-family:Arial,Helvetica,sans-serif;
+ overflow:hidden;background:#081321;
+ color:#e7edf5;font-family:Arial,Helvetica,sans-serif;
  font-size:12px;
 }
-#app{
- width:100%;height:100%;
- padding:8px;
- overflow:hidden;
-}
+#app{position:relative;width:100%;height:100%;overflow:hidden}
+
 header{
- height:43px;
- border-bottom:1px solid #263d55;
- display:flex;
- display:-webkit-flex;
- align-items:center;
- justify-content:space-between;
+ position:absolute;top:8px;left:10px;right:10px;
+ height:43px;border-bottom:1px solid #263d55;
+ display:flex;display:-webkit-flex;
+ align-items:center;justify-content:space-between;
  padding:0 9px;
- margin-bottom:7px;
 }
 .logo{font-size:18px;font-weight:bold;letter-spacing:2px;color:#eaf3ff}
 .sub{font-size:9px;color:#8296ac;letter-spacing:1.5px;margin-top:3px}
@@ -37,70 +29,41 @@ header{
 #date{font-size:9px;text-align:right;color:#8296ac;margin-top:2px}
 .header-status{font-size:9px;color:#69c9a6;text-align:right;margin-bottom:3px}
 
-/* LAYOUT PRINCIPALE */
+/* AREA PRINCIPALE */
 .main{
- width:100%;
- height:calc(100% - 77px);
+ position:absolute;top:59px;left:10px;right:10px;bottom:30px;
  overflow:hidden;
 }
-.row{
- display:flex;
- display:-webkit-flex;
- width:100%;
- overflow:hidden;
-}
-.top{
- height:43%;
- margin-bottom:7px;
-}
-.bottom{
- height:calc(57% - 7px);
-}
+.row{position:absolute;left:0;right:0;width:100%;overflow:hidden}
+.top{top:0;height:43%}
+.bottom{top:calc(43% + 7px);bottom:0}
+
 .panel{
- background:#101f30;
- border:1px solid #263d55;
- border-radius:5px;
- padding:9px;
- min-width:0;
- min-height:0;
- overflow:hidden;
- position:relative;
+ position:absolute;top:0;bottom:0;
+ background:#101f30;border:1px solid #263d55;
+ border-radius:5px;padding:9px;
+ min-width:0;min-height:0;overflow:hidden;
 }
 .panel:before{
- content:"";
- position:absolute;
- top:0;left:0;
- width:34px;height:2px;
- background:#58a6d9;
+ content:"";position:absolute;top:0;left:0;
+ width:34px;height:2px;background:#58a6d9;
 }
 .panel-title{
- font-size:10px;
- font-weight:bold;
- letter-spacing:1.5px;
- color:#a9c5df;
- border-bottom:1px solid #293e53;
- padding-bottom:7px;
- margin-bottom:8px;
+ font-size:10px;font-weight:bold;letter-spacing:1.5px;
+ color:#a9c5df;border-bottom:1px solid #293e53;
+ padding-bottom:7px;margin-bottom:8px;
 }
-.overview{width:42%;margin-right:7px}
-.workday{width:27%;margin-right:7px}
-.notes{width:31%}
-.mission{width:58%;margin-right:7px}
-.performance{width:42%}
+.overview{left:0;width:39%}
+.workday{left:40%;width:27%}
+.notes{left:68%;width:32%}
+.mission{left:0;width:58%}
+.performance{left:59%;width:41%}
 
-.kpi-grid{
- display:flex;
- display:-webkit-flex;
- flex-wrap:wrap;
- -webkit-flex-wrap:wrap;
-}
+.kpi-grid{display:flex;display:-webkit-flex;flex-wrap:wrap;-webkit-flex-wrap:wrap}
 .kpi{
- width:48%;
- margin:0 1% 7px 1%;
- background:#14273a;
- border:1px solid #263f57;
- border-radius:4px;
- padding:6px;
+ width:48%;margin:0 1% 7px 1%;
+ background:#14273a;border:1px solid #263f57;
+ border-radius:4px;padding:6px;
 }
 .kpi-label{font-size:9px;color:#91a9bf;letter-spacing:1px}
 .kpi-value{font-size:21px;color:#f0f5fb;margin:4px 0}
@@ -108,13 +71,10 @@ header{
 
 .status-list{margin-top:5px}
 .status-line{
- display:flex;
- display:-webkit-flex;
- justify-content:space-between;
- padding:5px 1px;
+ display:flex;display:-webkit-flex;
+ justify-content:space-between;padding:5px 1px;
  border-bottom:1px solid #20354a;
- font-size:10px;
- color:#c1cfdd;
+ font-size:10px;color:#c1cfdd;
 }
 .state{font-size:9px}
 .good{color:#69c9a6}
@@ -124,124 +84,93 @@ header{
 .small{font-size:9px;letter-spacing:.6px;color:#8296ac}
 .big{font-size:24px;color:#f0f5fb;letter-spacing:1px;margin:9px 0}
 .metric{
- display:flex;
- display:-webkit-flex;
- justify-content:space-between;
- margin:8px 0;
- color:#9eb1c5;
- font-size:10px;
+ display:flex;display:-webkit-flex;
+ justify-content:space-between;margin:8px 0;
+ color:#9eb1c5;font-size:10px;
 }
 .metric strong{color:#eaf1f8}
-.bar{
- height:5px;
- background:#263a4e;
- border-radius:4px;
- overflow:hidden;
- margin-top:6px;
-}
-.fill{
- height:100%;
- width:0%;
- background:#58a6d9;
-}
-.priority{margin:5px 0}
+.bar{height:5px;background:#263a4e;border-radius:4px;overflow:hidden;margin-top:6px}
+.fill{height:100%;width:0%;background:#58a6d9}
+
 input{
- width:100%;
- background:#0b1928;
- border:1px solid #304a63;
- color:#e7edf5;
- padding:7px;
- font-size:11px;
- border-radius:3px;
- outline:none;
- font-family:Arial;
+ width:100%;background:#0b1928;border:1px solid #304a63;
+ color:#e7edf5;padding:7px;font-size:11px;
+ border-radius:3px;outline:none;font-family:Arial;
 }
 input:focus{border-color:#58a6d9}
 button{
- background:#19344d;
- border:1px solid #41627f;
- color:#d5e9f8;
- padding:6px 9px;
- border-radius:3px;
- font-size:10px;
+ background:#19344d;border:1px solid #41627f;
+ color:#d5e9f8;padding:6px 9px;
+ border-radius:3px;font-size:10px;
 }
 button:active{background:#294b69}
-.task{
- display:flex;
- display:-webkit-flex;
- align-items:center;
- padding:4px 0;
- border-bottom:1px solid #20354a;
-}
+
+.priority{margin:5px 0}
+.task{display:flex;display:-webkit-flex;align-items:center;padding:4px 0;border-bottom:1px solid #20354a}
 .task input{width:auto;margin-right:6px}
-.task span{
- flex:1;
- color:#d4dfeb;
- overflow:hidden;
-}
-.task.done span{
- text-decoration:line-through;
- color:#71869b;
-}
+.task span{flex:1;color:#d4dfeb;overflow:hidden}
+.task.done span{text-decoration:line-through;color:#71869b}
 #taskList{max-height:105px;overflow:auto}
-#newTask{
- display:flex;
- display:-webkit-flex;
- margin-top:6px;
-}
+#newTask{display:flex;display:-webkit-flex;margin-top:6px}
 #newTask input{flex:1;min-width:0;margin-right:5px}
+
 .note{
- border-left:2px solid #58a6d9;
- background:#14273a;
- padding:7px;
- margin:5px 0;
- color:#e0eaf4;
- overflow:hidden;
- word-wrap:break-word;
+ border-left:2px solid #58a6d9;background:#14273a;
+ padding:7px;margin:5px 0;color:#e0eaf4;
+ overflow:hidden;word-wrap:break-word;
 }
 .note-time{font-size:9px;color:#8fb6d5;margin-bottom:4px}
 #notesList{max-height:140px;overflow:auto}
 
-.timer{
- text-align:center;
- font-size:30px;
- color:#f0f5fb;
- margin:7px 0;
-}
-.controls{
- display:flex;
- display:-webkit-flex;
- justify-content:center;
- margin-top:5px;
-}
+.timer{text-align:center;font-size:30px;color:#f0f5fb;margin:7px 0}
+.controls{display:flex;display:-webkit-flex;justify-content:center;margin-top:5px}
 .controls button{margin:0 3px}
 .insight{
- margin-top:7px;
- padding:6px;
- background:#14273a;
- border-left:2px solid #58a6d9;
- color:#b9c9d9;
- font-size:10px;
- line-height:1.3;
-}
-.footer{
- height:17px;
- margin-top:7px;
- display:flex;
- display:-webkit-flex;
- justify-content:space-between;
- align-items:center;
- color:#657d94;
- font-size:9px;
- letter-spacing:.6px;
+ margin-top:7px;padding:6px;background:#14273a;
+ border-left:2px solid #58a6d9;color:#b9c9d9;
+ font-size:10px;line-height:1.3;
 }
 
-/* SCHERMI CON ALTEZZA RIDOTTA */
+/* RADAR */
+.radar-panel{padding:8px}
+.radar-heading{
+ display:flex;display:-webkit-flex;
+ justify-content:space-between;align-items:center;
+ margin-bottom:7px;
+}
+.radar-heading .panel-title{margin:0;border:0;padding:0}
+.radar-button{
+ display:inline-block;text-decoration:none;
+ background:#193e5b;border:1px solid #4b7899;
+ color:#dceeff;padding:6px 8px;
+ border-radius:3px;font-size:9px;
+}
+.radar-map{
+ position:absolute;left:8px;right:8px;top:39px;bottom:8px;
+ background:#091725;border:1px solid #263d55;
+ overflow:hidden;
+}
+.radar-map iframe{
+ width:100%;height:100%;border:0;
+ background:#091725;
+}
+.radar-caption{
+ position:absolute;left:13px;bottom:13px;
+ background:#0b1928;padding:4px 6px;
+ color:#9db7cf;font-size:8px;
+ pointer-events:none;
+}
+
+.footer{
+ position:absolute;left:10px;right:10px;bottom:6px;
+ height:16px;display:flex;display:-webkit-flex;
+ justify-content:space-between;align-items:center;
+ color:#657d94;font-size:9px;letter-spacing:.6px;
+}
+
 @media(max-height:500px){
- header{height:36px;margin-bottom:5px}
- .main{height:calc(100% - 68px)}
- .top{margin-bottom:5px}
- .bottom{height:calc(57% - 5px)}
+ header{height:36px}
+ .main{top:50px;bottom:25px}
  .panel{padding:6px}
  .panel-title{padding-bottom:5px;margin-bottom:5px}
  .kpi{padding:4px;margin-bottom:4px}
@@ -250,9 +179,8 @@ button:active{background:#294b69}
  .big{font-size:20px;margin:5px 0}
  .metric{margin:5px 0}
  #taskList{max-height:65px}
- #notesList{max-height:90px}
  .timer{font-size:24px;margin:3px 0}
- .insight{margin-top:4px;padding:4px}
+ .radar-map{top:32px}
 }
 </style>
 </head>
@@ -278,7 +206,6 @@ button:active{background:#294b69}
 
   <div class="panel overview">
    <div class="panel-title">01 / OPERATIONS OVERVIEW</div>
-
    <div class="kpi-grid">
     <div class="kpi">
      <div class="kpi-label">OPEN TASKS</div>
@@ -301,20 +228,10 @@ button:active{background:#294b69}
      <div class="kpi-sub">Avanzamento giornata</div>
     </div>
    </div>
-
    <div class="status-list">
-    <div class="status-line">
-     <span>Task management</span>
-     <span class="state good">● ACTIVE</span>
-    </div>
-    <div class="status-line">
-     <span>Notes synchronization</span>
-     <span class="state pending" id="notesState">● PENDING</span>
-    </div>
-    <div class="status-line">
-     <span>Focus protocol</span>
-     <span class="state neutral" id="focusState">● STANDBY</span>
-    </div>
+    <div class="status-line"><span>Task management</span><span class="state good">● ACTIVE</span></div>
+    <div class="status-line"><span>Air traffic monitor</span><span class="state good">● AVAILABLE</span></div>
+    <div class="status-line"><span>Focus protocol</span><span class="state neutral" id="focusState">● STANDBY</span></div>
    </div>
   </div>
 
@@ -323,28 +240,28 @@ button:active{background:#294b69}
    <div class="small">TIME REMAINING</div>
    <div class="big" id="remaining">--:--:--</div>
    <div class="small" id="workStatus">CALCOLO IN CORSO</div>
-
    <div style="margin-top:13px" class="small">DAILY PROGRESS</div>
    <div class="bar"><div class="fill" id="dayProgress"></div></div>
-
    <div class="metric"><span>START TIME</span><strong>09:00</strong></div>
    <div class="metric"><span>END TIME</span><strong>18:30</strong></div>
    <div class="metric"><span>WORKING DAYS</span><strong>MON – FRI</strong></div>
   </div>
 
-  <div class="panel notes">
-   <div class="panel-title">03 / INCOMING NOTES</div>
-   <div class="small">PERSONAL NOTES STREAM</div>
-   <div id="notesStatus" class="pending" style="margin:7px 0">
-    BRIDGE NOT CONFIGURED
+  <div class="panel radar-panel notes">
+   <div class="radar-heading">
+    <div class="panel-title">03 / LIVE AIR TRAFFIC</div>
+    <a class="radar-button" href="https://www.flightradar24.com/" target="_blank">FLIGHTRADAR24 ↗</a>
    </div>
-   <div id="notesList">
-    <div class="note">
-     <div class="note-time">SYSTEM MESSAGE</div>
-     In attesa di collegamento con Google Apps Script.
-    </div>
+   <div class="radar-map">
+    <iframe
+     src="https://globe.adsb.fi/?enableLabels&trackLabels&zoom=5&hideSideBar&lat=42.5&lon=12.5"
+     title="Live aircraft tracking"
+     scrolling="no"
+     frameborder="0"
+     allowfullscreen>
+    </iframe>
    </div>
-   <div class="small" style="margin-top:5px">AUTO REFRESH: 30 SEC</div>
+   <div class="radar-caption">LIVE AIRCRAFT DATA · ADS-B</div>
   </div>
 
  </div>
@@ -354,19 +271,15 @@ button:active{background:#294b69}
   <div class="panel mission">
    <div class="panel-title">04 / MISSION CONTROL</div>
    <div class="small">DAILY PRIORITIES</div>
-
    <div class="priority"><input id="p1" placeholder="Priority 01"></div>
    <div class="priority"><input id="p2" placeholder="Priority 02"></div>
    <div class="priority"><input id="p3" placeholder="Priority 03"></div>
-
    <div class="small" style="margin:8px 0 5px">TASK MANAGER</div>
    <div id="taskList"></div>
-
    <div id="newTask">
     <input id="taskInput" placeholder="Nuova attività...">
     <button onclick="addTask()">ADD</button>
    </div>
-
    <div class="insight" id="dailyInsight">
     DAILY INSIGHT · Inserisci le attività per iniziare.
    </div>
@@ -374,28 +287,21 @@ button:active{background:#294b69}
 
   <div class="panel performance">
    <div class="panel-title">05 / PERFORMANCE & FOCUS</div>
-
    <div class="metric"><span>COMPLETED TASKS</span><strong id="completed">0</strong></div>
    <div class="metric"><span>TOTAL TASKS</span><strong id="total">0</strong></div>
    <div class="metric"><span>FOCUS MINUTES</span><strong id="focusTotal">0</strong></div>
-
    <div class="small" style="margin-top:10px">FOCUS PROTOCOL</div>
    <div class="timer" id="timer">25:00</div>
-
    <div class="controls">
     <button onclick="startTimer()">START</button>
     <button onclick="pauseTimer()">PAUSE</button>
     <button onclick="resetTimer()">RESET</button>
    </div>
-
    <div class="controls">
     <button onclick="setTimer(25)">25 MIN</button>
     <button onclick="setTimer(50)">50 MIN</button>
    </div>
-
-   <div class="small" id="focusStatus" style="text-align:center;margin-top:7px">
-    READY TO FOCUS
-   </div>
+   <div class="small" id="focusStatus" style="text-align:center;margin-top:7px">READY TO FOCUS</div>
   </div>
 
  </div>
@@ -403,8 +309,9 @@ button:active{background:#294b69}
 
 <div class="footer">
  <span>PERSONAL WORKSTATION / OPERATIONS</span>
- <span>LOCAL DATA MODE</span>
+ <span>LIVE AIR TRAFFIC MONITOR</span>
 </div>
+
 </div>
 
 <script>
@@ -415,7 +322,6 @@ var remaining=duration;
 var running=false;
 var interval=null;
 var focusMinutes=parseInt(localStorage.getItem(PREFIX+"focus")||"0",10);
-var NOTES_FEED_URL="";
 
 function $(id){return document.getElementById(id)}
 function pad(n){return n<10?"0"+n:n}
@@ -611,42 +517,6 @@ function resetTimer(){
  $("focusStatus").innerHTML="READY TO FOCUS";
 }
 
-/* NOTE INGRESSO GOOGLE */
-function jarvisReceive(data){
- if(!data||!data.notes)return;
- var html="";
- if(data.notes.length===0){
-  html='<div class="note">Nessuna nota ricevuta.</div>';
- }else{
-  for(var i=0;i<data.notes.length;i++){
-   html+='<div class="note"><div class="note-time">'+
-   escapeHTML(data.notes[i].time||"INCOMING")+'</div>'+
-   escapeHTML(data.notes[i].text||"")+'</div>';
-  }
- }
- $("notesList").innerHTML=html;
- $("notesStatus").innerHTML="● CONNECTED";
- $("notesStatus").className="good";
- $("notesState").innerHTML="● CONNECTED";
- $("notesState").className="state good";
-}
-function loadIncomingNotes(){
- if(!NOTES_FEED_URL)return;
-
- var old=document.getElementById("jarvisScript");
- if(old&&old.parentNode)old.parentNode.removeChild(old);
-
- var script=document.createElement("script");
- script.id="jarvisScript";
- script.src=NOTES_FEED_URL+"?callback=jarvisReceive&v="+new Date().getTime();
- script.onerror=function(){
-  $("notesStatus").innerHTML="CONNECTION ERROR";
-  $("notesState").innerHTML="● ERROR";
-  $("notesState").className="state pending";
- };
- document.body.appendChild(script);
-}
-
 function init(){
  loadPriorities();
  loadTasks();
@@ -654,11 +524,6 @@ function init(){
  showTimer();
  updateClock();
  setInterval(updateClock,1000);
-
- if(NOTES_FEED_URL){
-  loadIncomingNotes();
-  setInterval(loadIncomingNotes,30000);
- }
 }
 init();
 </script>
