@@ -547,40 +547,76 @@ function drawRadar(){
  requestAnimationFrame(drawRadar);
 }
 
-function selectRadarAircraft(event){
- var rect=radarCanvas.getBoundingClientRect();
- var x=event.clientX-rect.left;
- var y=event.clientY-rect.top;
- var w=rect.width,h=rect.height;
- var nearest=null,dist=14;
 
- for(var i=0;i<aircraft.length;i++){
-  var p=projectAircraft(aircraft[i],w,h);
-  if(!p)continue;
-  var d=Math.sqrt(Math.pow(p.x-x,2)+Math.pow(p.y-y,2));
-  if(d<dist){dist=d;nearest=aircraft[i];}
- }
- if(nearest){
-  selectedAircraft=nearest.hex;
-  var name=(nearest.flight||nearest.hex||"UNKNOWN").replace(/^\s+|\s+$/g,"");
-  var alt=nearest.alt_baro;
-  var speed=nearest.gs;
-  var track=nearest.track;
-  document.getElementById("selected").innerHTML=
-   "<b>"+escapeHTML(name)+"</b> | ICAO: "+escapeHTML(nearest.hex||"-")+
-   " | ALT: "+(alt===undefined?"N/D":alt+" ft")+
-   " | SPEED: "+(speed===undefined?"N/D":speed+" kt")+
-   " | HDG: "+(track===undefined?"N/D":track+"°");
- }
+function requestAircraft(){
+  var xhr = new XMLHttpRequest();
+
+  var url = "https://antnmr.github.io/data/aircraft.json?t=" +
+            new Date().getTime();
+
+  document.getElementById("airStatus").innerHTML =
+    "CONNECTING TO GITHUB...";
+
+  xhr.open("GET", url, true);
+  xhr.timeout = 20000;
+
+  xhr.onreadystatechange = function(){
+
+    if(xhr.readyState !== 4) return;
+
+    if(xhr.status === 200){
+
+      try{
+        var data = JSON.parse(xhr.responseText);
+
+        if(!data || !data.ac || !(data.ac instanceof Array)){
+          showRadarError("INVALID DATA FORMAT");
+          return;
+        }
+
+        aircraft = data.ac;
+
+        lastUpdate = new Date();
+
+        document.getElementById("airCount").innerHTML =
+          aircraft.length;
+
+        if(aircraft.length > 0){
+          document.getElementById("airStatus").innerHTML =
+            "● LIVE DATA RECEIVED";
+
+          document.getElementById("radarSystem").innerHTML =
+            "● AIR RADAR ONLINE";
+        }else{
+          document.getElementById("airStatus").innerHTML =
+            "● ONLINE - NO AIRCRAFT";
+
+          document.getElementById("radarSystem").innerHTML =
+            "● RADAR ONLINE - 0 CONTACTS";
+        }
+
+      }catch(e){
+        showRadarError("JSON PARSE ERROR");
+      }
+
+    }else{
+
+      showRadarError("HTTP ERROR " + xhr.status);
+
+    }
+  };
+
+  xhr.onerror = function(){
+    showRadarError("NETWORK ERROR");
+  };
+
+  xhr.ontimeout = function(){
+    showRadarError("REQUEST TIMEOUT");
+  };
+
+  try{
+    xhr.send(null);
+  }catch(e){
+    showRadarError("REQUEST FAILED");
+  }
 }
-radarCanvas.addEventListener("click",selectRadarAircraft,false);
-
-resizeRadar();
-window.onresize=resizeRadar;
-requestAircraft();
-setInterval(requestAircraft,30000);
-drawRadar();
-
-</script>
-</body>
-</html>
