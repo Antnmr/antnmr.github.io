@@ -8,105 +8,277 @@
 
 <style>
 *{box-sizing:border-box}
+
 html,body{
- margin:0;width:100%;height:100%;overflow:hidden;
- background:#07111d;color:#dcecff;
+ margin:0;
+ width:100%;
+ height:100%;
+ overflow:hidden;
+ background:#07111d;
+ color:#dcecff;
  font-family:Arial,Helvetica,sans-serif;
 }
+
 body{position:relative}
+
 .header{
- position:absolute;top:0;left:0;right:0;height:52px;
+ position:absolute;
+ top:0;
+ left:0;
+ right:0;
+ height:52px;
  border-bottom:1px solid #18334c;
- background:#0b1928;padding:8px 15px;
+ background:#0b1928;
+ padding:8px 15px;
 }
-.brand{font-size:17px;font-weight:bold;letter-spacing:3px;color:#65caff}
-.subbrand{font-size:9px;color:#7897ad;letter-spacing:2px;margin-top:3px}
+
+.brand{
+ font-size:17px;
+ font-weight:bold;
+ letter-spacing:3px;
+ color:#65caff;
+}
+
+.subbrand{
+ font-size:9px;
+ color:#7897ad;
+ letter-spacing:2px;
+ margin-top:3px;
+}
+
 .clock{
- position:absolute;right:16px;top:9px;text-align:right;
- font-size:17px;color:#d9efff;
+ position:absolute;
+ right:16px;
+ top:9px;
+ text-align:right;
+ font-size:17px;
+ color:#d9efff;
 }
-.clock small{display:block;font-size:9px;color:#7897ad}
+
+.clock small{
+ display:block;
+ font-size:9px;
+ color:#7897ad;
+}
+
 .main{
- position:absolute;top:59px;left:10px;right:10px;bottom:27px;
+ position:absolute;
+ top:59px;
+ left:10px;
+ right:10px;
+ bottom:27px;
  overflow:hidden;
 }
-.row{position:absolute;left:0;right:0;width:100%;overflow:hidden}
-.top{top:0;height:43%}
-.bottom{top:calc(43% + 7px);bottom:0}
+
+.row{
+ position:absolute;
+ left:0;
+ right:0;
+ width:100%;
+ overflow:hidden;
+}
+
+.top{
+ top:0;
+ height:43%;
+}
+
+.bottom{
+ top:calc(43% + 7px);
+ bottom:0;
+}
+
 .panel{
- position:absolute;top:0;bottom:0;
- background:#0b1927;border:1px solid #1b3851;
- border-radius:5px;padding:10px;overflow:hidden;
+ position:absolute;
+ top:0;
+ bottom:0;
+ background:#0b1927;
+ border:1px solid #1b3851;
+ border-radius:5px;
+ padding:10px;
+ overflow:hidden;
 }
+
 .panel-title{
- font-size:10px;letter-spacing:2px;color:#6dcaff;
- border-bottom:1px solid #1c3b55;padding-bottom:7px;
- margin-bottom:9px;font-weight:bold;
+ font-size:10px;
+ letter-spacing:2px;
+ color:#6dcaff;
+ border-bottom:1px solid #1c3b55;
+ padding-bottom:7px;
+ margin-bottom:9px;
+ font-weight:bold;
 }
+
 .overview{left:0;width:32%}
 .workday{left:33%;width:25%}
 .radar-panel{left:59%;width:41%}
 .mission{left:0;width:58%}
 .performance{left:59%;width:41%}
+
 .kpi-grid{font-size:0}
+
 .kpi{
- display:inline-block;vertical-align:top;width:48%;
- margin:0 2% 9px 0;padding:9px;
- background:#102438;border:1px solid #1c405d;border-radius:4px;
+ display:inline-block;
+ vertical-align:top;
+ width:48%;
+ margin:0 2% 9px 0;
+ padding:9px;
+ background:#102438;
+ border:1px solid #1c405d;
+ border-radius:4px;
 }
-.kpi b{display:block;font-size:21px;color:#72d0ff}
-.kpi span{font-size:9px;color:#8da9bd;letter-spacing:1px}
-.status{font-size:10px;color:#64d6a0;margin-top:7px}
-.muted{color:#7897ad;font-size:10px}
-.big-time{font-size:29px;color:#75d2ff;text-align:center;margin:15px 0 5px}
+
+.kpi b{
+ display:block;
+ font-size:21px;
+ color:#72d0ff;
+}
+
+.kpi span{
+ font-size:9px;
+ color:#8da9bd;
+ letter-spacing:1px;
+}
+
+.status{
+ font-size:10px;
+ color:#64d6a0;
+ margin-top:7px;
+}
+
+.muted{
+ color:#7897ad;
+ font-size:10px;
+}
+
+.big-time{
+ font-size:29px;
+ color:#75d2ff;
+ text-align:center;
+ margin:15px 0 5px;
+}
+
 .center{text-align:center}
+
 .progress{
- height:6px;background:#1a3043;border-radius:5px;overflow:hidden;
+ height:6px;
+ background:#1a3043;
+ border-radius:5px;
+ overflow:hidden;
  margin:10px 0;
 }
-.progress div{height:100%;width:0;background:#52b9ed}
-.info-line{font-size:10px;color:#91aabd;margin:7px 0}
+
+.progress div{
+ height:100%;
+ width:0;
+ background:#52b9ed;
+}
+
+.info-line{
+ font-size:10px;
+ color:#91aabd;
+ margin:7px 0;
+}
+
 #radar{
- display:block;width:100%;height:calc(100% - 65px);
- background:#06121e;border:1px solid #173b54;
+ display:block;
+ width:100%;
+ height:calc(100% - 65px);
+ background:#06121e;
+ border:1px solid #173b54;
 }
-.radar-info{font-size:9px;color:#75b9dc;margin-top:5px}
-button{
- background:#12334c;color:#bce9ff;border:1px solid #286080;
- border-radius:3px;padding:6px 9px;font-size:10px;
-}
-button:active{background:#205274}
-input[type=text]{
- background:#071522;border:1px solid #25435a;color:#e3f5ff;
- padding:7px;width:75%;font-size:11px;
-}
-.priority{
- margin:6px 0;padding:7px;background:#102438;
- border-left:2px solid #52b9ed;
-}
-.priority input{background:transparent;border:0;color:#dcecff;width:90%}
-.task{
- font-size:11px;padding:6px 4px;border-bottom:1px solid #1b3042;
- color:#c3d6e5;
-}
-.task input{vertical-align:middle}
-.task.done span{text-decoration:line-through;color:#678197}
-.task button{float:right;padding:2px 5px}
-.task-area{max-height:125px;overflow:auto}
-.timer{
- font-size:39px;text-align:center;color:#75d2ff;
- margin:15px 0 10px;
-}
-.timer-buttons{text-align:center}
-.footer{
- position:absolute;bottom:5px;left:12px;right:12px;
- font-size:9px;color:#58768d;
-}
-#airStatus{color:#e8c36d}
-#selected{
- font-size:10px;line-height:1.6;color:#a8c9dd;
+
+.radar-info{
+ font-size:9px;
+ color:#75b9dc;
  margin-top:5px;
 }
+
+#selected{
+ font-size:10px;
+ line-height:1.6;
+ color:#a8c9dd;
+ margin-top:5px;
+}
+
+button{
+ background:#12334c;
+ color:#bce9ff;
+ border:1px solid #286080;
+ border-radius:3px;
+ padding:6px 9px;
+ font-size:10px;
+}
+
+button:active{background:#205274}
+
+input[type=text]{
+ background:#071522;
+ border:1px solid #25435a;
+ color:#e3f5ff;
+ padding:7px;
+ width:75%;
+ font-size:11px;
+}
+
+.priority{
+ margin:6px 0;
+ padding:7px;
+ background:#102438;
+ border-left:2px solid #52b9ed;
+}
+
+.priority input{
+ background:transparent;
+ border:0;
+ color:#dcecff;
+ width:90%;
+}
+
+.task{
+ font-size:11px;
+ padding:6px 4px;
+ border-bottom:1px solid #1b3042;
+ color:#c3d6e5;
+}
+
+.task input{vertical-align:middle}
+
+.task.done span{
+ text-decoration:line-through;
+ color:#678197;
+}
+
+.task button{
+ float:right;
+ padding:2px 5px;
+}
+
+.task-area{
+ max-height:125px;
+ overflow:auto;
+}
+
+.timer{
+ font-size:39px;
+ text-align:center;
+ color:#75d2ff;
+ margin:15px 0 10px;
+}
+
+.timer-buttons{text-align:center}
+
+.footer{
+ position:absolute;
+ bottom:5px;
+ left:12px;
+ right:12px;
+ font-size:9px;
+ color:#58768d;
+}
+
+#airStatus{color:#e8c36d}
+
 @media(max-height:400px){
  .panel{padding:7px}
  .panel-title{margin-bottom:5px}
@@ -129,94 +301,192 @@ input[type=text]{
 
 <div class="main">
 
+ <!-- PANEL 01 -->
+
  <div class="row top">
 
   <div class="panel overview">
    <div class="panel-title">01 / OPERATIONS OVERVIEW</div>
+
    <div class="kpi-grid">
-    <div class="kpi"><b id="openCount">0</b><span>OPEN TASKS</span></div>
-    <div class="kpi"><b id="doneCount">0</b><span>COMPLETED</span></div>
-    <div class="kpi"><b id="focusCount">0</b><span>FOCUS SESSIONS</span></div>
-    <div class="kpi"><b id="workPercent">0%</b><span>WORKDAY ELAPSED</span></div>
+    <div class="kpi">
+     <b id="openCount">0</b>
+     <span>OPEN TASKS</span>
+    </div>
+
+    <div class="kpi">
+     <b id="doneCount">0</b>
+     <span>COMPLETED</span>
+    </div>
+
+    <div class="kpi">
+     <b id="focusCount">0</b>
+     <span>FOCUS SESSIONS</span>
+    </div>
+
+    <div class="kpi">
+     <b id="workPercent">0%</b>
+     <span>WORKDAY ELAPSED</span>
+    </div>
    </div>
+
    <div class="info-line">SYSTEM STATUS</div>
+
    <div class="status">● TASK MANAGEMENT ONLINE</div>
    <div class="status">● LOCAL STORAGE ACTIVE</div>
    <div class="status" id="radarSystem">● RADAR INITIALIZING</div>
-   <div class="info-line" style="margin-top:13px">DAILY EXECUTION</div>
-   <div class="progress"><div id="taskProgress"></div></div>
-   <div class="muted" id="taskSummary">0 / 0 tasks completed</div>
+
+   <div class="info-line" style="margin-top:13px">
+    DAILY EXECUTION
+   </div>
+
+   <div class="progress">
+    <div id="taskProgress"></div>
+   </div>
+
+   <div class="muted" id="taskSummary">
+    0 / 0 tasks completed
+   </div>
   </div>
+
+  <!-- PANEL 02 -->
 
   <div class="panel workday">
    <div class="panel-title">02 / WORKDAY MONITOR</div>
+
    <div class="center muted">TIME REMAINING</div>
-   <div class="big-time" id="remaining">--:--:--</div>
+
+   <div class="big-time" id="remaining">
+    --:--:--
+   </div>
+
    <div class="center muted">UNTIL 18:30</div>
-   <div class="progress"><div id="dayProgress"></div></div>
-   <div class="info-line" id="dayState">WORKDAY MONITOR</div>
+
+   <div class="progress">
+    <div id="dayProgress"></div>
+   </div>
+
+   <div class="info-line" id="dayState">
+    WORKDAY MONITOR
+   </div>
+
    <div class="info-line">START <b>09:00</b></div>
    <div class="info-line">END <b>18:30</b></div>
    <div class="info-line">SCHEDULE <b>MON – FRI</b></div>
   </div>
 
+  <!-- PANEL 03 -->
+
   <div class="panel radar-panel">
-   <div class="panel-title">03 / TACTICAL AIR RADAR — GALATINA</div>
+   <div class="panel-title">
+    03 / TACTICAL AIR RADAR — GALATINA
+   </div>
+
    <canvas id="radar"></canvas>
+
    <div class="radar-info">
     <span id="airStatus">CONNECTING...</span>
-    &nbsp; | &nbsp; CONTACTS: <b id="airCount">0</b>
-    &nbsp; | &nbsp; RANGE: 100 KM
+    |
+    CONTACTS:
+    <b id="airCount">0</b>
+    |
+    RANGE: 100 KM
    </div>
-   <div id="selected">Select an aircraft to inspect its data.</div>
+
+   <div id="selected">
+    Waiting for aircraft data...
+   </div>
   </div>
 
  </div>
 
+ <!-- BOTTOM ROW -->
+
  <div class="row bottom">
 
-  <div class="panel mission">
-   <div class="panel-title">04 / MISSION CONTROL — DAILY PRIORITIES</div>
-   <div class="muted">TOP PRIORITIES</div>
-   <div class="priority"><input type="text" id="p1" placeholder="Priority 01"></div>
-   <div class="priority"><input type="text" id="p2" placeholder="Priority 02"></div>
-   <div class="priority"><input type="text" id="p3" placeholder="Priority 03"></div>
+  <!-- PANEL 04 -->
 
-   <div class="info-line" style="margin-top:10px">TASK MANAGER</div>
+  <div class="panel mission">
+   <div class="panel-title">
+    04 / MISSION CONTROL — DAILY PRIORITIES
+   </div>
+
+   <div class="muted">TOP PRIORITIES</div>
+
+   <div class="priority">
+    <input type="text" id="p1" placeholder="Priority 01">
+   </div>
+
+   <div class="priority">
+    <input type="text" id="p2" placeholder="Priority 02">
+   </div>
+
+   <div class="priority">
+    <input type="text" id="p3" placeholder="Priority 03">
+   </div>
+
+   <div class="info-line" style="margin-top:10px">
+    TASK MANAGER
+   </div>
+
    <input type="text" id="newTask" placeholder="Add a new task...">
    <button onclick="addTask()">ADD</button>
+
    <div class="task-area" id="taskList"></div>
   </div>
 
+  <!-- PANEL 05 -->
+
   <div class="panel performance">
-   <div class="panel-title">05 / PERFORMANCE &amp; FOCUS</div>
+   <div class="panel-title">
+    05 / PERFORMANCE &amp; FOCUS
+   </div>
+
    <div class="muted center">POMODORO PROTOCOL</div>
+
    <div class="timer" id="timer">25:00</div>
+
    <div class="timer-buttons">
     <button onclick="startTimer()">START</button>
     <button onclick="pauseTimer()">PAUSE</button>
     <button onclick="resetTimer()">RESET</button>
    </div>
+
    <div class="center" style="margin-top:9px">
     <button onclick="setTimer(25)">25 MIN</button>
     <button onclick="setTimer(50)">50 MIN</button>
    </div>
-   <div class="progress"><div id="focusProgress"></div></div>
-   <div class="info-line">COMPLETED SESSIONS: <b id="sessions">0</b></div>
-   <div class="info-line">CURRENT PROTOCOL: <b id="protocol">25 MINUTES</b></div>
-   <div class="status" id="focusStatus">● READY FOR FOCUS</div>
+
+   <div class="progress">
+    <div id="focusProgress"></div>
+   </div>
+
+   <div class="info-line">
+    COMPLETED SESSIONS:
+    <b id="sessions">0</b>
+   </div>
+
+   <div class="info-line">
+    CURRENT PROTOCOL:
+    <b id="protocol">25 MINUTES</b>
+   </div>
+
+   <div class="status" id="focusStatus">
+    ● READY FOR FOCUS
+   </div>
   </div>
 
  </div>
 </div>
 
 <div class="footer">
- J.A.R.V.I.S. PERSONAL WORKSTATION &nbsp; | &nbsp;
- ADS-B DATA: ADSB.LOL / ODbL 1.0 &nbsp; | &nbsp;
+ J.A.R.V.I.S. PERSONAL WORKSTATION |
+ ADS-B DATA: ADSB.LOL / ODbL 1.0 |
  GITHUB PAGES
 </div>
 
 <script>
+
 /* =====================================
    STORAGE
 ===================================== */
@@ -224,29 +494,51 @@ input[type=text]{
 var STORAGE_KEY="personal_workstation_v1_";
 
 function save(key,value){
- try{localStorage.setItem(STORAGE_KEY+key,JSON.stringify(value));}
- catch(e){}
+ try{
+  localStorage.setItem(
+   STORAGE_KEY+key,
+   JSON.stringify(value)
+  );
+ }catch(e){}
 }
+
 function load(key,fallback){
  try{
   var v=localStorage.getItem(STORAGE_KEY+key);
   return v===null?fallback:JSON.parse(v);
- }catch(e){return fallback;}
+ }catch(e){
+  return fallback;
+ }
 }
 
 /* =====================================
    CLOCK
 ===================================== */
 
+function pad(n){
+ return n<10?"0"+n:n;
+}
+
 function updateClock(){
+
  var d=new Date();
+
  document.getElementById("clock").innerHTML=
-  pad(d.getHours())+":"+pad(d.getMinutes())+":"+pad(d.getSeconds());
+  pad(d.getHours())+":"+
+  pad(d.getMinutes())+":"+
+  pad(d.getSeconds());
+
  document.getElementById("date").innerHTML=
-  d.toLocaleDateString("it-IT",{weekday:"long",day:"2-digit",month:"long",year:"numeric"});
+  d.toLocaleDateString("it-IT",{
+   weekday:"long",
+   day:"2-digit",
+   month:"long",
+   year:"numeric"
+  });
+
  updateWorkday();
 }
-function pad(n){return n<10?"0"+n:n;}
+
 setInterval(updateClock,1000);
 updateClock();
 
@@ -255,25 +547,49 @@ updateClock();
 ===================================== */
 
 function updateWorkday(){
+
  var d=new Date();
  var day=d.getDay();
- var start=new Date(d.getFullYear(),d.getMonth(),d.getDate(),9,0,0);
- var end=new Date(d.getFullYear(),d.getMonth(),d.getDate(),18,30,0);
+
+ var start=new Date(
+  d.getFullYear(),
+  d.getMonth(),
+  d.getDate(),
+  9,0,0
+ );
+
+ var end=new Date(
+  d.getFullYear(),
+  d.getMonth(),
+  d.getDate(),
+  18,30,0
+ );
+
  var now=d.getTime();
  var state="WORKDAY ACTIVE";
  var remaining=0;
  var percent=0;
 
  if(day===0||day===6){
+
   state="WEEKEND MODE";
+
  }else if(now<start.getTime()){
+
   state="WORKDAY STARTS AT 09:00";
   remaining=end.getTime()-start.getTime();
+
  }else if(now>=end.getTime()){
+
   state="WORKDAY COMPLETED";
+
  }else{
+
   remaining=end.getTime()-now;
-  percent=((now-start.getTime())/(end.getTime()-start.getTime()))*100;
+
+  percent=
+   ((now-start.getTime())/
+   (end.getTime()-start.getTime()))*100;
  }
 
  var h=Math.floor(remaining/3600000);
@@ -282,9 +598,14 @@ function updateWorkday(){
 
  document.getElementById("remaining").innerHTML=
   pad(h)+":"+pad(m)+":"+pad(s);
+
  document.getElementById("dayState").innerHTML=state;
- document.getElementById("dayProgress").style.width=percent+"%";
- document.getElementById("workPercent").innerHTML=Math.round(percent)+"%";
+
+ document.getElementById("dayProgress").style.width=
+  percent+"%";
+
+ document.getElementById("workPercent").innerHTML=
+  Math.round(percent)+"%";
 }
 
 /* =====================================
@@ -294,17 +615,28 @@ function updateWorkday(){
 var priorities=load("priorities",["","",""]);
 
 function initPriorities(){
+
  var ids=["p1","p2","p3"];
+
  for(var i=0;i<3;i++){
-  document.getElementById(ids[i]).value=priorities[i]||"";
-  document.getElementById(ids[i]).onkeyup=(function(n){
-   return function(){
-    priorities[n]=this.value;
-    save("priorities",priorities);
-   };
-  })(i);
+
+  document.getElementById(ids[i]).value=
+   priorities[i]||"";
+
+  document.getElementById(ids[i]).onkeyup=
+   (function(n){
+
+    return function(){
+
+     priorities[n]=this.value;
+     save("priorities",priorities);
+
+    };
+
+   })(i);
  }
 }
+
 initPriorities();
 
 /* =====================================
@@ -313,49 +645,93 @@ initPriorities();
 
 var tasks=load("tasks",[]);
 
+function escapeHTML(s){
+
+ return String(s)
+  .replace(/&/g,"&amp;")
+  .replace(/</g,"&lt;")
+  .replace(/>/g,"&gt;")
+  .replace(/"/g,"&quot;")
+  .replace(/'/g,"&#39;");
+}
+
 function renderTasks(){
+
  var html="";
  var done=0;
+
  for(var i=0;i<tasks.length;i++){
+
   if(tasks[i].done)done++;
-  html+='<div class="task '+(tasks[i].done?"done":"")+'">';
-  html+='<input type="checkbox" '+(tasks[i].done?"checked":"")+
+
+  html+='<div class="task '+
+   (tasks[i].done?"done":"")+'">';
+
+  html+='<input type="checkbox" '+
+   (tasks[i].done?"checked":"")+
    ' onchange="toggleTask('+i+')">';
-  html+='<span>'+escapeHTML(tasks[i].text)+'</span>';
+
+  html+='<span>'+
+   escapeHTML(tasks[i].text)+
+   '</span>';
+
   html+='<button onclick="deleteTask('+i+')">X</button>';
+
   html+='</div>';
  }
+
  document.getElementById("taskList").innerHTML=html;
- document.getElementById("openCount").innerHTML=tasks.length-done;
+
+ document.getElementById("openCount").innerHTML=
+  tasks.length-done;
+
  document.getElementById("doneCount").innerHTML=done;
+
  document.getElementById("taskSummary").innerHTML=
   done+" / "+tasks.length+" tasks completed";
+
  document.getElementById("taskProgress").style.width=
   (tasks.length?done/tasks.length*100:0)+"%";
 }
-function escapeHTML(s){
- return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")
-  .replace(/>/g,"&gt;").replace(/"/g,"&quot;");
-}
+
 function addTask(){
+
  var el=document.getElementById("newTask");
+
  var value=el.value.replace(/^\s+|\s+$/g,"");
+
  if(!value)return;
- tasks.push({text:value,done:false});
+
+ tasks.push({
+  text:value,
+  done:false
+ });
+
  save("tasks",tasks);
+
  el.value="";
+
  renderTasks();
 }
+
 function toggleTask(i){
+
  tasks[i].done=!tasks[i].done;
+
  save("tasks",tasks);
+
  renderTasks();
 }
+
 function deleteTask(i){
+
  tasks.splice(i,1);
+
  save("tasks",tasks);
+
  renderTasks();
 }
+
 renderTasks();
 
 /* =====================================
@@ -369,61 +745,104 @@ var timerInterval=null;
 var sessions=load("sessions",0);
 
 function showTimer(){
+
  var m=Math.floor(seconds/60);
  var s=seconds%60;
- document.getElementById("timer").innerHTML=pad(m)+":"+pad(s);
+
+ document.getElementById("timer").innerHTML=
+  pad(m)+":"+pad(s);
+
  document.getElementById("sessions").innerHTML=sessions;
+
  document.getElementById("focusCount").innerHTML=sessions;
- document.getElementById("protocol").innerHTML=(duration/60)+" MINUTES";
+
+ document.getElementById("protocol").innerHTML=
+  (duration/60)+" MINUTES";
+
  document.getElementById("focusProgress").style.width=
   ((duration-seconds)/duration*100)+"%";
 }
+
 function setTimer(min){
+
  pauseTimer();
+
  duration=min*60;
  seconds=duration;
+
  save("timerDuration",min);
+
  showTimer();
- document.getElementById("focusStatus").innerHTML="● READY FOR FOCUS";
+
+ document.getElementById("focusStatus").innerHTML=
+  "● READY FOR FOCUS";
 }
+
 function startTimer(){
+
  if(timerRunning)return;
+
  timerRunning=true;
- document.getElementById("focusStatus").innerHTML="● FOCUS ACTIVE";
+
+ document.getElementById("focusStatus").innerHTML=
+  "● FOCUS ACTIVE";
+
  timerInterval=setInterval(function(){
+
   if(seconds>0){
+
    seconds--;
    showTimer();
+
   }else{
+
    pauseTimer();
+
    sessions++;
+
    save("sessions",sessions);
+
    showTimer();
-   document.getElementById("focusStatus").innerHTML="● SESSION COMPLETED";
+
+   document.getElementById("focusStatus").innerHTML=
+    "● SESSION COMPLETED";
   }
+
  },1000);
 }
+
 function pauseTimer(){
+
  timerRunning=false;
+
  if(timerInterval)clearInterval(timerInterval);
+
  timerInterval=null;
 }
+
 function resetTimer(){
+
  pauseTimer();
+
  seconds=duration;
+
  showTimer();
- document.getElementById("focusStatus").innerHTML="● TIMER RESET";
+
+ document.getElementById("focusStatus").innerHTML=
+  "● TIMER RESET";
 }
+
 showTimer();
 
 /* =====================================
    REAL AIR RADAR
-   Data file generated by GitHub Actions
+   GITHUB PAGES JSON
 ===================================== */
 
 var CENTER_LAT=40.174;
 var CENTER_LON=18.172;
 var RANGE_KM=105;
+
 var aircraft=[];
 var selectedAircraft=null;
 var radarCanvas=document.getElementById("radar");
@@ -432,191 +851,434 @@ var sweepAngle=0;
 var lastUpdate=null;
 
 function resizeRadar(){
+
  var rect=radarCanvas.getBoundingClientRect();
+
  var ratio=window.devicePixelRatio||1;
- radarCanvas.width=Math.max(1,Math.floor(rect.width*ratio));
- radarCanvas.height=Math.max(1,Math.floor(rect.height*ratio));
+
+ radarCanvas.width=Math.max(
+  1,Math.floor(rect.width*ratio)
+ );
+
+ radarCanvas.height=Math.max(
+  1,Math.floor(rect.height*ratio)
+ );
+
  ctx.setTransform(ratio,0,0,ratio,0,0);
 }
+
+/* =====================================
+   DATA CONNECTION
+===================================== */
+
 function requestAircraft(){
+
  var xhr=new XMLHttpRequest();
- var url="data/aircraft.json?t="+new Date().getTime();
+
+ var url="data/aircraft.json?t="+
+  new Date().getTime();
+
+ document.getElementById("airStatus").innerHTML=
+  "CONNECTING TO GITHUB...";
+
  xhr.open("GET",url,true);
- xhr.timeout=15000;
+
+ xhr.timeout=20000;
+
  xhr.onreadystatechange=function(){
+
   if(xhr.readyState!==4)return;
+
   if(xhr.status===200){
+
    try{
+
     var data=JSON.parse(xhr.responseText);
-    aircraft=data.ac||[];
+
+    var list=null;
+
+    if(data && data.ac instanceof Array){
+     list=data.ac;
+    }else if(data && data.aircraft instanceof Array){
+     list=data.aircraft;
+    }
+
+    if(list===null){
+
+     showRadarError("INVALID DATA FORMAT");
+
+     document.getElementById("selected").innerHTML=
+      "JSON received, but aircraft list is missing.";
+
+     return;
+    }
+
+    aircraft=list;
+
     lastUpdate=new Date();
-    document.getElementById("airStatus").innerHTML="● DATA UPDATED";
-    document.getElementById("airCount").innerHTML=aircraft.length;
-    document.getElementById("radarSystem").innerHTML="● AIR RADAR ONLINE";
+
+    document.getElementById("airCount").innerHTML=
+     aircraft.length;
+
+    if(aircraft.length>0){
+
+     document.getElementById("airStatus").innerHTML=
+      "● LIVE DATA RECEIVED";
+
+     document.getElementById("radarSystem").innerHTML=
+      "● AIR RADAR ONLINE";
+
+     document.getElementById("selected").innerHTML=
+      "Select an aircraft to inspect its data.";
+
+    }else{
+
+     document.getElementById("airStatus").innerHTML=
+      "● ONLINE - NO AIRCRAFT";
+
+     document.getElementById("radarSystem").innerHTML=
+      "● RADAR ONLINE - 0 CONTACTS";
+
+     document.getElementById("selected").innerHTML=
+      "No aircraft detected in the selected area.";
+    }
+
    }catch(e){
-    showRadarError("INVALID JSON");
+
+    showRadarError("JSON PARSE ERROR");
+
+    document.getElementById("selected").innerHTML=
+     "Unable to read aircraft JSON.";
+
    }
+
   }else{
-   showRadarError("DATA NOT AVAILABLE");
+
+   showRadarError("HTTP ERROR "+xhr.status);
+
   }
  };
- xhr.onerror=function(){showRadarError("CONNECTION ERROR");};
- xhr.ontimeout=function(){showRadarError("TIMEOUT");};
- xhr.send(null);
+
+ xhr.onerror=function(){
+
+  showRadarError("NETWORK ERROR");
+
+ };
+
+ xhr.ontimeout=function(){
+
+  showRadarError("REQUEST TIMEOUT");
+
+ };
+
+ try{
+
+  xhr.send(null);
+
+ }catch(e){
+
+  showRadarError("REQUEST FAILED");
+
+ }
 }
+
 function showRadarError(message){
- document.getElementById("airStatus").innerHTML="● "+message;
- document.getElementById("radarSystem").innerHTML="● RADAR DATA UNAVAILABLE";
+
+ document.getElementById("airStatus").innerHTML=
+  "● "+message;
+
+ document.getElementById("radarSystem").innerHTML=
+  "● RADAR DATA UNAVAILABLE";
 }
+
+/* =====================================
+   AIRCRAFT PROJECTION
+===================================== */
 
 function projectAircraft(a,w,h){
- if(typeof a.lat!=="number"||typeof a.lon!=="number")return null;
- var kmLat=(a.lat-CENTER_LAT)*111.32;
- var kmLon=(a.lon-CENTER_LON)*111.32*Math.cos(CENTER_LAT*Math.PI/180);
- var x=w/2+(kmLon/RANGE_KM)*(Math.min(w,h)*0.46);
- var y=h/2-(kmLat/RANGE_KM)*(Math.min(w,h)*0.46);
- if(Math.sqrt(kmLat*kmLat+kmLon*kmLon)>RANGE_KM)return null;
- return {x:x,y:y};
+
+ if(typeof a.lat!=="number"||
+    typeof a.lon!=="number")return null;
+
+ var kmLat=
+  (a.lat-CENTER_LAT)*111.32;
+
+ var kmLon=
+  (a.lon-CENTER_LON)*
+  111.32*
+  Math.cos(CENTER_LAT*Math.PI/180);
+
+ var distance=Math.sqrt(
+  kmLat*kmLat+kmLon*kmLon
+ );
+
+ if(distance>RANGE_KM)return null;
+
+ var radius=Math.min(w,h)*0.46;
+
+ var x=w/2+(kmLon/RANGE_KM)*radius;
+ var y=h/2-(kmLat/RANGE_KM)*radius;
+
+ return {
+  x:x,
+  y:y
+ };
 }
 
+/* =====================================
+   RADAR DRAWING
+===================================== */
+
 function drawRadar(){
+
  var rect=radarCanvas.getBoundingClientRect();
+
  var w=rect.width;
  var h=rect.height;
- if(w<10||h<10)return;
+
+ if(w<10||h<10){
+
+  requestAnimationFrame(drawRadar);
+
+  return;
+ }
 
  ctx.clearRect(0,0,w,h);
- var cx=w/2,cy=h/2;
+
+ var cx=w/2;
+ var cy=h/2;
+
  var radius=Math.min(w,h)*0.46;
+
+ /* GRID */
 
  ctx.strokeStyle="#173c53";
  ctx.lineWidth=1;
+
  for(var i=1;i<=4;i++){
+
   ctx.beginPath();
-  ctx.arc(cx,cy,radius*i/4,0,Math.PI*2);
+
+  ctx.arc(
+   cx,
+   cy,
+   radius*i/4,
+   0,
+   Math.PI*2
+  );
+
   ctx.stroke();
  }
- ctx.beginPath();ctx.moveTo(cx,cy-radius);ctx.lineTo(cx,cy+radius);ctx.stroke();
- ctx.beginPath();ctx.moveTo(cx-radius,cy);ctx.lineTo(cx+radius,cy);ctx.stroke();
+
+ /* CROSSHAIR */
+
+ ctx.beginPath();
+ ctx.moveTo(cx,cy-radius);
+ ctx.lineTo(cx,cy+radius);
+ ctx.stroke();
+
+ ctx.beginPath();
+ ctx.moveTo(cx-radius,cy);
+ ctx.lineTo(cx+radius,cy);
+ ctx.stroke();
+
+ /* LABELS */
 
  ctx.fillStyle="#6592aa";
  ctx.font="9px Arial";
+
  ctx.fillText("25 KM",cx+radius/4+3,cy-3);
  ctx.fillText("50 KM",cx+radius/2+3,cy-3);
  ctx.fillText("75 KM",cx+radius*3/4+3,cy-3);
+
  ctx.fillText("GALATINA",cx+5,cy+13);
 
+ /* RADAR SWEEP */
+
  sweepAngle+=0.018;
+
  ctx.save();
+
  ctx.translate(cx,cy);
  ctx.rotate(sweepAngle);
- var grad=ctx.createRadialGradient(0,0,0,0,0,radius);
- grad.addColorStop(0,"rgba(35,180,220,0.02)");
- grad.addColorStop(1,"rgba(35,180,220,0.25)");
+
+ var grad=ctx.createRadialGradient(
+  0,0,0,
+  0,0,radius
+ );
+
+ grad.addColorStop(
+  0,
+  "rgba(35,180,220,0.02)"
+ );
+
+ grad.addColorStop(
+  1,
+  "rgba(35,180,220,0.25)"
+ );
+
  ctx.fillStyle=grad;
+
  ctx.beginPath();
+
  ctx.moveTo(0,0);
- ctx.arc(0,0,radius,-0.13,0.13);
+
+ ctx.arc(
+  0,0,radius,
+  -0.13,0.13
+ );
+
  ctx.closePath();
+
  ctx.fill();
+
  ctx.restore();
 
+ /* CENTER POINT */
+
+ ctx.fillStyle="#70d8ff";
+
+ ctx.beginPath();
+ ctx.arc(cx,cy,3,0,Math.PI*2);
+ ctx.fill();
+
+ /* AIRCRAFT */
+
  for(var j=0;j<aircraft.length;j++){
+
   var a=aircraft[j];
+
   var p=projectAircraft(a,w,h);
+
   if(!p)continue;
-  var angle=(typeof a.track==="number"?a.track:0)*Math.PI/180;
+
+  var angle=(
+   typeof a.track==="number"?a.track:0
+  )*Math.PI/180;
+
   ctx.save();
+
   ctx.translate(p.x,p.y);
   ctx.rotate(angle);
+
   ctx.fillStyle="#78e6ff";
+
   ctx.beginPath();
+
   ctx.moveTo(0,-6);
   ctx.lineTo(4,5);
   ctx.lineTo(0,3);
   ctx.lineTo(-4,5);
+
   ctx.closePath();
+
   ctx.fill();
+
   ctx.restore();
 
   if(selectedAircraft===a.hex){
+
    ctx.strokeStyle="#ffffff";
-   ctx.beginPath();ctx.arc(p.x,p.y,8,0,Math.PI*2);ctx.stroke();
+   ctx.lineWidth=1.5;
+
+   ctx.beginPath();
+
+   ctx.arc(
+    p.x,p.y,8,
+    0,Math.PI*2
+   );
+
+   ctx.stroke();
   }
  }
+
  requestAnimationFrame(drawRadar);
 }
 
+/* =====================================
+   SELECT AIRCRAFT
+===================================== */
 
-function requestAircraft(){
-  var xhr = new XMLHttpRequest();
+function selectRadarAircraft(event){
 
-  var url = "https://antnmr.github.io/data/aircraft.json?t=" +
-            new Date().getTime();
+ var rect=radarCanvas.getBoundingClientRect();
 
-  document.getElementById("airStatus").innerHTML =
-    "CONNECTING TO GITHUB...";
+ var x=event.clientX-rect.left;
+ var y=event.clientY-rect.top;
 
-  xhr.open("GET", url, true);
-  xhr.timeout = 20000;
+ var w=rect.width;
+ var h=rect.height;
 
-  xhr.onreadystatechange = function(){
+ var nearest=null;
+ var nearestIndex=-1;
+ var dist=14;
 
-    if(xhr.readyState !== 4) return;
+ for(var i=0;i<aircraft.length;i++){
 
-    if(xhr.status === 200){
+  var p=projectAircraft(aircraft[i],w,h);
 
-      try{
-        var data = JSON.parse(xhr.responseText);
+  if(!p)continue;
 
-        if(!data || !data.ac || !(data.ac instanceof Array)){
-          showRadarError("INVALID DATA FORMAT");
-          return;
-        }
+  var d=Math.sqrt(
+   Math.pow(p.x-x,2)+
+   Math.pow(p.y-y,2)
+  );
 
-        aircraft = data.ac;
+  if(d<dist){
 
-        lastUpdate = new Date();
-
-        document.getElementById("airCount").innerHTML =
-          aircraft.length;
-
-        if(aircraft.length > 0){
-          document.getElementById("airStatus").innerHTML =
-            "● LIVE DATA RECEIVED";
-
-          document.getElementById("radarSystem").innerHTML =
-            "● AIR RADAR ONLINE";
-        }else{
-          document.getElementById("airStatus").innerHTML =
-            "● ONLINE - NO AIRCRAFT";
-
-          document.getElementById("radarSystem").innerHTML =
-            "● RADAR ONLINE - 0 CONTACTS";
-        }
-
-      }catch(e){
-        showRadarError("JSON PARSE ERROR");
-      }
-
-    }else{
-
-      showRadarError("HTTP ERROR " + xhr.status);
-
-    }
-  };
-
-  xhr.onerror = function(){
-    showRadarError("NETWORK ERROR");
-  };
-
-  xhr.ontimeout = function(){
-    showRadarError("REQUEST TIMEOUT");
-  };
-
-  try{
-    xhr.send(null);
-  }catch(e){
-    showRadarError("REQUEST FAILED");
+   dist=d;
+   nearest=aircraft[i];
+   nearestIndex=i;
   }
+ }
+
+ if(nearest){
+
+  selectedAircraft=nearest.hex;
+
+  var name=(
+   nearest.flight||
+   nearest.hex||
+   "UNKNOWN"
+  ).replace(/^\s+|\s+$/g,"");
+
+  var alt=nearest.alt_baro;
+  var speed=nearest.gs;
+  var track=nearest.track;
+
+  document.getElementById("selected").innerHTML=
+   "<b>"+escapeHTML(name)+"</b>"+
+   " | ICAO: "+escapeHTML(nearest.hex||"-")+
+   " | ALT: "+(alt===undefined?"N/D":alt+" ft")+
+   " | SPEED: "+(speed===undefined?"N/D":speed+" kt")+
+   " | HDG: "+(track===undefined?"N/D":track+"°");
+
+ }
 }
+
+radarCanvas.addEventListener(
+ "click",
+ selectRadarAircraft,
+ false
+);
+
+/* =====================================
+   INITIALIZATION
+===================================== */
+
+resizeRadar();
+
+window.onresize=function(){
+ resizeRadar();
+};
+
+requestAircraft();
+
+setInterval(requestAircraft,30000);
+
+drawRadar();
+
+</script>
+
+</body>
+</html>
