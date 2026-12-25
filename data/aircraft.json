@@ -1,8 +1,9 @@
 {"ac":[
+{"hex":"7380cd","type":"adsb_icao","flight":"ELY017  ","r":"4X-EDO","t":"B789","alt_baro":33975,"alt_geom":33825,"gs":496.1,"ias":295,"tas":490,"mach":0.844,"wd":16,"ws":36,"oat":-51,"tat":-20,"track":273.81,"track_rate":0.00,"roll":0.00,"mag_heading":272.99,"true_heading":277.73,"baro_rate":0,"geom_rate":64,"squawk":"2227","emergency":"none","category":"A5","nav_qnh":1012.8,"nav_altitude_mcp":34016,"nav_heading":272.81,"nav_modes":["autopilot","vnav","lnav","tcas"],"lat":40.799744,"lon":17.643250,"nic":8,"rc":186,"seen_pos":0.077,"version":2,"nic_baro":1,"nac_p":9,"nac_v":2,"sil":3,"sil_type":"perhour","gva":2,"sda":2,"alert":0,"spi":0,"mlat":[],"tisb":[],"messages":66687,"seen":0.1,"rssi":-17.1,"dst":44.666,"dir":327.4}
 ]
 ,"msg": "No error"
-,"now": 1798159593000
-,"total": 0
-,"ctime": 1798159593000
+,"now": 1798163292500
+,"total": 1
+,"ctime": 1798163292500
 ,"ptime": 0
 }
