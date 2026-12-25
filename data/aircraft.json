@@ -1,9 +1,10 @@
 {"ac":[
-{"hex":"4d2427","type":"adsb_icao","flight":"WMT7JW  ","r":"9H-WAS","t":"A21N","alt_baro":32975,"alt_geom":32800,"gs":469.8,"ias":267,"tas":440,"mach":0.752,"wd":359,"ws":48,"oat":-48,"tat":-22,"track":129.21,"track_rate":0.00,"roll":0.00,"mag_heading":119.88,"true_heading":124.53,"baro_rate":0,"geom_rate":0,"squawk":"0445","emergency":"none","category":"A3","nav_qnh":1012.8,"nav_altitude_mcp":32992,"lat":40.365005,"lon":17.333618,"nic":8,"rc":186,"seen_pos":0.051,"version":2,"nic_baro":1,"nac_p":9,"nac_v":2,"sil":3,"sil_type":"perhour","gva":2,"sda":3,"alert":0,"spi":0,"mlat":[],"tisb":[],"messages":71055,"seen":0.0,"rssi":-14.9,"dst":40.005,"dir":286.9}
+{"hex":"4d22a0","type":"adsb_icao","flight":"AIZ992  ","r":"9H-HFA","t":"A333","alt_baro":38975,"alt_geom":38925,"gs":485.4,"ias":248,"tas":464,"mach":0.800,"wd":351,"ws":25,"oat":-52,"tat":-23,"track":140.77,"track_rate":0.00,"roll":-0.35,"mag_heading":134.47,"true_heading":139.19,"baro_rate":0,"geom_rate":0,"squawk":"2266","emergency":"none","category":"A5","nav_qnh":1012.8,"nav_altitude_mcp":39008,"lat":40.405472,"lon":17.836548,"nic":8,"rc":186,"seen_pos":0.042,"version":2,"nic_baro":1,"nac_p":9,"nac_v":1,"sil":3,"sil_type":"perhour","gva":2,"sda":2,"alert":0,"spi":0,"mlat":[],"tisb":[],"messages":192589,"seen":0.0,"rssi":-12.6,"dst":20.701,"dir":312.2},
+{"hex":"4d2100","type":"adsb_icao","flight":"WMT7LK  ","r":"9H-WMS","t":"A21N","alt_baro":32975,"alt_geom":32750,"gs":444.4,"ias":269,"tas":442,"mach":0.760,"wd":359,"ws":47,"oat":-50,"tat":-25,"track":94.52,"track_rate":-0.03,"roll":-0.53,"mag_heading":83.67,"true_heading":88.44,"baro_rate":64,"geom_rate":32,"squawk":"4315","emergency":"none","category":"A3","nav_qnh":1012.8,"nav_altitude_mcp":32992,"lat":40.701416,"lon":17.922424,"nic":8,"rc":186,"seen_pos":0.463,"version":2,"nic_baro":1,"nac_p":9,"nac_v":2,"sil":3,"sil_type":"perhour","gva":2,"sda":3,"alert":0,"spi":0,"mlat":[],"tisb":[],"messages":38009,"seen":0.2,"rssi":-10.6,"dst":33.682,"dir":340.3}
 ]
 ,"msg": "No error"
-,"now": 1798176588500
-,"total": 1
-,"ctime": 1798176588500
+,"now": 1798180024501
+,"total": 2
+,"ctime": 1798180024501
 ,"ptime": 0
 }
