@@ -1,8 +1,9 @@
 {"ac":[
+{"hex":"4d2427","type":"adsb_icao","flight":"WMT7JW  ","r":"9H-WAS","t":"A21N","alt_baro":32975,"alt_geom":32800,"gs":469.8,"ias":267,"tas":440,"mach":0.752,"wd":359,"ws":48,"oat":-48,"tat":-22,"track":129.21,"track_rate":0.00,"roll":0.00,"mag_heading":119.88,"true_heading":124.53,"baro_rate":0,"geom_rate":0,"squawk":"0445","emergency":"none","category":"A3","nav_qnh":1012.8,"nav_altitude_mcp":32992,"lat":40.365005,"lon":17.333618,"nic":8,"rc":186,"seen_pos":0.051,"version":2,"nic_baro":1,"nac_p":9,"nac_v":2,"sil":3,"sil_type":"perhour","gva":2,"sda":3,"alert":0,"spi":0,"mlat":[],"tisb":[],"messages":71055,"seen":0.0,"rssi":-14.9,"dst":40.005,"dir":286.9}
 ]
 ,"msg": "No error"
-,"now": 1798173060000
-,"total": 0
-,"ctime": 1798173060000
+,"now": 1798176588500
+,"total": 1
+,"ctime": 1798176588500
 ,"ptime": 0
 }
