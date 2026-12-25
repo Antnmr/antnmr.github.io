@@ -1,8 +1,9 @@
 {"ac":[
+{"hex":"abd336","type":"adsb_icao","flight":"GTI561  ","r":"N861GT","t":"B748","alt_baro":31000,"alt_geom":30625,"gs":476.0,"ias":313,"tas":496,"mach":0.836,"wd":26,"ws":47,"oat":-41,"tat":-9,"track":93.73,"track_rate":0.00,"roll":-0.35,"mag_heading":83.85,"true_heading":88.66,"baro_rate":-64,"geom_rate":-32,"squawk":"4302","emergency":"none","category":"A5","nav_qnh":1013.6,"nav_altitude_mcp":31008,"nav_altitude_fms":31008,"nav_heading":78.05,"lat":40.633912,"lon":18.318891,"nic":8,"rc":186,"seen_pos":0.089,"version":2,"nic_baro":1,"nac_p":11,"nac_v":2,"sil":3,"sil_type":"perhour","gva":2,"sda":2,"alert":0,"spi":0,"mlat":[],"tisb":[],"messages":119481,"seen":0.1,"rssi":-13.5,"dst":28.445,"dir":13.6}
 ]
 ,"msg": "No error"
-,"now": 1798239433502
-,"total": 0
-,"ctime": 1798239433502
+,"now": 1798241689501
+,"total": 1
+,"ctime": 1798241689501
 ,"ptime": 0
 }
