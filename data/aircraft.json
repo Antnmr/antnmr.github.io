@@ -1,10 +1,10 @@
 {"ac":[
-{"hex":"8005f0","type":"adsb_icao","flight":"AIC39M  ","r":"VT-ANG","t":"B788","alt_baro":36975,"alt_geom":36875,"gs":483.1,"ias":274,"tas":492,"mach":0.840,"wd":13,"ws":32,"oat":-47,"tat":-15,"track":88.70,"track_rate":-0.06,"roll":-1.23,"mag_heading":80.16,"true_heading":84.90,"baro_rate":0,"geom_rate":-64,"squawk":"1275","emergency":"none","category":"A5","nav_qnh":1012.8,"nav_altitude_mcp":36992,"nav_heading":80.16,"nav_modes":["autopilot","vnav","tcas"],"lat":40.767098,"lon":17.698912,"nic":8,"rc":186,"seen_pos":0.394,"version":2,"nic_baro":1,"nac_p":9,"nac_v":1,"sil":3,"sil_type":"perhour","gva":2,"sda":2,"alert":0,"spi":0,"mlat":[],"tisb":[],"messages":34489,"seen":0.0,"rssi":-10.3,"dst":41.662,"dir":328.9},
-{"hex":"44046e","type":"adsb_icao","flight":"GCK17   ","r":"OE-IGG","t":"GLEX","dbFlags":8,"alt_baro":39000,"alt_geom":39075,"gs":523.3,"ias":259,"tas":484,"mach":0.832,"wd":326,"ws":40,"oat":-50,"tat":-19,"track":139.34,"track_rate":0.00,"roll":0.00,"mag_heading":134.12,"true_heading":138.83,"baro_rate":-128,"geom_rate":-128,"squawk":"3112","emergency":"none","category":"A3","nav_qnh":1012.8,"nav_altitude_mcp":39008,"lat":40.466904,"lon":17.709717,"nic":8,"rc":186,"seen_pos":0.199,"version":2,"nic_baro":1,"nac_p":10,"nac_v":2,"sil":3,"sil_type":"perhour","gva":2,"sda":2,"alert":0,"spi":0,"mlat":[],"tisb":[],"messages":95346,"seen":0.0,"rssi":-12.2,"dst":27.492,"dir":309.9}
+{"hex":"471f68","type":"adsb_icao","flight":"WMT7151 ","r":"HA-LXG","t":"A321","alt_baro":37000,"alt_geom":36800,"gs":435.8,"ias":251,"tas":454,"mach":0.776,"wd":11,"ws":35,"oat":-48,"tat":-21,"track":71.81,"track_rate":-0.06,"roll":0.00,"mag_heading":63.11,"true_heading":67.96,"baro_rate":64,"geom_rate":32,"squawk":"1227","emergency":"none","category":"A3","nav_qnh":1012.8,"nav_altitude_mcp":36992,"lat":40.948233,"lon":18.394172,"nic":8,"rc":186,"seen_pos":0.409,"version":2,"nic_baro":1,"nac_p":8,"nac_v":1,"sil":3,"sil_type":"perhour","gva":1,"sda":3,"alert":0,"spi":0,"mlat":[],"tisb":[],"messages":117628,"seen":0.1,"rssi":-15.3,"dst":47.623,"dir":12.2},
+{"hex":"71c381","type":"adsb_icao","flight":"KAL916  ","r":"HL8381","t":"A359","alt_baro":39000,"alt_geom":38850,"gs":480.3,"ias":260,"tas":488,"mach":0.836,"wd":9,"ws":35,"oat":-49,"tat":-17,"track":87.97,"track_rate":0.00,"roll":0.35,"mag_heading":79.10,"true_heading":83.94,"baro_rate":0,"geom_rate":0,"squawk":"6037","emergency":"none","category":"A5","nav_qnh":1013.6,"nav_altitude_mcp":39008,"nav_heading":78.75,"lat":40.586150,"lon":18.578755,"nic":8,"rc":186,"seen_pos":0.243,"version":2,"nic_baro":1,"nac_p":9,"nac_v":2,"sil":3,"sil_type":"perhour","gva":2,"sda":2,"alert":0,"spi":0,"mlat":[],"tisb":[],"messages":103875,"seen":0.1,"rssi":-24.6,"dst":30.956,"dir":36.8}
 ]
 ,"msg": "No error"
-,"now": 1798232291000
+,"now": 1798234675003
 ,"total": 2
-,"ctime": 1798232291000
+,"ctime": 1798234675003
 ,"ptime": 0
 }
