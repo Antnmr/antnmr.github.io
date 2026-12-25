@@ -1,9 +1,8 @@
 {"ac":[
-{"hex":"4d24b5","type":"adsb_icao","flight":"WMT5UY  ","r":"9H-WDU","t":"A21N","alt_baro":37975,"alt_geom":37900,"gs":434.4,"ias":241,"tas":446,"mach":0.764,"wd":12,"ws":27,"oat":-49,"tat":-23,"track":306.10,"track_rate":0.06,"roll":0.88,"mag_heading":304.45,"true_heading":309.29,"baro_rate":64,"geom_rate":32,"squawk":"2017","emergency":"none","category":"A3","nav_qnh":1012.8,"nav_altitude_mcp":38016,"lat":39.987167,"lon":19.091125,"nic":8,"rc":186,"seen_pos":0.242,"version":2,"nic_baro":1,"nac_p":9,"nac_v":2,"sil":3,"sil_type":"perhour","gva":2,"sda":3,"alert":0,"spi":0,"mlat":[],"tisb":[],"messages":30550,"seen":0.2,"rssi":-7.4,"dst":43.601,"dir":104.6}
 ]
 ,"msg": "No error"
-,"now": 1798237194000
-,"total": 1
-,"ctime": 1798237194000
+,"now": 1798239433502
+,"total": 0
+,"ctime": 1798239433502
 ,"ptime": 0
 }
