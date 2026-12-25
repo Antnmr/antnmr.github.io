@@ -1,8 +1,9 @@
 {"ac":[
+{"hex":"76cda5","type":"adsb_icao","flight":"SIA388  ","r":"9V-SME","t":"A359","alt_baro":40000,"alt_geom":39850,"gs":481.4,"ias":260,"tas":494,"mach":0.852,"wd":349,"ws":41,"oat":-52,"tat":-20,"track":274.41,"track_rate":0.00,"roll":0.18,"mag_heading":274.22,"true_heading":278.94,"baro_rate":0,"geom_rate":-32,"squawk":"2350","emergency":"none","category":"A5","nav_qnh":1013.6,"nav_altitude_mcp":40000,"nav_heading":274.22,"lat":40.688099,"lon":17.623007,"nic":8,"rc":186,"seen_pos":0.544,"version":2,"nic_baro":1,"nac_p":9,"nac_v":2,"sil":3,"sil_type":"perhour","gva":2,"sda":2,"alert":0,"spi":0,"mlat":[],"tisb":[],"messages":65051,"seen":0.2,"rssi":-10.3,"dst":39.769,"dir":321.1}
 ]
 ,"msg": "No error"
-,"now": 1798166210500
-,"total": 0
-,"ctime": 1798166210500
+,"now": 1798169405503
+,"total": 1
+,"ctime": 1798169405503
 ,"ptime": 0
 }
