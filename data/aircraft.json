@@ -1,8 +1,10 @@
 {"ac":[
+{"hex":"8005f0","type":"adsb_icao","flight":"AIC39M  ","r":"VT-ANG","t":"B788","alt_baro":36975,"alt_geom":36875,"gs":483.1,"ias":274,"tas":492,"mach":0.840,"wd":13,"ws":32,"oat":-47,"tat":-15,"track":88.70,"track_rate":-0.06,"roll":-1.23,"mag_heading":80.16,"true_heading":84.90,"baro_rate":0,"geom_rate":-64,"squawk":"1275","emergency":"none","category":"A5","nav_qnh":1012.8,"nav_altitude_mcp":36992,"nav_heading":80.16,"nav_modes":["autopilot","vnav","tcas"],"lat":40.767098,"lon":17.698912,"nic":8,"rc":186,"seen_pos":0.394,"version":2,"nic_baro":1,"nac_p":9,"nac_v":1,"sil":3,"sil_type":"perhour","gva":2,"sda":2,"alert":0,"spi":0,"mlat":[],"tisb":[],"messages":34489,"seen":0.0,"rssi":-10.3,"dst":41.662,"dir":328.9},
+{"hex":"44046e","type":"adsb_icao","flight":"GCK17   ","r":"OE-IGG","t":"GLEX","dbFlags":8,"alt_baro":39000,"alt_geom":39075,"gs":523.3,"ias":259,"tas":484,"mach":0.832,"wd":326,"ws":40,"oat":-50,"tat":-19,"track":139.34,"track_rate":0.00,"roll":0.00,"mag_heading":134.12,"true_heading":138.83,"baro_rate":-128,"geom_rate":-128,"squawk":"3112","emergency":"none","category":"A3","nav_qnh":1012.8,"nav_altitude_mcp":39008,"lat":40.466904,"lon":17.709717,"nic":8,"rc":186,"seen_pos":0.199,"version":2,"nic_baro":1,"nac_p":10,"nac_v":2,"sil":3,"sil_type":"perhour","gva":2,"sda":2,"alert":0,"spi":0,"mlat":[],"tisb":[],"messages":95346,"seen":0.0,"rssi":-12.2,"dst":27.492,"dir":309.9}
 ]
 ,"msg": "No error"
-,"now": 1798229837000
-,"total": 0
-,"ctime": 1798229837000
+,"now": 1798232291000
+,"total": 2
+,"ctime": 1798232291000
 ,"ptime": 0
 }
