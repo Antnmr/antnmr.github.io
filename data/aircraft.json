@@ -1,9 +1,8 @@
 {"ac":[
-{"hex":"040204","type":"mlat","flight":"ETH552  ","r":"ET-AYN","t":"A359","alt_baro":40000,"gs":466.0,"ias":257,"tas":491,"mach":0.844,"wd":352,"ws":40,"oat":-50,"tat":-19,"track":299.00,"mag_heading":298.12,"true_heading":302.77,"baro_rate":0,"geom_rate":0,"squawk":"7731","emergency":"none","category":"A5","nav_qnh":1013.6,"nav_altitude_mcp":40000,"nav_heading":298.12,"lat":39.807475,"lon":17.722080,"nic":0,"rc":0,"seen_pos":2.445,"version":2,"nic_baro":1,"nac_p":0,"nac_v":0,"sil":0,"sil_type":"unknown","alert":0,"spi":0,"mlat":["gs","track","lat","lon","nic","rc"],"tisb":[],"messages":37050,"seen":0.2,"rssi":-14.1,"dst":30.196,"dir":223.4}
 ]
 ,"msg": "No error"
-,"now": 1798251182500
-,"total": 1
-,"ctime": 1798251182500
+,"now": 1798254146000
+,"total": 0
+,"ctime": 1798254146000
 ,"ptime": 0
 }
