@@ -1,9 +1,9 @@
 {"ac":[
-{"hex":"4cad5b","type":"adsb_icao","flight":"ITY1620 ","r":"EI-HHS","t":"BCS3","alt_baro":"ground","gs":1.4,"true_heading":50.62,"category":"A3","lat":40.656676,"lon":17.940814,"nic":8,"rc":186,"seen_pos":0.197,"version":2,"nac_p":11,"nac_v":1,"sil":3,"sil_type":"perhour","sda":2,"mlat":[],"tisb":[],"messages":132,"seen":0.2,"rssi":-20.8,"dst":30.869,"dir":340.0}
+{"hex":"4d2243","type":"adsb_icao","flight":"RYR5VW  ","r":"9H-QCP","t":"B738","alt_baro":25550,"alt_geom":25450,"gs":389.3,"ias":295,"tas":422,"mach":0.712,"wd":63,"ws":46,"oat":-42,"tat":-18,"track":109.51,"track_rate":0.03,"roll":0.35,"mag_heading":100.37,"true_heading":105.14,"baro_rate":960,"geom_rate":992,"squawk":"3702","emergency":"none","category":"A3","nav_qnh":1013.6,"nav_altitude_mcp":27008,"nav_altitude_fms":27008,"nav_heading":99.84,"lat":40.957214,"lon":17.697021,"nic":8,"rc":186,"seen_pos":0.119,"version":2,"nic_baro":1,"nac_p":8,"nac_v":1,"sil":3,"sil_type":"perhour","gva":1,"sda":2,"alert":0,"spi":0,"mlat":[],"tisb":[],"messages":6729,"seen":0.1,"rssi":-8.6,"dst":51.802,"dir":335.4}
 ]
 ,"msg": "No error"
-,"now": 1798262435500
+,"now": 1798265118001
 ,"total": 1
-,"ctime": 1798262435500
+,"ctime": 1798265118001
 ,"ptime": 0
 }
