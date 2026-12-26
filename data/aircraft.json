@@ -1,8 +1,9 @@
 {"ac":[
+{"hex":"39ae95","type":"mlat","flight":"CRL959  ","r":"F-HLUV","t":"A339","alt_baro":38000,"gs":424.0,"ias":253,"tas":466,"mach":0.800,"wd":349,"ws":51,"oat":-50,"tat":-21,"track":312.36,"track_rate":0.00,"roll":-0.18,"mag_heading":312.19,"true_heading":316.05,"baro_rate":64,"geom_rate":32,"squawk":"5513","emergency":"none","category":"A5","nav_qnh":1012.8,"nav_altitude_mcp":38016,"lat":39.956838,"lon":17.271427,"nic":0,"rc":0,"seen_pos":10.679,"version":2,"nic_baro":1,"nac_p":0,"nac_v":0,"sil":0,"sil_type":"perhour","gva":0,"sda":3,"alert":0,"spi":0,"mlat":["lat","lon","nic","rc"],"tisb":[],"messages":35904,"seen":0.0,"rssi":-15.6,"dst":43.303,"dir":252.8}
 ]
 ,"msg": "No error"
-,"now": 1798254146000
-,"total": 0
-,"ctime": 1798254146000
+,"now": 1798256961500
+,"total": 1
+,"ctime": 1798256961500
 ,"ptime": 0
 }
