@@ -1,12 +1,9 @@
 {"ac":[
-{"hex":"060030","type":"adsb_icao","flight":"MAU14   ","r":"3B-NBQ","t":"A359","alt_baro":40000,"alt_geom":39950,"gs":468.9,"ias":258,"tas":492,"mach":0.848,"wd":19,"ws":50,"oat":-51,"tat":-20,"track":313.88,"track_rate":0.00,"roll":-0.18,"mag_heading":314.47,"true_heading":319.15,"baro_rate":-64,"geom_rate":-32,"squawk":"2047","emergency":"none","category":"A5","nav_qnh":1013.6,"nav_altitude_mcp":40000,"nav_heading":314.30,"lat":40.367889,"lon":17.563416,"nic":8,"rc":186,"seen_pos":0.315,"version":2,"nic_baro":1,"nac_p":10,"nac_v":2,"sil":3,"sil_type":"perhour","gva":2,"sda":2,"alert":0,"spi":0,"mlat":[],"tisb":[],"messages":29974,"seen":0.1,"rssi":-13.4,"dst":30.160,"dir":292.9},
-{"hex":"471d6a","type":"adsb_icao","flight":"WZZ48TZ ","r":"HA-LDQ","t":"A21N","alt_baro":35950,"alt_geom":32800,"gs":482.8,"ias":247,"tas":436,"mach":0.748,"wd":45,"ws":77,"oat":-49,"tat":-24,"track":273.32,"track_rate":0.00,"roll":0.18,"mag_heading":276.15,"true_heading":280.93,"baro_rate":0,"geom_rate":-32,"squawk":"2245","emergency":"none","category":"A3","nav_qnh":1012.8,"nav_altitude_mcp":36000,"lat":40.661657,"lon":18.029001,"nic":0,"rc":0,"seen_pos":0.449,"version":2,"nic_baro":1,"nac_p":9,"nac_v":2,"sil":3,"sil_type":"perhour","gva":2,"sda":3,"alert":0,"spi":0,"mlat":[],"tisb":[],"messages":62171,"seen":0.2,"rssi":-14.0,"dst":30.029,"dir":347.5},
-{"hex":"39cc8a","type":"adsb_icao","flight":"CRL773  ","r":"F-HTEK","t":"A339","alt_baro":40000,"alt_geom":39950,"gs":446.2,"ias":249,"tas":474,"mach":0.820,"wd":22,"ws":53,"oat":-53,"tat":-24,"track":321.46,"track_rate":0.00,"roll":-0.18,"mag_heading":322.21,"true_heading":327.04,"baro_rate":0,"geom_rate":0,"squawk":"6625","emergency":"none","category":"A5","nav_qnh":1012.8,"nav_altitude_mcp":40000,"lat":41.080261,"lon":18.156982,"nic":8,"rc":186,"seen_pos":0.315,"version":2,"nic_baro":1,"nac_p":9,"nac_v":2,"sil":3,"sil_type":"perhour","gva":2,"sda":3,"alert":0,"spi":0,"mlat":[],"tisb":[],"messages":35632,"seen":0.1,"rssi":-14.0,"dst":54.478,"dir":359.3},
-{"hex":"06a0fa","type":"adsb_icao","flight":"QTR32R  ","r":"A7-ALF","t":"A359","alt_baro":40000,"alt_geom":39925,"gs":501.0,"ias":255,"tas":486,"mach":0.836,"wd":20,"ws":50,"oat":-51,"tat":-19,"track":269.89,"track_rate":0.00,"roll":0.35,"mag_heading":270.53,"true_heading":275.40,"baro_rate":0,"geom_rate":-32,"squawk":"2337","emergency":"none","category":"A5","nav_qnh":1013.6,"nav_altitude_mcp":40000,"nav_heading":270.70,"lat":41.059400,"lon":18.426569,"nic":8,"rc":186,"seen_pos":0.578,"version":2,"nic_baro":1,"nac_p":11,"nac_v":2,"sil":3,"sil_type":"perhour","gva":2,"sda":2,"alert":0,"spi":0,"mlat":[],"tisb":[],"messages":64208,"seen":0.1,"rssi":-13.4,"dst":54.464,"dir":12.2}
+{"hex":"4cad5b","type":"adsb_icao","flight":"ITY1620 ","r":"EI-HHS","t":"BCS3","alt_baro":"ground","gs":1.4,"true_heading":50.62,"category":"A3","lat":40.656676,"lon":17.940814,"nic":8,"rc":186,"seen_pos":0.197,"version":2,"nac_p":11,"nac_v":1,"sil":3,"sil_type":"perhour","sda":2,"mlat":[],"tisb":[],"messages":132,"seen":0.2,"rssi":-20.8,"dst":30.869,"dir":340.0}
 ]
 ,"msg": "No error"
-,"now": 1798259609000
-,"total": 4
-,"ctime": 1798259609000
+,"now": 1798262435500
+,"total": 1
+,"ctime": 1798262435500
 ,"ptime": 0
 }
