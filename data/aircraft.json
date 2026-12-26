@@ -1,10 +1,8 @@
 {"ac":[
-{"hex":"0101db","type":"adsb_icao","flight":"MSR981  ","r":"SU-GER","t":"B789","alt_baro":34000,"alt_geom":33675,"gs":501.0,"ias":297,"tas":502,"mach":0.852,"wd":11,"ws":53,"oat":-45,"tat":-11,"track":278.84,"track_rate":0.00,"roll":0.18,"mag_heading":280.20,"true_heading":284.94,"baro_rate":160,"geom_rate":0,"squawk":"7734","emergency":"none","category":"A5","nav_qnh":1012.8,"nav_altitude_mcp":34016,"nav_heading":279.84,"nav_modes":["autopilot","vnav","lnav","tcas"],"lat":40.143671,"lon":18.161087,"nic":8,"rc":186,"seen_pos":0.148,"version":2,"nic_baro":1,"nac_p":9,"nac_v":1,"sil":3,"sil_type":"perhour","gva":2,"sda":2,"alert":0,"spi":0,"mlat":[],"tisb":[],"messages":31404,"seen":0.1,"rssi":-17.0,"dst":1.890,"dir":195.4},
-{"hex":"89631d","type":"adsb_icao","flight":"UAE9986 ","r":"A6-EFM","t":"B77L","alt_baro":35000,"alt_geom":34650,"gs":499.8,"ias":279,"tas":484,"mach":0.820,"wd":15,"ws":27,"oat":-44,"tat":-13,"track":141.66,"roll":-0.53,"mag_heading":134.30,"true_heading":139.11,"baro_rate":0,"geom_rate":0,"squawk":"1146","emergency":"none","category":"A5","nav_qnh":1012.8,"nav_altitude_mcp":35008,"lat":39.696167,"lon":19.124092,"nic":8,"rc":186,"seen_pos":0.567,"version":2,"nic_baro":1,"nac_p":9,"nac_v":1,"sil":3,"sil_type":"perhour","gva":2,"sda":2,"alert":0,"spi":0,"mlat":[],"tisb":[],"messages":215852,"seen":0.1,"rssi":-15.9,"dst":52.322,"dir":122.9}
 ]
 ,"msg": "No error"
-,"now": 1798243844000
-,"total": 2
-,"ctime": 1798243844000
+,"now": 1798248019500
+,"total": 0
+,"ctime": 1798248019500
 ,"ptime": 0
 }
