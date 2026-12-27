@@ -1,8 +1,10 @@
 {"ac":[
+{"hex":"0102b8","type":"adsb_icao","flight":"LMU4220 ","r":"SU-TCQ","t":"A321","alt_baro":35975,"alt_geom":36075,"gs":403.8,"ias":258,"tas":446,"mach":0.776,"wd":22,"ws":86,"oat":-56,"tat":-29,"track":315.70,"track_rate":-0.03,"roll":0.18,"mag_heading":321.15,"true_heading":325.85,"baro_rate":-64,"geom_rate":-64,"squawk":"6633","emergency":"none","category":"A3","nav_qnh":1012.8,"nav_altitude_mcp":36000,"lat":40.274017,"lon":17.772820,"nic":8,"rc":186,"seen_pos":0.000,"version":2,"nic_baro":1,"nac_p":8,"nac_v":1,"sil":3,"sil_type":"perhour","gva":1,"sda":3,"alert":0,"spi":0,"mlat":[],"tisb":[],"messages":29323,"seen":0.0,"rssi":-14.4,"dst":19.169,"dir":288.2},
+{"hex":"89916c","type":"mlat","flight":"CAL075  ","r":"B-18919","t":"A359","alt_baro":43000,"gs":491.0,"ias":243,"tas":488,"mach":0.852,"wd":3,"ws":34,"oat":-57,"tat":-26,"track":266.00,"mag_heading":265.08,"true_heading":270.00,"baro_rate":0,"geom_rate":0,"squawk":"6242","emergency":"none","category":"A5","nav_qnh":1013.6,"nav_altitude_mcp":43008,"nav_heading":265.08,"lat":40.612358,"lon":19.204237,"nic":0,"rc":0,"seen_pos":0.766,"version":2,"nic_baro":1,"nac_v":0,"alert":0,"spi":0,"mlat":["gs","track","lat","lon","nic","rc"],"tisb":[],"messages":55870,"seen":0.1,"rssi":-12.4,"dst":53.966,"dir":60.5}
 ]
 ,"msg": "No error"
-,"now": 1798345198000
-,"total": 0
-,"ctime": 1798345198000
+,"now": 1798348460501
+,"total": 2
+,"ctime": 1798348460501
 ,"ptime": 0
 }
