@@ -1,8 +1,9 @@
 {"ac":[
+{"hex":"394a07","type":"adsb_icao","flight":"AFR655  ","r":"F-GSQH","t":"B77W","alt_baro":36000,"alt_geom":36100,"gs":461.1,"ias":280,"tas":482,"mach":0.840,"wd":350,"ws":27,"oat":-56,"tat":-26,"track":309.46,"roll":0.35,"mag_heading":306.74,"true_heading":311.56,"baro_rate":0,"geom_rate":0,"squawk":"5523","emergency":"none","category":"A5","nav_qnh":1012.8,"nav_altitude_mcp":36000,"nav_heading":305.86,"lat":40.537084,"lon":18.494859,"nic":8,"rc":186,"seen_pos":0.328,"version":2,"nic_baro":1,"nac_p":9,"nac_v":1,"sil":3,"sil_type":"perhour","gva":2,"sda":2,"alert":0,"spi":0,"mlat":[],"tisb":[],"messages":34674,"seen":0.0,"rssi":-17.7,"dst":26.335,"dir":34.0}
 ]
 ,"msg": "No error"
-,"now": 1798424851500
-,"total": 0
-,"ctime": 1798424851500
+,"now": 1798428232000
+,"total": 1
+,"ctime": 1798428232000
 ,"ptime": 0
 }
