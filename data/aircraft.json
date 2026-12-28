@@ -1,12 +1,9 @@
 {"ac":[
-{"hex":"4d2244","type":"adsb_icao","flight":"RYR2AF  ","r":"9H-QCV","t":"B738","alt_baro":35325,"alt_geom":35850,"gs":430.7,"ias":262,"tas":450,"mach":0.780,"wd":344,"ws":73,"oat":-54,"tat":-27,"track":63.38,"track_rate":-0.03,"roll":0.35,"mag_heading":49.57,"true_heading":54.27,"baro_rate":-960,"geom_rate":-960,"squawk":"1221","emergency":"none","category":"A3","nav_qnh":1013.6,"nav_altitude_mcp":28992,"nav_altitude_fms":12000,"nav_heading":51.33,"lat":40.166016,"lon":17.847352,"nic":7,"rc":371,"seen_pos":0.246,"version":2,"nic_baro":1,"nac_p":8,"nac_v":1,"sil":3,"sil_type":"perhour","gva":1,"sda":2,"alert":0,"spi":0,"mlat":[],"tisb":[],"messages":32210,"seen":0.1,"rssi":-9.2,"dst":14.869,"dir":268.3},
-{"hex":"4caf20","type":"adsb_icao","flight":"ITY1644 ","r":"EI-TEE","t":"BCS3","alt_baro":"ground","gs":2.8,"true_heading":320.62,"category":"A3","lat":40.657276,"lon":17.940506,"nic":8,"rc":186,"seen_pos":0.174,"version":2,"nac_p":11,"nac_v":1,"sil":3,"sil_type":"perhour","sda":2,"mlat":[],"tisb":[],"messages":14,"seen":0.2,"rssi":-23.6,"dst":30.908,"dir":340.0},
-{"hex":"4d2229","type":"adsb_icao","flight":"RYR6EE  ","r":"9H-QCI","t":"B738","alt_baro":3925,"alt_geom":4225,"gs":192.9,"ias":188,"mach":0.304,"track":68.09,"mag_heading":60.29,"true_heading":65.07,"baro_rate":-1024,"geom_rate":-1056,"squawk":"1000","category":"A3","nav_qnh":1019.2,"nav_altitude_mcp":3008,"nav_altitude_fms":2496,"nav_heading":59.77,"lat":40.484433,"lon":18.058465,"nic":7,"rc":371,"seen_pos":0.188,"version":2,"nic_baro":1,"nac_p":8,"nac_v":1,"sil":3,"sil_type":"perhour","gva":1,"sda":2,"alert":0,"spi":0,"mlat":[],"tisb":[],"messages":48967,"seen":0.0,"rssi":-4.5,"dst":19.366,"dir":344.5},
-{"hex":"4d227a","type":"adsb_icao","flight":"RYR35YY ","r":"9H-QCE","t":"B738","alt_baro":8300,"alt_geom":8550,"gs":272.8,"ias":232,"mach":0.408,"track":126.95,"mag_heading":119.36,"true_heading":124.17,"baro_rate":-1088,"geom_rate":-1088,"squawk":"1000","category":"A3","nav_qnh":1019.2,"nav_altitude_mcp":4992,"nav_heading":118.83,"lat":40.727234,"lon":18.148254,"nic":7,"rc":371,"seen_pos":0.188,"version":2,"nic_baro":1,"nac_p":8,"nac_v":1,"sil":3,"sil_type":"perhour","gva":1,"sda":2,"alert":0,"spi":0,"mlat":[],"tisb":[],"messages":143619,"seen":0.0,"rssi":-5.3,"dst":33.271,"dir":358.1}
+{"hex":"40815b","type":"adsb_icao","flight":"EZY58DM ","r":"G-UZED","t":"A20N","alt_baro":34000,"alt_geom":34400,"gs":421.5,"ias":277,"tas":460,"mach":0.796,"wd":359,"ws":52,"oat":-53,"tat":-25,"track":314.04,"track_rate":0.00,"roll":-0.35,"mag_heading":313.77,"true_heading":318.59,"baro_rate":-64,"geom_rate":-32,"squawk":"5524","emergency":"none","category":"A3","nav_qnh":1012.8,"nav_altitude_mcp":34016,"lat":40.689915,"lon":18.348354,"nic":8,"rc":186,"seen_pos":0.225,"version":2,"nic_baro":1,"nac_p":10,"nac_v":1,"sil":3,"sil_type":"perhour","gva":2,"sda":3,"alert":0,"spi":0,"mlat":[],"tisb":[],"messages":31199,"seen":0.0,"rssi":-11.9,"dst":32.036,"dir":14.5}
 ]
 ,"msg": "No error"
-,"now": 1798491976002
-,"total": 4
-,"ctime": 1798491976002
+,"now": 1798494463001
+,"total": 1
+,"ctime": 1798494463001
 ,"ptime": 0
 }
