@@ -1,9 +1,9 @@
 {"ac":[
-{"hex":"060030","type":"adsb_icao","flight":"MAU14   ","r":"3B-NBQ","t":"A359","alt_baro":40000,"alt_geom":40450,"gs":458.3,"ias":258,"tas":484,"mach":0.844,"wd":14,"ws":48,"oat":-57,"tat":-26,"track":313.76,"track_rate":0.00,"roll":0.00,"mag_heading":313.95,"true_heading":318.63,"baro_rate":0,"geom_rate":-32,"squawk":"5534","emergency":"none","category":"A5","nav_qnh":1013.6,"nav_altitude_mcp":40000,"nav_heading":314.30,"lat":40.326462,"lon":17.632568,"nic":0,"rc":0,"seen_pos":0.128,"version":2,"nic_baro":1,"nac_p":0,"nac_v":0,"sil":0,"sil_type":"perhour","gva":0,"sda":2,"alert":0,"spi":0,"mlat":[],"tisb":[],"messages":29761,"seen":0.1,"rssi":-6.0,"dst":26.312,"dir":290.5}
+{"hex":"48c12f","type":"adsb_icao","flight":"RYR535K ","r":"SP-RKP","t":"B738","alt_baro":39000,"alt_geom":39125,"gs":484.3,"ias":236,"tas":438,"mach":0.768,"wd":7,"ws":52,"oat":-59,"tat":-34,"track":213.89,"track_rate":0.00,"roll":0.53,"mag_heading":212.34,"true_heading":216.94,"baro_rate":0,"geom_rate":0,"squawk":"4136","emergency":"none","category":"A3","nav_qnh":1013.6,"nav_altitude_mcp":39008,"nav_altitude_fms":39008,"nav_heading":213.05,"lat":39.367272,"lon":17.671997,"nic":8,"rc":186,"seen_pos":0.079,"version":2,"nic_baro":1,"nac_p":8,"nac_v":1,"sil":3,"sil_type":"perhour","gva":1,"sda":2,"alert":0,"spi":0,"mlat":[],"tisb":[],"messages":22171,"seen":0.1,"rssi":-16.8,"dst":53.678,"dir":205.6}
 ]
 ,"msg": "No error"
-,"now": 1798432532500
+,"now": 1798436432001
 ,"total": 1
-,"ctime": 1798432532500
+,"ctime": 1798436432001
 ,"ptime": 0
 }
