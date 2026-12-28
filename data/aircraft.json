@@ -1,9 +1,9 @@
 {"ac":[
-{"hex":"394a07","type":"adsb_icao","flight":"AFR655  ","r":"F-GSQH","t":"B77W","alt_baro":36000,"alt_geom":36100,"gs":461.1,"ias":280,"tas":482,"mach":0.840,"wd":350,"ws":27,"oat":-56,"tat":-26,"track":309.46,"roll":0.35,"mag_heading":306.74,"true_heading":311.56,"baro_rate":0,"geom_rate":0,"squawk":"5523","emergency":"none","category":"A5","nav_qnh":1012.8,"nav_altitude_mcp":36000,"nav_heading":305.86,"lat":40.537084,"lon":18.494859,"nic":8,"rc":186,"seen_pos":0.328,"version":2,"nic_baro":1,"nac_p":9,"nac_v":1,"sil":3,"sil_type":"perhour","gva":2,"sda":2,"alert":0,"spi":0,"mlat":[],"tisb":[],"messages":34674,"seen":0.0,"rssi":-17.7,"dst":26.335,"dir":34.0}
+{"hex":"060030","type":"adsb_icao","flight":"MAU14   ","r":"3B-NBQ","t":"A359","alt_baro":40000,"alt_geom":40450,"gs":458.3,"ias":258,"tas":484,"mach":0.844,"wd":14,"ws":48,"oat":-57,"tat":-26,"track":313.76,"track_rate":0.00,"roll":0.00,"mag_heading":313.95,"true_heading":318.63,"baro_rate":0,"geom_rate":-32,"squawk":"5534","emergency":"none","category":"A5","nav_qnh":1013.6,"nav_altitude_mcp":40000,"nav_heading":314.30,"lat":40.326462,"lon":17.632568,"nic":0,"rc":0,"seen_pos":0.128,"version":2,"nic_baro":1,"nac_p":0,"nac_v":0,"sil":0,"sil_type":"perhour","gva":0,"sda":2,"alert":0,"spi":0,"mlat":[],"tisb":[],"messages":29761,"seen":0.1,"rssi":-6.0,"dst":26.312,"dir":290.5}
 ]
 ,"msg": "No error"
-,"now": 1798428232000
+,"now": 1798432532500
 ,"total": 1
-,"ctime": 1798428232000
+,"ctime": 1798432532500
 ,"ptime": 0
 }
