@@ -1,10 +1,9 @@
 {"ac":[
-{"hex":"4d224c","type":"adsb_icao","flight":"RYR66AK ","r":"9H-QAT","t":"B738","alt_baro":1825,"alt_geom":2275,"gs":180.4,"ias":184,"mach":0.288,"track":136.57,"mag_heading":133.07,"true_heading":137.84,"baro_rate":-1024,"geom_rate":-992,"squawk":"1000","category":"A3","nav_qnh":1024.0,"nav_altitude_mcp":416,"nav_heading":132.89,"lat":40.751782,"lon":17.832995,"nic":8,"rc":186,"seen_pos":0.073,"version":2,"nic_baro":1,"nac_p":8,"nac_v":1,"sil":3,"sil_type":"perhour","gva":1,"sda":2,"alert":0,"spi":0,"mlat":[],"tisb":[],"messages":128402,"seen":0.1,"rssi":-5.1,"dst":38.011,"dir":336.1},
-{"hex":"4caf1f","type":"adsb_icao","flight":"ITY1644 ","r":"EI-TED","t":"BCS3","alt_baro":"ground","gs":0.1,"true_heading":323.44,"squawk":"2000","emergency":"none","category":"A3","lat":40.657328,"lon":17.939691,"nic":8,"rc":186,"seen_pos":2.242,"version":2,"nac_p":11,"nac_v":1,"sil":3,"sil_type":"perhour","sda":2,"mlat":[],"tisb":[],"messages":35,"seen":2.2,"rssi":-25.8,"dst":30.924,"dir":340.0}
+{"hex":"471f70","type":"adsb_icao","flight":"WMT2JA  ","r":"HA-LXO","t":"A321","alt_baro":36000,"alt_geom":36600,"gs":387.2,"ias":250,"tas":434,"mach":0.756,"wd":339,"ws":72,"oat":-56,"tat":-31,"track":32.66,"track_rate":-0.03,"roll":-0.35,"mag_heading":20.39,"true_heading":24.99,"baro_rate":-64,"geom_rate":-32,"squawk":"3730","emergency":"none","category":"A3","nav_qnh":1012.8,"nav_altitude_mcp":36000,"lat":40.254639,"lon":17.065796,"nic":8,"rc":186,"seen_pos":0.046,"version":2,"nic_baro":1,"nac_p":8,"nac_v":1,"sil":3,"sil_type":"perhour","gva":1,"sda":3,"alert":0,"spi":0,"mlat":[],"tisb":[],"messages":26950,"seen":0.0,"rssi":-12.0,"dst":50.836,"dir":275.8}
 ]
 ,"msg": "No error"
-,"now": 1798576193001
-,"total": 2
-,"ctime": 1798576193001
+,"now": 1798579122000
+,"total": 1
+,"ctime": 1798579122000
 ,"ptime": 0
 }
