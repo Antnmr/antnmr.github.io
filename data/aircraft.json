@@ -1,10 +1,10 @@
 {"ac":[
-{"hex":"738100","type":"adsb_icao","flight":"ELY015  ","r":"4X-ERA","t":"B788","alt_baro":34000,"alt_geom":34475,"gs":465.0,"ias":297,"tas":492,"mach":0.848,"wd":340,"ws":43,"oat":-51,"tat":-20,"track":286.88,"track_rate":-0.03,"roll":0.00,"mag_heading":286.17,"true_heading":290.86,"baro_rate":-64,"geom_rate":-64,"squawk":"4135","emergency":"none","category":"A5","nav_qnh":1012.8,"nav_altitude_mcp":34016,"nav_heading":286.17,"nav_modes":["autopilot","vnav","lnav","tcas"],"lat":39.472713,"lon":18.248718,"nic":8,"rc":186,"seen_pos":0.236,"version":2,"nic_baro":1,"nac_p":9,"nac_v":2,"sil":3,"sil_type":"perhour","gva":2,"sda":2,"alert":0,"spi":0,"mlat":[],"tisb":[],"messages":31677,"seen":0.0,"rssi":-14.9,"dst":42.300,"dir":175.2},
-{"hex":"738072","type":"adsb_icao","flight":"ELY027  ","r":"4X-ECB","t":"B772","alt_baro":32000,"alt_geom":32450,"gs":457.1,"ias":300,"tas":482,"mach":0.824,"wd":343,"ws":42,"oat":-48,"tat":-17,"track":287.05,"roll":0.00,"mag_heading":286.52,"true_heading":291.23,"baro_rate":0,"geom_rate":0,"squawk":"4146","emergency":"none","category":"A5","nav_qnh":1012.8,"nav_altitude_mcp":32000,"nav_heading":286.88,"lat":39.416977,"lon":18.485034,"nic":8,"rc":186,"seen_pos":0.352,"version":2,"nic_baro":1,"nac_p":11,"nac_v":2,"sil":3,"sil_type":"perhour","gva":2,"sda":2,"alert":0,"spi":0,"mlat":[],"tisb":[],"messages":28138,"seen":0.1,"rssi":-15.1,"dst":47.730,"dir":162.3}
+{"hex":"76cdb7","type":"adsb_icao","flight":"SIA388  ","r":"9V-SMW","t":"A359","alt_baro":40000,"alt_geom":40450,"gs":461.1,"ias":259,"tas":488,"mach":0.848,"wd":336,"ws":51,"oat":-55,"tat":-24,"track":275.48,"track_rate":0.00,"roll":0.00,"mag_heading":275.98,"true_heading":280.68,"baro_rate":0,"geom_rate":0,"squawk":"2303","emergency":"none","category":"A5","nav_qnh":1013.6,"nav_altitude_mcp":40000,"nav_heading":275.62,"lat":40.563950,"lon":17.543945,"nic":8,"rc":186,"seen_pos":0.194,"version":2,"nic_baro":1,"nac_p":9,"nac_v":2,"sil":3,"sil_type":"perhour","gva":2,"sda":2,"alert":0,"spi":0,"mlat":[],"tisb":[],"messages":39264,"seen":0.0,"rssi":-19.6,"dst":37.028,"dir":309.4},
+{"hex":"04014d","type":"adsb_icao","flight":"ETH734  ","r":"ET-AVD","t":"A359","alt_baro":40000,"alt_geom":40475,"gs":447.8,"ias":259,"tas":490,"mach":0.848,"wd":331,"ws":45,"oat":-53,"tat":-22,"track":311.38,"track_rate":0.00,"roll":-0.35,"mag_heading":308.50,"true_heading":313.18,"baro_rate":0,"geom_rate":0,"squawk":"2055","emergency":"none","category":"A5","nav_qnh":1013.6,"nav_altitude_mcp":40000,"nav_heading":308.67,"lat":40.167598,"lon":17.711147,"nic":8,"rc":186,"seen_pos":0.175,"version":2,"nic_baro":1,"nac_p":9,"nac_v":2,"sil":3,"sil_type":"perhour","gva":2,"sda":2,"alert":0,"spi":0,"mlat":[],"tisb":[],"messages":30423,"seen":0.2,"rssi":-6.3,"dst":21.099,"dir":269.1}
 ]
 ,"msg": "No error"
-,"now": 1798508765500
+,"now": 1798515058501
 ,"total": 2
-,"ctime": 1798508765500
+,"ctime": 1798515058501
 ,"ptime": 0
 }
