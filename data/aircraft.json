@@ -1,9 +1,8 @@
 {"ac":[
-{"hex":"4baa6a","type":"adsb_icao","flight":"THY5LY  ","r":"TC-JSJ","t":"A321","alt_baro":33000,"alt_geom":33925,"gs":498.2,"ias":278,"tas":456,"mach":0.784,"wd":294,"ws":49,"oat":-50,"tat":-23,"track":84.59,"track_rate":0.00,"roll":-0.18,"mag_heading":76.82,"true_heading":81.61,"baro_rate":64,"geom_rate":64,"squawk":"1261","emergency":"none","category":"A3","nav_qnh":1012.8,"nav_altitude_mcp":32992,"lat":40.830139,"lon":18.041809,"nic":8,"rc":186,"seen_pos":0.563,"version":2,"nic_baro":1,"nac_p":9,"nac_v":1,"sil":3,"sil_type":"perhour","gva":2,"sda":2,"alert":0,"spi":0,"mlat":[],"tisb":[],"messages":69748,"seen":1.5,"rssi":-9.1,"dst":39.882,"dir":351.5}
 ]
 ,"msg": "No error"
-,"now": 1798678586000
-,"total": 1
-,"ctime": 1798678586000
+,"now": 1798682204501
+,"total": 0
+,"ctime": 1798682204501
 ,"ptime": 0
 }
