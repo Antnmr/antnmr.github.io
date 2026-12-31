@@ -1,10 +1,11 @@
 {"ac":[
-{"hex":"48c121","type":"adsb_icao","flight":"RYR6BT  ","r":"SP-RKB","t":"B738","alt_baro":25200,"alt_geom":25825,"gs":413.6,"ias":249,"tas":366,"mach":0.604,"wd":236,"ws":53,"oat":-31,"tat":-14,"track":32.46,"track_rate":0.00,"roll":0.53,"mag_heading":24.26,"true_heading":29.17,"baro_rate":-1856,"geom_rate":-1856,"squawk":"6572","emergency":"none","category":"A3","nav_qnh":1013.6,"nav_altitude_mcp":12000,"nav_altitude_fms":12000,"nav_heading":25.31,"lat":40.615860,"lon":19.025940,"nic":7,"rc":371,"seen_pos":0.057,"version":2,"nic_baro":1,"nac_p":8,"nac_v":1,"sil":3,"sil_type":"perhour","gva":1,"sda":2,"alert":0,"spi":0,"mlat":[],"tisb":[],"messages":45697,"seen":0.0,"rssi":-8.1,"dst":47.152,"dir":55.5},
-{"hex":"348204","type":"adsb_icao","flight":"VLG8611 ","r":"EC-OJG","t":"A320","alt_baro":38000,"alt_geom":38725,"gs":389.9,"ias":252,"tas":450,"mach":0.796,"wd":249,"ws":65,"oat":-63,"tat":-36,"track":273.97,"track_rate":0.00,"roll":-0.18,"mag_heading":265.61,"true_heading":270.52,"baro_rate":0,"geom_rate":32,"squawk":"2330","emergency":"none","category":"A3","nav_qnh":1012.8,"nav_altitude_mcp":38016,"lat":40.593598,"lon":19.093552,"nic":7,"rc":371,"seen_pos":0.000,"version":2,"nic_baro":1,"nac_p":8,"nac_v":1,"sil":3,"sil_type":"perhour","gva":1,"sda":2,"alert":0,"spi":0,"mlat":[],"tisb":[],"messages":40352,"seen":0.0,"rssi":-10.8,"dst":49.085,"dir":58.9}
+{"hex":"4bb074","type":"adsb_icao","flight":"THY5YE  ","r":"TC-LCT","t":"B38M","alt_baro":37000,"alt_geom":37700,"gs":521.3,"ias":255,"tas":448,"mach":0.788,"wd":238,"ws":73,"oat":-60,"tat":-34,"track":61.47,"track_rate":0.00,"roll":0.00,"mag_heading":57.30,"true_heading":61.97,"baro_rate":0,"geom_rate":0,"squawk":"7754","emergency":"none","category":"A3","nav_qnh":1013.6,"nav_altitude_mcp":36992,"nav_altitude_fms":37008,"nav_heading":56.95,"lat":40.052894,"lon":17.664830,"nic":8,"rc":186,"seen_pos":0.000,"version":2,"nic_baro":1,"nac_p":10,"nac_v":2,"sil":3,"sil_type":"perhour","gva":2,"sda":2,"alert":0,"spi":0,"mlat":[],"tisb":[],"messages":72048,"seen":0.0,"rssi":-5.5,"dst":24.420,"dir":252.8},
+{"hex":"896c40","type":"mlat","flight":"UAF1238 ","r":"1230","t":"C17","dbFlags":1,"alt_baro":33000,"gs":487.0,"track":123.00,"baro_rate":0,"squawk":"3715","lat":39.953876,"lon":17.700984,"nic":0,"rc":0,"seen_pos":0.652,"alert":0,"spi":0,"mlat":["gs","track","baro_rate","lat","lon","nic","rc"],"tisb":[],"messages":157077,"seen":0.7,"rssi":-19.9,"dst":25.326,"dir":238.7},
+{"hex":"738052","type":"adsb_icao","flight":"ELY387  ","r":"4X-EHC","t":"B739","alt_baro":34000,"alt_geom":34675,"gs":409.9,"ias":271,"tas":452,"mach":0.780,"wd":248,"ws":68,"oat":-52,"tat":-25,"track":303.46,"track_rate":0.00,"roll":0.18,"mag_heading":291.45,"true_heading":296.26,"baro_rate":0,"geom_rate":0,"squawk":"4155","emergency":"none","category":"A3","nav_qnh":1013.6,"nav_altitude_mcp":34016,"nav_altitude_fms":34000,"nav_heading":291.80,"lat":40.258655,"lon":18.663337,"nic":8,"rc":186,"seen_pos":0.096,"version":2,"nic_baro":1,"nac_p":9,"nac_v":1,"sil":3,"sil_type":"perhour","gva":2,"sda":2,"alert":0,"spi":0,"mlat":[],"tisb":[],"messages":40279,"seen":0.0,"rssi":-14.3,"dst":23.045,"dir":77.1}
 ]
 ,"msg": "No error"
-,"now": 1798739040501
-,"total": 2
-,"ctime": 1798739040501
+,"now": 1798741539501
+,"total": 3
+,"ctime": 1798741539501
 ,"ptime": 0
 }
