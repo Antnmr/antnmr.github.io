@@ -1,8 +1,9 @@
 {"ac":[
+{"hex":"4d2134","type":"adsb_icao","flight":"VJT437  ","r":"9H-VCN","t":"CL35","alt_baro":44975,"alt_geom":45175,"gs":481.3,"ias":205,"tas":430,"mach":0.768,"wd":238,"ws":66,"oat":-67,"tat":-42,"track":94.29,"track_rate":0.03,"roll":-0.18,"mag_heading":94.57,"true_heading":99.44,"baro_rate":0,"geom_rate":0,"squawk":"2232","emergency":"none","category":"A2","nav_qnh":1012.8,"nav_altitude_mcp":44992,"nav_heading":91.41,"lat":40.609612,"lon":18.801041,"nic":8,"rc":186,"seen_pos":0.597,"version":2,"nic_baro":1,"nac_p":11,"nac_v":1,"sil":3,"sil_type":"perhour","gva":2,"sda":2,"alert":0,"spi":0,"mlat":[],"tisb":[],"messages":182208,"seen":0.1,"rssi":-14.4,"dst":38.850,"dir":47.5}
 ]
 ,"msg": "No error"
-,"now": 1798759279000
-,"total": 0
-,"ctime": 1798759279000
+,"now": 1798761470002
+,"total": 1
+,"ctime": 1798761470002
 ,"ptime": 0
 }
