@@ -1,9 +1,11 @@
 {"ac":[
-{"hex":"040197","type":"mlat","flight":"ETH750  ","r":"ET-AYB","t":"A359","alt_baro":40000,"gs":424.0,"ias":260,"tas":480,"mach":0.852,"wd":328,"ws":57,"oat":-64,"tat":-34,"track":315.00,"mag_heading":311.84,"true_heading":316.58,"baro_rate":0,"geom_rate":0,"squawk":"5502","emergency":"none","category":"A5","nav_qnh":1013.6,"nav_altitude_mcp":40000,"nav_heading":312.19,"nav_modes":["vnav"],"lat":39.481413,"lon":18.751191,"nic":0,"rc":0,"seen_pos":1.603,"version":2,"nic_baro":1,"nac_p":0,"nac_v":0,"sil":0,"sil_type":"perhour","gva":0,"sda":2,"alert":0,"spi":0,"mlat":["gs","track","lat","lon","nic","rc"],"tisb":[],"messages":34243,"seen":0.0,"rssi":-15.3,"dst":49.427,"dir":147.1}
+{"hex":"780c58","type":"adsb_icao","flight":"CHH727  ","r":"B-6969","t":"B789","alt_baro":37975,"alt_geom":38850,"gs":417.0,"ias":267,"tas":476,"mach":0.840,"wd":280,"ws":59,"oat":-62,"tat":-32,"track":270.69,"track_rate":0.00,"roll":0.00,"mag_heading":267.19,"true_heading":271.87,"baro_rate":0,"geom_rate":0,"squawk":"2301","emergency":"none","category":"A5","nav_qnh":1012.8,"nav_altitude_mcp":38016,"nav_heading":267.89,"nav_modes":["autopilot","vnav","lnav","tcas"],"lat":40.719429,"lon":17.301594,"nic":8,"rc":186,"seen_pos":0.428,"version":2,"nic_baro":1,"nac_p":9,"nac_v":1,"sil":3,"sil_type":"perhour","gva":2,"sda":2,"alert":0,"spi":0,"mlat":[],"tisb":[],"messages":65139,"seen":0.1,"rssi":-15.1,"dst":51.472,"dir":309.8},
+{"hex":"060040","type":"mlat","flight":"MAU14   ","r":"3B-NCE","t":"A359","alt_baro":38000,"gs":434.0,"ias":272,"tas":485,"mach":0.852,"wd":281,"ws":59,"oat":-60,"tat":-29,"track":314.00,"mag_heading":305.51,"true_heading":310.19,"baro_rate":0,"geom_rate":0,"squawk":"5506","emergency":"none","category":"A5","nav_qnh":1013.6,"nav_altitude_mcp":38016,"nav_heading":305.86,"lat":40.368996,"lon":17.559491,"nic":0,"rc":0,"seen_pos":1.790,"version":2,"nic_baro":1,"nac_p":0,"nac_v":0,"sil":0,"sil_type":"unknown","alert":0,"spi":0,"mlat":["gs","track","lat","lon","nic","rc"],"tisb":[],"messages":42213,"seen":0.1,"rssi":-10.1,"dst":30.351,"dir":292.8},
+{"hex":"4cae1e","type":"adsb_icao","flight":"ITY895  ","r":"EI-HXH","t":"A21N","alt_baro":36000,"alt_geom":37000,"gs":402.9,"ias":261,"tas":450,"mach":0.784,"wd":296,"ws":47,"oat":-58,"tat":-32,"track":299.11,"track_rate":-0.06,"roll":0.18,"mag_heading":294.08,"true_heading":298.81,"baro_rate":0,"geom_rate":0,"squawk":"2034","emergency":"none","category":"A3","nav_qnh":1013.6,"nav_altitude_mcp":36000,"nav_heading":0.00,"lat":39.416944,"lon":18.670349,"nic":8,"rc":186,"seen_pos":0.017,"version":2,"nic_baro":1,"nac_p":10,"nac_v":2,"sil":3,"sil_type":"perhour","gva":2,"sda":2,"alert":0,"spi":0,"mlat":[],"tisb":[],"messages":28910,"seen":0.0,"rssi":-8.3,"dst":50.959,"dir":153.0}
 ]
 ,"msg": "No error"
-,"now": 1798688504000
-,"total": 1
-,"ctime": 1798688504000
+,"now": 1798691964501
+,"total": 3
+,"ctime": 1798691964501
 ,"ptime": 0
 }
