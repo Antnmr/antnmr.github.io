@@ -1,8 +1,9 @@
 {"ac":[
+{"hex":"3c6569","type":"adsb_icao","flight":"OCN157  ","r":"D-AIKI","t":"A333","alt_baro":40000,"alt_geom":40900,"gs":410.6,"ias":249,"tas":462,"mach":0.820,"wd":294,"ws":57,"oat":-64,"tat":-36,"track":321.43,"track_rate":0.00,"roll":0.00,"mag_heading":313.42,"true_heading":318.13,"baro_rate":0,"geom_rate":0,"squawk":"6633","emergency":"none","category":"A5","nav_qnh":1012.8,"nav_altitude_mcp":40000,"lat":40.593551,"lon":17.606902,"nic":8,"rc":186,"seen_pos":0.443,"version":2,"nic_baro":1,"nac_p":9,"nac_v":1,"sil":3,"sil_type":"perhour","gva":2,"sda":2,"alert":0,"spi":0,"mlat":[],"tisb":[],"messages":43862,"seen":0.3,"rssi":-8.1,"dst":36.068,"dir":314.4}
 ]
 ,"msg": "No error"
-,"now": 1798682204501
-,"total": 0
-,"ctime": 1798682204501
+,"now": 1798685430001
+,"total": 1
+,"ctime": 1798685430001
 ,"ptime": 0
 }
