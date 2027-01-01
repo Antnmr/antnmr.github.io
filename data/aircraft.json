@@ -1,8 +1,9 @@
 {"ac":[
+{"hex":"717011","type":"adsb_icao","flight":"SVA131  ","alt_baro":30000,"alt_geom":30375,"gs":447.0,"ias":299,"tas":464,"mach":0.788,"wd":241,"ws":70,"oat":-45,"tat":-16,"track":321.54,"track_rate":0.00,"roll":-0.18,"mag_heading":308.14,"true_heading":313.00,"baro_rate":0,"geom_rate":0,"squawk":"2005","emergency":"none","category":"A3","nav_qnh":1012.8,"nav_altitude_mcp":30016,"lat":40.684067,"lon":18.579407,"nic":8,"rc":186,"seen_pos":0.016,"version":2,"nic_baro":1,"nac_p":11,"nac_v":2,"sil":3,"sil_type":"perhour","gva":2,"sda":3,"alert":0,"spi":0,"mlat":[],"tisb":[],"messages":28979,"seen":0.0,"rssi":-11.8,"dst":35.849,"dir":31.2}
 ]
 ,"msg": "No error"
-,"now": 1798765205000
-,"total": 0
-,"ctime": 1798765205000
+,"now": 1798769265501
+,"total": 1
+,"ctime": 1798769265501
 ,"ptime": 0
 }
