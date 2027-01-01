@@ -1,9 +1,9 @@
 {"ac":[
-{"hex":"76cdad","type":"adsb_icao","flight":"SIA388  ","r":"9V-SMM","t":"A359","alt_baro":43000,"alt_geom":43050,"gs":419.8,"ias":243,"tas":482,"mach":0.852,"wd":246,"ws":70,"oat":-62,"tat":-32,"track":275.33,"track_rate":0.06,"roll":1.76,"mag_heading":266.31,"true_heading":271.20,"baro_rate":-128,"geom_rate":-96,"squawk":"0167","emergency":"none","category":"A5","nav_qnh":1013.6,"nav_altitude_mcp":43008,"nav_heading":266.48,"lat":40.602350,"lon":18.932315,"nic":8,"rc":186,"seen_pos":0.443,"version":2,"nic_baro":1,"nac_p":9,"nac_v":2,"sil":3,"sil_type":"perhour","gva":2,"sda":2,"alert":0,"spi":0,"mlat":[],"tisb":[],"messages":57605,"seen":0.0,"rssi":-16.3,"dst":43.203,"dir":53.3}
+{"hex":"4caddd","type":"adsb_icao","flight":"ITY717  ","r":"EI-HOD","t":"A20N","alt_baro":36025,"alt_geom":36425,"gs":388.8,"ias":254,"tas":440,"mach":0.768,"wd":235,"ws":80,"oat":-57,"tat":-31,"track":290.16,"track_rate":0.00,"roll":0.00,"mag_heading":276.86,"true_heading":281.60,"baro_rate":-64,"geom_rate":-64,"squawk":"6626","emergency":"none","category":"A3","nav_qnh":1013.6,"nav_altitude_mcp":36000,"nav_heading":0.00,"lat":40.215221,"lon":18.128190,"nic":8,"rc":186,"seen_pos":0.032,"version":2,"nic_baro":1,"nac_p":10,"nac_v":2,"sil":3,"sil_type":"perhour","gva":2,"sda":2,"alert":0,"spi":0,"mlat":[],"tisb":[],"messages":41579,"seen":0.0,"rssi":-15.9,"dst":3.187,"dir":320.9}
 ]
 ,"msg": "No error"
-,"now": 1798775724501
+,"now": 1798779409500
 ,"total": 1
-,"ctime": 1798775724501
+,"ctime": 1798779409500
 ,"ptime": 0
 }
