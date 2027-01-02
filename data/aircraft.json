@@ -1,9 +1,11 @@
 {"ac":[
-{"hex":"4cac8c","type":"adsb_icao","flight":"NOS32MM ","r":"EI-HIL","t":"B738","alt_baro":35000,"alt_geom":34975,"gs":487.2,"ias":261,"tas":440,"mach":0.772,"wd":291,"ws":52,"oat":-59,"tat":-34,"track":134.58,"track_rate":-0.06,"roll":-0.53,"mag_heading":132.54,"true_heading":137.28,"baro_rate":64,"geom_rate":64,"squawk":"0274","emergency":"none","category":"A3","nav_qnh":1013.6,"nav_altitude_mcp":35008,"nav_heading":132.19,"lat":40.941284,"lon":17.533936,"nic":8,"rc":186,"seen_pos":0.412,"version":2,"nic_baro":1,"nac_p":9,"nac_v":1,"sil":3,"sil_type":"perhour","gva":2,"sda":2,"alert":0,"spi":0,"mlat":[],"tisb":[],"messages":52598,"seen":0.2,"rssi":-12.2,"dst":54.501,"dir":327.9}
+{"hex":"4ca84f","type":"adsb_icao","flight":"RYR10UK ","r":"EI-EMH","t":"B738","alt_baro":1950,"alt_geom":2025,"gs":161.4,"ias":169,"mach":0.264,"track":138.01,"mag_heading":144.49,"true_heading":149.27,"baro_rate":-832,"geom_rate":-832,"squawk":"1000","category":"A3","nav_qnh":1011.2,"nav_altitude_mcp":416,"nav_heading":132.89,"lat":40.743759,"lon":17.842590,"nic":8,"rc":186,"seen_pos":0.086,"version":2,"nic_baro":1,"nac_p":8,"nac_v":1,"sil":3,"sil_type":"perhour","gva":1,"sda":2,"alert":0,"spi":0,"mlat":[],"tisb":[],"messages":164877,"seen":0.1,"rssi":-3.4,"dst":37.394,"dir":336.4},
+{"hex":"4bb272","type":"adsb_icao","flight":"THY5RV  ","r":"TC-LSR","t":"A21N","alt_baro":32000,"alt_geom":32100,"gs":410.1,"ias":276,"tas":438,"mach":0.760,"wd":321,"ws":39,"oat":-57,"tat":-31,"track":274.20,"track_rate":0.00,"roll":0.18,"mag_heading":273.16,"true_heading":277.93,"baro_rate":0,"geom_rate":0,"squawk":"2320","emergency":"none","category":"A3","nav_qnh":1012.8,"nav_altitude_mcp":32000,"lat":40.737491,"lon":17.868202,"nic":8,"rc":186,"seen_pos":0.432,"version":2,"nic_baro":1,"nac_p":9,"nac_v":1,"sil":3,"sil_type":"perhour","gva":2,"sda":2,"alert":0,"spi":0,"mlat":[],"tisb":[],"messages":47091,"seen":0.1,"rssi":-4.1,"dst":36.592,"dir":337.8},
+{"hex":"4d221d","type":"adsb_icao","flight":"RYR4RW  ","r":"9H-QBO","t":"B738","alt_baro":"ground","gs":0.0,"true_heading":320.62,"category":"A3","lat":40.657060,"lon":17.939191,"nic":8,"rc":186,"seen_pos":21.580,"version":2,"nac_p":8,"nac_v":1,"sil":3,"sil_type":"perhour","sda":2,"mlat":[],"tisb":[],"messages":101,"seen":13.8,"rssi":-27.1,"dst":30.916,"dir":339.9}
 ]
 ,"msg": "No error"
-,"now": 1798868883501
-,"total": 1
-,"ctime": 1798868883501
+,"now": 1798871183500
+,"total": 3
+,"ctime": 1798871183500
 ,"ptime": 0
 }
